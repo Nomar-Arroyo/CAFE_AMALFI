@@ -99,9 +99,7 @@ class _PosScreenState extends State<PosScreen> {
                   child: Column(
                     children: [
                       SizedBox(
-                        height: MediaQuery.sizeOf(context).width < 760
-                            ? 116
-                            : 96,
+                        height: 132,
                         child: AmalfiPanel(
                           title: 'Buscador de Productos',
                           padding: const EdgeInsets.all(10),

@@ -124,7 +124,7 @@ class _AuditScreenState extends State<AuditScreen> {
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: 74,
+            height: 132,
             child: AmalfiPanel(
               title: 'Filtros de Auditoría',
               padding: const EdgeInsets.all(10),

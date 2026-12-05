@@ -301,6 +301,18 @@ void main() {
             widget is TextField &&
             widget.decoration?.hintText == 'Buscar producto por nombre...',
       );
+      expect(tester.getSize(productSearch).height, greaterThanOrEqualTo(48));
+      final posPanel = find
+          .ancestor(
+            of: find.text('Buscador de Productos'),
+            matching: find.byType(AmalfiPanel),
+          )
+          .first;
+      final posCategory = find.descendant(
+        of: posPanel,
+        matching: find.byType(DropdownButtonFormField<String>),
+      );
+      expect(tester.getSize(posCategory).height, greaterThanOrEqualTo(48));
       await tester.enterText(productSearch, 'capu');
       await tester.tap(find.text('Caja'));
       await tester.pumpAndSettle();
@@ -321,6 +333,31 @@ void main() {
       await tester.tap(find.text('Auditoría'));
       await tester.pumpAndSettle();
       expect(find.text('Auditoría del Sistema'), findsOneWidget);
+      final auditSearch = find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField &&
+            widget.decoration?.hintText == 'Buscar en descripción...',
+      );
+      expect(tester.getSize(auditSearch).height, greaterThanOrEqualTo(48));
+      final auditPanel = find
+          .ancestor(
+            of: find.text('Filtros de Auditoría'),
+            matching: find.byType(AmalfiPanel),
+          )
+          .first;
+      final auditCategory = find.descendant(
+        of: auditPanel,
+        matching: find.byType(DropdownButtonFormField<String>),
+      );
+      expect(tester.getSize(auditCategory).height, greaterThanOrEqualTo(48));
+      final clearAuditFilters = find.ancestor(
+        of: find.text('Limpiar filtros'),
+        matching: find.byType(OutlinedButton),
+      );
+      expect(
+        tester.getSize(clearAuditFilters.first).height,
+        greaterThanOrEqualTo(40),
+      );
       await tester.tap(find.text('Configuración'));
       await tester.pumpAndSettle();
       expect(find.text('Configuración Fiscal'), findsOneWidget);
