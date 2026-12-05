@@ -9,12 +9,22 @@ migrations/
   20261126090100_0002_authz_rls.sql
   20261126090200_0003_commercial_rpc.sql
   20261126090300_0004_customer_sync.sql
+  20261126090500_0005_production_station_reservations.sql
+  20261126090600_0006_harden_app_grants.sql
+sql_editor_all_migrations.sql  # script unificado para Supabase Dashboard
 seed/demo.sql                 # datos sintéticos idempotentes para desarrollo
 tests/bootstrap.sql           # simula auth/esquemas para PostgreSQL local
-tests/backend.test.mjs        # 19 pruebas de integración y seguridad
+tests/backend.test.mjs        # pruebas de integración y seguridad
 tests/package.json
 functions/                    # reservado; el transporte usa RPC, no Edge Functions
 ```
+
+Para pegar las seis migraciones de una vez en **Supabase Dashboard → SQL
+Editor**, abre [`sql_editor_all_migrations.sql`](sql_editor_all_migrations.sql)
+y copia su contenido completo. Úsalo solo una vez en un proyecto nuevo/vacío.
+Para una base ya migrada, aplica únicamente las versiones pendientes con Supabase
+CLI; el SQL Editor no registra versiones en el historial de migraciones de la
+CLI.
 
 ## Verificación local
 
@@ -26,6 +36,8 @@ psql "$DATABASE_URL" -f migrations/20261126090000_0001_core_schema.sql
 psql "$DATABASE_URL" -f migrations/20261126090100_0002_authz_rls.sql
 psql "$DATABASE_URL" -f migrations/20261126090200_0003_commercial_rpc.sql
 psql "$DATABASE_URL" -f migrations/20261126090300_0004_customer_sync.sql
+psql "$DATABASE_URL" -f migrations/20261126090500_0005_production_station_reservations.sql
+psql "$DATABASE_URL" -f migrations/20261126090600_0006_harden_app_grants.sql
 psql "$DATABASE_URL" -f seed/demo.sql
 
 cd tests && npm ci && DATABASE_URL="$DATABASE_URL" npm test

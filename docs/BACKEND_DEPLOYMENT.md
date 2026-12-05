@@ -37,6 +37,20 @@ supabase db push
 `supabase/tests/bootstrap.sql` en Supabase: crea `auth.users` y `auth.uid()`
 ficticios y está pensado para PostgreSQL local.
 
+### Aplicación desde el SQL Editor
+
+En un proyecto Supabase nuevo y vacío, también puedes abrir
+[`supabase/sql_editor_all_migrations.sql`](../supabase/sql_editor_all_migrations.sql),
+copiar el archivo completo en **Dashboard → SQL Editor** y ejecutarlo una sola
+vez. El archivo reúne las seis migraciones en el orden indicado arriba; no
+incluye el bootstrap local ni datos de demostración.
+
+No lo ejecutes sobre una base que ya tenga alguna migración aplicada: el script
+no es para reintentos parciales. El SQL Editor tampoco actualiza el historial de
+migraciones de Supabase CLI; si luego planeas usar `supabase db push`, aplica
+desde el inicio con CLI o registra cuidadosamente las versiones ya aplicadas
+con `supabase migration repair`.
+
 ## 3. Datos iniciales (sin secretos)
 
 1. Crea la organización, sucursal(es), almacén, caja y mesas con SQL
