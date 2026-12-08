@@ -50,7 +50,20 @@ directos con UUID fijos y datos sintéticos.
 
 ## 4. Configuración del cliente
 
-- Flutter usa solo `SUPABASE_URL` y `SUPABASE_ANON_KEY`.
+- Flutter usa la URL del proyecto y una clave pública (`SUPABASE_PUBLISHABLE_KEY`;
+  la clave `anon` heredada también es aceptada). La prueba de conexión Desktop
+  recibe esos valores mediante `--dart-define-from-file`; consulta únicamente
+  `GET /rest/v1/` y no sincroniza ni modifica registros.
+- Para ejecutar la prueba local, copia `.env.supabase.test.example` como
+  `.env.supabase.test`, completa únicamente la URL del proyecto y la clave
+  pública, y ejecuta desde `apps/desktop`:
+
+  ```powershell
+  flutter run -d windows --dart-define-from-file=../../.env.supabase.test
+  ```
+
+- `.env.supabase.test` está excluido de Git. No copies allí `DATABASE_URL`,
+  contraseñas PostgreSQL ni claves `secret`/`service_role`.
 - Nunca incluyas `service_role`, JWT secret ni contraseña de base en la app, el
   APK, el repositorio o la documentación.
 - El personal inicia sesión con Supabase Auth; el perfil debe existir y estar
