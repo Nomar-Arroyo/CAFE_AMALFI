@@ -367,6 +367,39 @@ void main() {
       expect(find.text('Conexión Supabase (prueba)'), findsOneWidget);
       expect(find.text('Sincronización remota inactiva'), findsOneWidget);
       expect(find.text('Probar conexión'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Pantalla local de cocina'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Salida de comandas'), findsOneWidget);
+      expect(find.byType(SwitchListTile), findsNWidgets(2));
+
+      final kitchenInitiallyEnabled = database.isStationDisplayEnabled(
+        'KITCHEN',
+      );
+      await tester.tap(find.text('Pantalla local de cocina'));
+      await tester.pumpAndSettle();
+      expect(
+        database.isStationDisplayEnabled('KITCHEN'),
+        !kitchenInitiallyEnabled,
+      );
+
+      final barInitiallyEnabled = database.isStationDisplayEnabled('BAR');
+      await tester.scrollUntilVisible(
+        find.text('Pantalla local de barra'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pantalla local de barra'));
+      await tester.pumpAndSettle();
+      expect(
+        database.isStationDisplayEnabled('BAR'),
+        !barInitiallyEnabled,
+      );
+      expect(tester.takeException(), isNull);
 
       tester.view.physicalSize = const Size(900, 600);
       await tester.pumpAndSettle();

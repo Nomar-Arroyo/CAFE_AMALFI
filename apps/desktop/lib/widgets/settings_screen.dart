@@ -460,7 +460,13 @@ class _SettingsSection extends StatelessWidget {
           ),
         ),
         const Divider(height: 1),
-        Padding(padding: const EdgeInsets.all(12), child: child),
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: Material(
+            type: MaterialType.transparency,
+            child: child,
+          ),
+        ),
       ],
     ),
   );
