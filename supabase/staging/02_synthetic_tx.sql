@@ -168,6 +168,16 @@ insert into public.production_orders(
    'cccccccc-cccc-4ccc-8ccc-ccccccccccc4', now() - interval '18 minutes', now() - interval '5 minutes')
 on conflict (id) do nothing;
 
+-- Líneas de las comandas (una por comanda) --------------------------------
+insert into public.production_order_items(
+  id, organization_id, production_order_id, dining_session_item_id
+) values
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa31', '11111111-1111-4111-8111-111111111111',
+   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa23', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa22'),
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa32', '11111111-1111-4111-8111-111111111111',
+   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa25', 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa24')
+on conflict (id) do nothing;
+
 -- Venta en la sucursal Playa (A2) para validar el alcance por sucursal ----
 insert into public.terminals(id, organization_id, branch_id, name, platform, app_version)
 values (

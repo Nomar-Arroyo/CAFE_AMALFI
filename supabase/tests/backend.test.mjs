@@ -8,8 +8,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import pg from 'pg';
+import { loadStagingEnv, strictTlsConfig } from '../staging/lib/staging-env.mjs';
+
+// En el worktree de staging carga .env.supabase.test si existe. En local/CI sin
+// ese archivo se mantiene DATABASE_URL o el valor por defecto (127.0.0.1).
+try {
+  loadStagingEnv();
+} catch {
+  // Sin archivo de staging: se usa el entorno normal de pruebas.
+}
 
 const { Client } = pg;
+const databaseUrl =
+  process.env.DATABASE_URL || 'postgres://postgres:postgres@127.0.0.1:5432/amalfi';
+const isSupabase = /\.supabase\.(co|com)/.test(databaseUrl);
 
 const ORG_A = '11111111-1111-4111-8111-111111111111';
 const ORG_B = '22222222-2222-4222-8222-222222222222';
@@ -30,9 +42,15 @@ const AGUA_V = '44444444-4444-4444-8444-444444444443';
 const MILK_EXTRA = '66666666-6666-4666-8666-666666666661';
 
 const client = new Client({
-  connectionString:
-    process.env.DATABASE_URL ||
-    'postgres://postgres:postgres@127.0.0.1:5432/amalfi',
+  connectionString: databaseUrl,
+  ...(isSupabase
+    ? {
+        ssl: {
+          ...strictTlsConfig(),
+          servername: new URL(databaseUrl).hostname,
+        },
+      }
+    : {}),
 });
 
 const key = (prefix) => `${prefix}-${randomUUID()}`;

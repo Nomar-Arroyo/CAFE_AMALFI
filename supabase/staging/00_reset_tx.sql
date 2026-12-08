@@ -15,6 +15,11 @@ delete from public.audit_logs where id in (
   'cccc0000-0000-4000-8000-000000000002'
 );
 
+delete from public.production_order_items where id in (
+  'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa31',
+  'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa32'
+);
+
 delete from public.production_orders where id in (
   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa23',
   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa25'
