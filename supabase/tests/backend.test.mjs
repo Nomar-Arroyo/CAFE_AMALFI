@@ -227,7 +227,9 @@ test('anon no lee tablas ni ejecuta RPC de personal', async () => {
     await expectReject(
       "select public.rpc_confirm_sale('{}'::jsonb)",
       [],
-      /permission denied/i,
+      // En Supabase, anon conserva EXECUTE por defecto sobre RPCs de public y
+      // la función falla cerrada con el error de aplicación.
+      /permission denied|UNAUTHENTICATED|FORBIDDEN/i,
     );
   });
 
@@ -236,7 +238,9 @@ test('anon no lee tablas ni ejecuta RPC de personal', async () => {
     await expectReject(
       "select public.rpc_create_pairing_code('{}'::jsonb)",
       [],
-      /permission denied/i,
+      // En Supabase, anon conserva EXECUTE por defecto sobre RPCs de public y
+      // la función falla cerrada con el error de aplicación.
+      /permission denied|UNAUTHENTICATED|FORBIDDEN/i,
     );
   });
 });
@@ -1538,7 +1542,9 @@ test('descarga incremental de catálogo con cursor y alcance de sucursal', async
     await expectReject(
       "select public.rpc_pull_catalog('{}'::jsonb)",
       [],
-      /permission denied/i,
+      // En Supabase, anon conserva EXECUTE por defecto sobre RPCs de public y
+      // la función falla cerrada con el error de aplicación.
+      /permission denied|UNAUTHENTICATED|FORBIDDEN/i,
     );
   });
 });
