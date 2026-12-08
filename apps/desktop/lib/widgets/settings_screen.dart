@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../desktop_state.dart';
+import '../services/supabase_connection_probe.dart';
 import '../theme/amalfi_theme.dart';
 import 'amalfi_ui.dart';
 
@@ -14,6 +15,21 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  final _supabaseProbe = SupabaseConnectionProbe.fromEnvironment();
+  SupabaseConnectionCheck? _supabaseCheck;
+  bool _checkingSupabase = false;
+
+  Future<void> _checkSupabaseConnection() async {
+    if (_checkingSupabase) return;
+    setState(() => _checkingSupabase = true);
+    try {
+      final result = await _supabaseProbe.check();
+      if (mounted) setState(() => _supabaseCheck = result);
+    } finally {
+      if (mounted) setState(() => _checkingSupabase = false);
+    }
+  }
+
   Future<void> _addProfile() async {
     final input = await showDialog<({String name, String role, String pin})>(
       context: context,
@@ -188,8 +204,66 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       const _InfoChip(
                         icon: Icons.cloud_off_outlined,
-                        label: 'Servidor no conectado',
+                        label: 'Sincronización remota inactiva',
                       ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _SettingsSection(
+                  title: 'Conexión Supabase (prueba)',
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Prueba de solo lectura: consulta el endpoint REST sin leer ni modificar registros. No sincroniza ventas.',
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton.icon(
+                        onPressed: _checkingSupabase
+                            ? null
+                            : _checkSupabaseConnection,
+                        icon: _checkingSupabase
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Icon(Icons.cloud_sync_outlined),
+                        label: Text(
+                          _checkingSupabase
+                              ? 'Probando conexión...'
+                              : 'Probar conexión',
+                        ),
+                      ),
+                      if (_supabaseCheck case final result?) ...[
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Icon(
+                              result.isConnected
+                                  ? Icons.check_circle_outline
+                                  : Icons.error_outline,
+                              color: result.isConnected
+                                  ? AmalfiTheme.success
+                                  : Theme.of(context).colorScheme.error,
+                              size: 18,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(child: Text(result.message)),
+                            if (result.httpStatusCode case final code?)
+                              Text(
+                                'HTTP $code',
+                                style: AmalfiTheme.mutedText(
+                                  context,
+                                  fontSize: 10,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),

@@ -71,16 +71,32 @@ directos con UUID fijos y datos sintéticos.
 
 ## 4. Configuración del cliente
 
-- Flutter usa solo `SUPABASE_URL` y `SUPABASE_ANON_KEY`, inyectadas en compilación:
+- La sincronización Desktop usa `SUPABASE_URL` y `SUPABASE_ANON_KEY` en tiempo
+  de compilación:
 
-  ```bash
-  flutter run -d windows \
-    --dart-define=SUPABASE_URL=https://<ref>.supabase.co \
+  ```powershell
+  flutter run -d windows `
+    --dart-define=SUPABASE_URL=https://<ref>.supabase.co `
     --dart-define=SUPABASE_ANON_KEY=<anon-key>
   ```
 
-  `SupabaseConfig.fromEnvironment()` devuelve `null` si falta una; en ese caso el
-  Desktop opera offline y no intenta sincronizar.
+  `SupabaseConfig.fromEnvironment()` devuelve `null` si falta cualquiera de
+  ellas; en ese caso el Desktop opera offline y no intenta sincronizar.
+- El probe de conexión de Desktop es independiente de la sincronización. Usa
+  `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` mediante
+  `--dart-define-from-file`; acepta una clave `sb_publishable_` o una clave JWT
+  `anon` heredada. Solo consulta `GET /rest/v1/`; no lee ni modifica registros.
+  Para ejecutarlo localmente, copia `.env.supabase.test.example` como
+  `.env.supabase.test`, completa la clave pública y ejecuta desde `apps/desktop`:
+
+  ```powershell
+  flutter run -d windows --dart-define-from-file=../../.env.supabase.test
+  ```
+
+- La app Mobile también usa `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`, cargadas
+  mediante su archivo local de configuración.
+- `.env.supabase.test` está excluido de Git. No copies allí `DATABASE_URL`,
+  contraseñas PostgreSQL ni claves `secret`/`service_role`.
 - Nunca incluyas `service_role`, JWT secret ni contraseña de base en la app, el
   APK, el repositorio o la documentación.
 - El personal inicia sesión con Supabase Auth; el perfil debe existir y estar

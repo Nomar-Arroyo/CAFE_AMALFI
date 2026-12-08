@@ -362,6 +362,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Configuración Fiscal'), findsOneWidget);
       expect(find.text('Reglas fiscales desactivadas'), findsOneWidget);
+      await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+      await tester.pumpAndSettle();
+      expect(find.text('Conexión Supabase (prueba)'), findsOneWidget);
+      expect(find.text('Sincronización remota inactiva'), findsOneWidget);
+      expect(find.text('Probar conexión'), findsOneWidget);
 
       tester.view.physicalSize = const Size(900, 600);
       await tester.pumpAndSettle();

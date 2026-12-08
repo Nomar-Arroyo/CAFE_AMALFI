@@ -17,6 +17,7 @@ apps/mobile_manager/windows/flutter/ephemeral/
 .env
 .env.*
 !.env.example
+!.env.supabase.test.example
 
 npm-debug.log*
 yarn-debug.log*
