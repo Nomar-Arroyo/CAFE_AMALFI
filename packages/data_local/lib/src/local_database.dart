@@ -471,6 +471,13 @@ class LocalDatabase {
     );
   }
 
+  void removeLocalPreference(String key) {
+    database.execute(
+      'DELETE FROM local_preferences WHERE key = ?',
+      [key],
+    );
+  }
+
   void initializeDemoWorkspace() {
     if (!isDemoMode) {
       throw StateError('El espacio demo requiere una base aislada');

@@ -25,6 +25,11 @@ Las migraciones son secuenciales e inmutables. Aplícalas en orden:
 4. `20261126090300_0004_customer_sync.sql`
 5. `20261126090500_0005_production_station_reservations.sql`
 6. `20261126090600_0006_harden_app_grants.sql`
+7. `20261213090000_0007_branch_scope.sql`
+8. `20261213090100_0008_authz_helpers.sql`
+9. `20261213090200_0009_rpc_branch_checks.sql`
+10. `20261213090300_0010_internal_helpers.sql`
+11. `20261213090400_0011_privileges.sql`
 
 Con Supabase CLI:
 
@@ -42,7 +47,7 @@ ficticios y está pensado para PostgreSQL local.
 En un proyecto Supabase nuevo y vacío, también puedes abrir
 [`supabase/sql_editor_all_migrations.sql`](../supabase/sql_editor_all_migrations.sql),
 copiar el archivo completo en **Dashboard → SQL Editor** y ejecutarlo una sola
-vez. El archivo reúne las seis migraciones en el orden indicado arriba; no
+vez. El archivo reúne las once migraciones en el orden indicado arriba; no
 incluye el bootstrap local ni datos de demostración.
 
 No lo ejecutes sobre una base que ya tenga alguna migración aplicada: el script
@@ -180,6 +185,13 @@ Prueba también desde un cliente con la clave `anon`:
 - Antes de un `db push`, crea un backup lógico o un snapshot del proyecto.
 - Las migraciones no incluyen `DROP`; la reversión se hace restaurando el
   snapshot, no editando migraciones aplicadas.
+- Para las migraciones 0007–0011 existen scripts locales en
+  [`supabase/rollback/`](../supabase/rollback/), pensados como último recurso
+  tras un backup verificado. Se aplican en orden inverso:
+  `0009` → `0008` → `0010` → `0007` → `0011`; este orden restaura primero los
+  cuerpos originales y al final los privilegios amplios. Reintroducen los
+  hallazgos de seguridad de la Fase 3 y no deben usarse en producción sin
+  autorización expresa. `0007` elimina `profiles.all_branches` y sus datos.
 - Ante un fallo parcial, revisa `supabase_migrations.schema_migrations` y la
   transacción de la migración antes de reintentar.
 - Para incidentes de acceso, revoca terminales con `rpc_revoke_terminal` y

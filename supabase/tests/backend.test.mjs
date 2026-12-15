@@ -1,5 +1,5 @@
 // Pruebas de integración del backend sobre PostgreSQL real.
-// Requisitos: bootstrap.sql + migraciones 0001-0004 + seed/demo.sql aplicados.
+// Requisitos: bootstrap.sql + migraciones 0001-0011 + seed/demo.sql aplicados.
 // Conexión: DATABASE_URL (por defecto postgres://postgres:postgres@127.0.0.1:5432/amalfi).
 // Cada prueba abre una transacción, actúa con roles anon/authenticated y hace
 // rollback, de modo que la suite es repetible sobre la misma base.
@@ -27,10 +27,12 @@ const ORG_A = '11111111-1111-4111-8111-111111111111';
 const ORG_B = '22222222-2222-4222-8222-222222222222';
 const BRANCH_A1 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
 const BRANCH_A2 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2';
+const BRANCH_B1 = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1';
 const WH_A1 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa01';
 const REGISTER_A1 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa02';
 const TABLE_1 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa11';
 const TABLE_2 = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa12';
+const TABLE_B1 = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbb11';
 const ADMIN_A = 'cccccccc-cccc-4ccc-8ccc-ccccccccccc1';
 const CASHIER_A = 'cccccccc-cccc-4ccc-8ccc-ccccccccccc2';
 const KITCHEN_A = 'cccccccc-cccc-4ccc-8ccc-ccccccccccc3';
@@ -1595,6 +1597,311 @@ test('auditoría y movimientos son append-only', async () => {
       'delete from public.inventory_movements',
       [],
       /APPEND_ONLY/,
+    );
+  });
+});
+
+test('lista blanca de ejecución y defaults estrictos', async () => {
+  const appExec = await scalar(`
+    select count(*)::int
+      from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'app'
+       and has_function_privilege('authenticated', p.oid, 'execute')
+  `);
+  assert.equal(appExec, 5);
+
+  const authRpc = await scalar(`
+    select count(*)::int
+      from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public'
+       and has_function_privilege('authenticated', p.oid, 'execute')
+  `);
+  assert.equal(authRpc, 13);
+
+  const anonRpc = await scalar(`
+    select count(*)::int
+      from pg_proc p
+      join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public'
+       and has_function_privilege('anon', p.oid, 'execute')
+  `);
+  assert.equal(anonRpc, 7);
+
+  assert.equal(
+    await scalar(
+      "select has_function_privilege('authenticated', 'public.rpc_submit_customer_order(jsonb)', 'execute')",
+    ),
+    false,
+  );
+  assert.equal(
+    await scalar(
+      "select has_function_privilege('anon', 'public.rpc_confirm_sale(jsonb)', 'execute')",
+    ),
+    false,
+  );
+
+  await withTx(async () => {
+    await asUser(CASHIER_A);
+    await expectReject(
+      "select public.rpc_device_menu('{}'::jsonb)",
+      [],
+      /permission denied/i,
+    );
+  });
+
+  await withTx(async () => {
+    await asOwner();
+    await client.query(
+      "create function public._acl_probe_fn() returns int language sql as 'select 1'",
+    );
+    await client.query('create table public._acl_probe_table(id integer)');
+    assert.equal(
+      await scalar(
+        "select has_function_privilege('anon', 'public._acl_probe_fn()', 'execute')",
+      ),
+      false,
+    );
+    assert.equal(
+      await scalar(
+        "select has_function_privilege('authenticated', 'public._acl_probe_fn()', 'execute')",
+      ),
+      false,
+    );
+    assert.equal(
+      await scalar(
+        "select has_table_privilege('anon', 'public._acl_probe_table', 'select')",
+      ),
+      false,
+    );
+  });
+});
+
+test('all_branches es explícito y deny-by-default', async () => {
+  await withTx(async () => {
+    await asOwner();
+    assert.equal(
+      await scalar('select all_branches from public.profiles where id = $1', [
+        ADMIN_A,
+      ]),
+      true,
+    );
+    assert.equal(
+      await scalar('select all_branches from public.profiles where id = $1', [
+        CASHIER_A,
+      ]),
+      false,
+    );
+
+    await client.query(
+      'update public.profiles set all_branches = false where id = $1',
+      [ADMIN_A],
+    );
+
+    await asUser(ADMIN_A);
+    assert.equal(
+      await scalar('select count(*)::int from public.branches'),
+      0,
+    );
+    const pull = await rpc('rpc_pull_catalog', {});
+    assert.equal(pull.tables.length, 0);
+    assert.equal(
+      await scalar('select count(*)::int from public.products'),
+      4,
+    );
+  });
+});
+
+test('sucursal ajena bloquea RPC, terminal y payload manipulados', async () => {
+  const tableA2 = randomUUID();
+  const warehouseA2 = randomUUID();
+  const registerA2 = randomUUID();
+
+  await withTx(async () => {
+    await asOwner();
+    await client.query(
+      `insert into public.dining_tables(
+         id, organization_id, branch_id, name, capacity)
+       values ($1, $2, $3, 'Mesa A2 test', 4)`,
+      [tableA2, ORG_A, BRANCH_A2],
+    );
+    await client.query(
+      `insert into public.warehouses(
+         id, organization_id, branch_id, name, code)
+       values ($1, $2, $3, 'Almacén A2 test', 'WH-A2-TEST')`,
+      [warehouseA2, ORG_A, BRANCH_A2],
+    );
+    await client.query(
+      `insert into public.cash_registers(id, organization_id, branch_id, name)
+       values ($1, $2, $3, 'Caja A2 test')`,
+      [registerA2, ORG_A, BRANCH_A2],
+    );
+
+    await asUser(ADMIN_A);
+    const terminalA2 = await rpc('rpc_register_terminal', {
+      branch_id: BRANCH_A2,
+      name: 'Terminal A2 test',
+      platform: 'windows',
+      app_version: '0.1.0-test',
+      idempotency_key: key('term-a2'),
+    });
+    assert.equal(terminalA2.accepted, true);
+
+    const cashA2 = await rpc('rpc_open_cash_session', {
+      schema_version: 'cash.v1',
+      cash_register_id: registerA2,
+      terminal_id: terminalA2.entity_id,
+      idempotency_key: key('cash-a2'),
+      opening_minor: { usd_minor: '1000' },
+    });
+    assert.equal(cashA2.accepted, true);
+
+    const diningA2 = await rpc('rpc_open_dining_session', {
+      schema_version: 'dining.v1',
+      dining_table_id: tableA2,
+      terminal_id: terminalA2.entity_id,
+      idempotency_key: key('dining-a2'),
+    });
+    assert.equal(diningA2.accepted, true);
+
+    await asUser(CASHIER_A);
+    await expectReject(
+      'select public.rpc_open_cash_session($1::jsonb)',
+      [
+        JSON.stringify({
+          schema_version: 'cash.v1',
+          cash_register_id: registerA2,
+          terminal_id: terminalA2.entity_id,
+          idempotency_key: key('cash-denied'),
+        }),
+      ],
+      /FORBIDDEN/,
+    );
+    await expectReject(
+      'select public.rpc_close_cash_session($1::jsonb)',
+      [
+        JSON.stringify({
+          schema_version: 'cash.v1',
+          cash_session_id: cashA2.entity_id,
+          idempotency_key: key('close-denied'),
+        }),
+      ],
+      /FORBIDDEN/,
+    );
+
+    const saleA2 = salePayload({
+      terminalId: terminalA2.entity_id,
+      idempotencyKey: key('sale-a2'),
+      method: 'TARJETA',
+    });
+    saleA2.sale.branch_id = BRANCH_A2;
+    await expectReject(
+      'select public.rpc_confirm_sale($1::jsonb)',
+      [JSON.stringify(saleA2)],
+      /FORBIDDEN/,
+    );
+
+    const saleCross = salePayload({
+      terminalId: terminalA2.entity_id,
+      idempotencyKey: key('sale-cross'),
+      method: 'TARJETA',
+    });
+    await expectReject(
+      'select public.rpc_confirm_sale($1::jsonb)',
+      [JSON.stringify(saleCross)],
+      /FORBIDDEN/,
+    );
+
+    await asUser(WAITER_A);
+    await expectReject(
+      'select public.rpc_open_dining_session($1::jsonb)',
+      [
+        JSON.stringify({
+          schema_version: 'dining.v1',
+          dining_table_id: tableA2,
+          terminal_id: terminalA2.entity_id,
+          idempotency_key: key('dining-denied'),
+        }),
+      ],
+      /FORBIDDEN/,
+    );
+    await expectReject(
+      'select public.rpc_add_dining_item($1::jsonb)',
+      [
+        JSON.stringify({
+          schema_version: 'dining.v1',
+          dining_session_id: diningA2.entity_id,
+          variant_id: LATTE_V,
+          quantity: '1',
+          idempotency_key: key('item-denied'),
+        }),
+      ],
+      /FORBIDDEN/,
+    );
+    await expectReject(
+      'select public.rpc_send_production($1::jsonb)',
+      [
+        JSON.stringify({
+          schema_version: 'production.v1',
+          dining_session_id: diningA2.entity_id,
+          station: 'BAR',
+          idempotency_key: key('send-denied'),
+        }),
+      ],
+      /FORBIDDEN/,
+    );
+
+    assert.equal(
+      await scalar(
+        'select count(*)::int from public.dining_tables where branch_id = $1',
+        [BRANCH_A2],
+      ),
+      0,
+    );
+  });
+});
+
+test('tablet no resuelve mesas ni códigos de otra organización/sucursal', async () => {
+  await withTx(async () => {
+    const device = await newDevice(TABLE_1);
+    await asOwner();
+    await client.query(
+      `update public.customer_table_bindings
+          set dining_table_id = $1
+        where customer_device_id = $2 and status = 'ACTIVE'`,
+      [TABLE_B1, device.deviceId],
+    );
+    await asAnon();
+    await expectReject(
+      'select public.rpc_device_menu($1::jsonb)',
+      [JSON.stringify({ session_token: device.token })],
+      /DEVICE_SESSION_INVALID/,
+    );
+  });
+
+  await withTx(async () => {
+    await asUser(ADMIN_A);
+    const created = await rpc('rpc_create_pairing_code', {
+      branch_id: BRANCH_A1,
+      dining_table_id: TABLE_1,
+      idempotency_key: key('pair-mismatch'),
+    });
+    await asOwner();
+    await client.query(
+      'update public.device_pairing_codes set branch_id = $1 where id = $2',
+      [BRANCH_B1, created.pairing_code_id],
+    );
+    await asAnon();
+    await expectReject(
+      'select public.rpc_claim_pairing_code($1::jsonb)',
+      [
+        JSON.stringify({
+          pairing_code: created.pairing_code,
+          device_fingerprint: `fp-mismatch-${randomUUID()}`,
+        }),
+      ],
+      /PAIRING_CODE_INVALID/,
     );
   });
 });

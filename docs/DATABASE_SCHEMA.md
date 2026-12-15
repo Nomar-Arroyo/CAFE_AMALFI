@@ -2,7 +2,7 @@
 
 Estado: **implementado como migraciones versionadas**, verificado localmente en
 PostgreSQL 17 y cubierto por CI en PostgreSQL 16 con
-`supabase/tests/backend.test.mjs` (25 pruebas al 27 de noviembre de 2026).
+`supabase/tests/backend.test.mjs` (29 pruebas al 13 de diciembre de 2026).
 Las migraciones son la fuente de verdad; este documento las resume.
 
 | Migración | Contenido |
@@ -13,6 +13,11 @@ Las migraciones son la fuente de verdad; este documento las resume.
 | `20261126090300_0004_customer_sync.sql` | Pairing, sesiones de dispositivo, menú, pedidos de cliente, cancelación y descarga incremental |
 | `20261126090500_0005_production_station_reservations.sql` | Estación de producción por perfil, RLS por estación, consumo de reservas al vender y replay de conflictos |
 | `20261126090600_0006_harden_app_grants.sql` | Revoca `EXECUTE` de `PUBLIC` en `app.*` y `USAGE` de `anon` en el esquema interno |
+| `20261213090000_0007_branch_scope.sql` | `profiles.all_branches` explícito y backfill único para `org_admin` de la propia organización |
+| `20261213090100_0008_authz_helpers.sql` | Helpers de identidad y permisos con validación de organización activa y `branch_allowed` deny-by-default |
+| `20261213090200_0009_rpc_branch_checks.sql` | Puerta de autorización por sucursal delante de los RPC de personal y validación organización/sucursal en tablets |
+| `20261213090300_0010_internal_helpers.sql` | Endurecimiento de recibos, auditoría e instalación de roles |
+| `20261213090400_0011_privileges.sql` | Lista blanca de `EXECUTE` por RPC, helpers de RLS y default privileges estrictos |
 
 No se ha desplegado en un proyecto Supabase real; ver
 [BACKEND_DEPLOYMENT.md](BACKEND_DEPLOYMENT.md).

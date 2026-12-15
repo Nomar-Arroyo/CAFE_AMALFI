@@ -67,21 +67,33 @@ Map<String, dynamic> _acceptedReceipt({
 
 void main() {
   group('SupabaseConfig', () {
-    test('normalises trailing slashes', () {
+    test('normalises trailing slashes and the default HTTPS port', () {
       final config = SupabaseConfig(
-        url: 'https://example.supabase.co/',
+        url: 'https://qkvwvaykkblpgzabvtkx.supabase.co:443/',
         anonKey: 'public-anon-key',
+        environment: SupabaseEnvironment.staging,
       );
-      expect(config.baseUrl.toString(), 'https://example.supabase.co');
+      expect(
+        config.baseUrl.toString(),
+        'https://qkvwvaykkblpgzabvtkx.supabase.co',
+      );
     });
 
-    test('rejects non http(s) URLs and empty keys', () {
+    test('rejects non https URLs and empty keys', () {
       expect(
-        () => SupabaseConfig(url: 'example.supabase.co', anonKey: 'key'),
+        () => SupabaseConfig(
+          url: 'qkvwvaykkblpgzabvtkx.supabase.co',
+          anonKey: 'key',
+          environment: SupabaseEnvironment.staging,
+        ),
         throwsArgumentError,
       );
       expect(
-        () => SupabaseConfig(url: 'https://example.supabase.co', anonKey: ' '),
+        () => SupabaseConfig(
+          url: 'https://qkvwvaykkblpgzabvtkx.supabase.co',
+          anonKey: ' ',
+          environment: SupabaseEnvironment.staging,
+        ),
         throwsArgumentError,
       );
     });
@@ -101,12 +113,9 @@ void main() {
       server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       requests.clear();
       bodies.clear();
-      final config = SupabaseConfig(
-        url: 'http://127.0.0.1:${server.port}',
+      invoker = SupabaseRpcInvoker.forTesting(
+        baseUrl: Uri.parse('http://127.0.0.1:${server.port}'),
         anonKey: 'anon-key',
-      );
-      invoker = SupabaseRpcInvoker(
-        config: config,
         accessTokenProvider: () async => 'user-token',
       );
     });
@@ -197,11 +206,9 @@ void main() {
     });
 
     test('refuses to call without an access token', () async {
-      final unauthenticated = SupabaseRpcInvoker(
-        config: SupabaseConfig(
-          url: 'http://127.0.0.1:${server.port}',
-          anonKey: 'anon-key',
-        ),
+      final unauthenticated = SupabaseRpcInvoker.forTesting(
+        baseUrl: Uri.parse('http://127.0.0.1:${server.port}'),
+        anonKey: 'anon-key',
         accessTokenProvider: () async => null,
       );
       addTearDown(unauthenticated.close);
@@ -222,6 +229,51 @@ void main() {
         throwsArgumentError,
       );
       expect(requests, isEmpty);
+    });
+
+    test('production transport is built from a validated config', () {
+      final config = SupabaseConfig(
+        url: 'https://qkvwvaykkblpgzabvtkx.supabase.co',
+        anonKey: 'anon-key',
+        environment: SupabaseEnvironment.staging,
+      );
+      final production = SupabaseRpcInvoker.fromConfig(
+        config: config,
+        accessTokenProvider: () async => 'user-token',
+      );
+      addTearDown(production.close);
+
+      expect(production.baseUrl, config.baseUrl);
+      expect(production.baseUrl.scheme, 'https');
+    });
+
+    test('test-only constructor refuses non-loopback hosts', () {
+      for (final url in [
+        'http://example.com',
+        'https://sqgjtcfjkoolpcoyyqph.supabase.co',
+        'http://10.0.0.5',
+      ]) {
+        expect(
+          () => SupabaseRpcInvoker.forTesting(
+            baseUrl: Uri.parse(url),
+            anonKey: 'anon-key',
+            accessTokenProvider: () async => 'user-token',
+          ),
+          throwsArgumentError,
+          reason: 'URL "$url" must not reach a remote host',
+        );
+      }
+    });
+
+    test('test-only constructor refuses non-http schemes', () {
+      expect(
+        () => SupabaseRpcInvoker.forTesting(
+          baseUrl: Uri.parse('ftp://127.0.0.1'),
+          anonKey: 'anon-key',
+          accessTokenProvider: () async => 'user-token',
+        ),
+        throwsArgumentError,
+      );
     });
   });
 

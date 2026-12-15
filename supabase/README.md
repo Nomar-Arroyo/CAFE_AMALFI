@@ -11,7 +11,13 @@ migrations/
   20261126090300_0004_customer_sync.sql
   20261126090500_0005_production_station_reservations.sql
   20261126090600_0006_harden_app_grants.sql
+  20261213090000_0007_branch_scope.sql
+  20261213090100_0008_authz_helpers.sql
+  20261213090200_0009_rpc_branch_checks.sql
+  20261213090300_0010_internal_helpers.sql
+  20261213090400_0011_privileges.sql
 sql_editor_all_migrations.sql  # script unificado para Supabase Dashboard
+rollback/                     # scripts .down.sql de 0007–0011 (último recurso)
 seed/demo.sql                 # datos sintéticos idempotentes para desarrollo
 tests/bootstrap.sql           # simula auth/esquemas para PostgreSQL local
 tests/backend.test.mjs        # pruebas de integración y seguridad
@@ -19,7 +25,7 @@ tests/package.json
 functions/                    # reservado; el transporte usa RPC, no Edge Functions
 ```
 
-Para pegar las seis migraciones de una vez en **Supabase Dashboard → SQL
+Para pegar las once migraciones de una vez en **Supabase Dashboard → SQL
 Editor**, abre [`sql_editor_all_migrations.sql`](sql_editor_all_migrations.sql)
 y copia su contenido completo. Úsalo solo una vez en un proyecto nuevo/vacío.
 Para una base ya migrada, aplica únicamente las versiones pendientes con Supabase
@@ -38,6 +44,11 @@ psql "$DATABASE_URL" -f migrations/20261126090200_0003_commercial_rpc.sql
 psql "$DATABASE_URL" -f migrations/20261126090300_0004_customer_sync.sql
 psql "$DATABASE_URL" -f migrations/20261126090500_0005_production_station_reservations.sql
 psql "$DATABASE_URL" -f migrations/20261126090600_0006_harden_app_grants.sql
+psql "$DATABASE_URL" -f migrations/20261213090000_0007_branch_scope.sql
+psql "$DATABASE_URL" -f migrations/20261213090100_0008_authz_helpers.sql
+psql "$DATABASE_URL" -f migrations/20261213090200_0009_rpc_branch_checks.sql
+psql "$DATABASE_URL" -f migrations/20261213090300_0010_internal_helpers.sql
+psql "$DATABASE_URL" -f migrations/20261213090400_0011_privileges.sql
 psql "$DATABASE_URL" -f seed/demo.sql
 
 cd tests && npm ci && DATABASE_URL="$DATABASE_URL" npm test

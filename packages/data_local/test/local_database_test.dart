@@ -1336,4 +1336,28 @@ void main() {
       expect(consumption['quantity'], 2);
     });
   });
+
+  group('local preferences', () {
+    test('removes a stored preference without touching the others', () async {
+      final database = await LocalDatabase.openInMemory();
+      addTearDown(database.close);
+
+      database.setLocalPreference('supabase.access_token', 'legacy-value');
+      database.setLocalPreference('desktop.theme_mode', 'dark');
+
+      database.removeLocalPreference('supabase.access_token');
+
+      expect(database.getLocalPreference('supabase.access_token'), isNull);
+      expect(database.getLocalPreference('desktop.theme_mode'), 'dark');
+    });
+
+    test('removing a missing preference is a no-op', () async {
+      final database = await LocalDatabase.openInMemory();
+      addTearDown(database.close);
+
+      database.removeLocalPreference('does.not.exist');
+
+      expect(database.getLocalPreference('does.not.exist'), isNull);
+    });
+  });
 }

@@ -155,11 +155,16 @@ cursor. Realtime no reemplaza este mecanismo.
 
 ## 9. Transporte del POS Desktop
 
-- `SupabaseConfig.fromEnvironment()` lee `SUPABASE_URL` y `SUPABASE_ANON_KEY`
-  solo desde `--dart-define`; si falta una, la sincronización queda desactivada.
+- `SupabaseConfig.fromEnvironment()` lee `SUPABASE_ENVIRONMENT`, `SUPABASE_URL` y
+  `SUPABASE_ANON_KEY` solo desde `--dart-define`; si falta la URL o la clave, la
+  sincronización queda desactivada. `SUPABASE_ENVIRONMENT` (`staging` o
+  `production`) es obligatorio y selecciona la allowlist de host: solo HTTPS,
+  puerto 443, sin credenciales, rutas, consultas ni fragmentos. No hay host de
+  producción por defecto.
 - `SupabaseRpcInvoker` hace `POST /rest/v1/rpc/<función>` con `apikey` +
-  `Authorization: Bearer <JWT>`. El JWT se obtiene de la preferencia local
-  `supabase.access_token`; sin token no hay llamada (falla cerrado).
+  `Authorization: Bearer <JWT>`. El JWT se obtiene de `SecureSessionStore`
+  (Windows Credential Manager); si el almacenamiento seguro falla o no hay
+  sesión, no hay llamada (falla cerrado) y nunca se lee el token desde SQLite.
 - Errores HTTP: 401/408/429/5xx reintentables; 400/404/409 terminales. El código
   prefiere el `hint` del servidor y después el `code`.
 - `SupabaseSyncTransport` envuelve el payload como `{p_payload: ...}`, valida

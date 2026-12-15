@@ -9,8 +9,10 @@ import 'package:path_provider/path_provider.dart';
 import 'app.dart';
 import 'services/desktop_sync_service.dart';
 import 'services/rpc_invoker.dart';
+import 'services/session_store.dart';
 import 'services/supabase_config.dart';
 import 'services/supabase_sync_transport.dart';
+import 'services/windows_credential_vault.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,21 +31,98 @@ Future<void> main() async {
     '${dataDirectory.path}${Platform.pathSeparator}amalfi_pos.sqlite3',
   );
 
-  final syncService = await _openSyncService(database, dataDirectory);
+  final sessionStore = await _openSessionStore(database);
+  final syncService = await _openSyncService(
+    database,
+    dataDirectory,
+    sessionStore,
+  );
   if (syncService != null) {
     if (syncService.restoreWarning != null) {
       debugPrint(syncService.restoreWarning);
     }
-    _startSync(syncService, database);
+    _startSync(syncService, sessionStore!);
   }
 
   runApp(AmalfiDesktopApp(database: database));
 }
 
+/// Prepares secure session storage and, if needed, migrates the legacy
+/// plaintext token out of SQLite.
+///
+/// Returns `null` when secure storage is unavailable or migration failed. In
+/// that case sync stays disabled: the app never falls back to reading a JWT
+/// from SQLite.
+Future<SecureSessionStore?> _openSessionStore(LocalDatabase database) async {
+  if (!Platform.isWindows) {
+    debugPrint(
+      'Almacenamiento seguro no disponible en esta plataforma; '
+      'sincronización deshabilitada.',
+    );
+    return null;
+  }
+
+  final store = SecureSessionStore(vault: WindowsCredentialVault());
+  try {
+    final migration = await store.migrateLegacy(
+      readLegacyAccessToken: () =>
+          database.getLocalPreference('supabase.access_token'),
+      deleteLegacyAccessToken: () =>
+          database.removeLocalPreference('supabase.access_token'),
+    );
+    switch (migration.status) {
+      case LegacyMigrationStatus.noLegacySession:
+        break;
+      case LegacyMigrationStatus.migrated:
+        debugPrint('Sesión local migrada al almacenamiento seguro.');
+        break;
+      case LegacyMigrationStatus.retryPending:
+        debugPrint(
+          'La sesión segura se guardó, pero no se pudo borrar la copia '
+          'legacy; se reintentará al iniciar.',
+        );
+        break;
+      case LegacyMigrationStatus.conflict:
+        debugPrint(
+          'Existe una sesión segura distinta de la copia legacy; '
+          'no se borró la copia legacy.',
+        );
+        break;
+      case LegacyMigrationStatus.failed:
+        debugPrint(
+          'No se pudo migrar la sesión legacy '
+          '(${migration.error?.kind.name ?? 'desconocido'}); '
+          'sincronización deshabilitada.',
+        );
+        return null;
+    }
+  } catch (error) {
+    // Deliberately logs only the exception type: no token or key.
+    debugPrint(
+      'Almacenamiento seguro no disponible (${error.runtimeType}); '
+      'sincronización deshabilitada.',
+    );
+    return null;
+  }
+
+  // Probe the vault even when there was no legacy token. This is a read-only
+  // check: it never creates a fake session nor modifies an existing credential.
+  if (!await store.isAvailable()) {
+    debugPrint(
+      'Almacenamiento seguro no disponible; sincronización deshabilitada.',
+    );
+    return null;
+  }
+  return store;
+}
+
 Future<DesktopSyncService?> _openSyncService(
   LocalDatabase database,
   Directory dataDirectory,
+  SecureSessionStore? sessionStore,
 ) async {
+  if (sessionStore == null) return null;
+
   final SupabaseConfig config;
   try {
     final configured = SupabaseConfig.fromEnvironment();
@@ -54,10 +133,17 @@ Future<DesktopSyncService?> _openSyncService(
     return null;
   }
 
-  final invoker = SupabaseRpcInvoker(
+  final invoker = SupabaseRpcInvoker.fromConfig(
     config: config,
-    accessTokenProvider: () async =>
-        database.getLocalPreference('supabase.access_token'),
+    accessTokenProvider: () async {
+      try {
+        return (await sessionStore.load())?.accessToken;
+      } on SessionStorageException catch (error) {
+        // Returning null blocks the call instead of using an insecure token.
+        debugPrint('Lectura de sesión segura falló (${error.kind.name}).');
+        return null;
+      }
+    },
   );
   return DesktopSyncService.open(
     database: database,
@@ -67,15 +153,29 @@ Future<DesktopSyncService?> _openSyncService(
   );
 }
 
-void _startSync(DesktopSyncService service, LocalDatabase database) {
+void _startSync(DesktopSyncService service, SecureSessionStore sessionStore) {
   Future<void> run() async {
-    final token = database.getLocalPreference('supabase.access_token');
-    if (token == null || token.trim().isEmpty) return;
+    final SupabaseSession? session;
+    try {
+      session = await sessionStore.load();
+    } on SessionStorageException catch (error) {
+      debugPrint('Lectura de sesión segura falló (${error.kind.name}).');
+      return;
+    }
+    if (session == null || session.isEmpty) return;
+    if (session.isExpired(DateTime.now())) {
+      debugPrint(
+        'La sesión de Supabase está expirada localmente; '
+        'se omite la sincronización.',
+      );
+      return;
+    }
     try {
       final summary = await service.synchronize();
       if (summary.warning != null) debugPrint(summary.warning);
     } catch (error) {
-      debugPrint('Sincronización no disponible: $error');
+      // Only the type: a caught error must never print token material.
+      debugPrint('Sincronización no disponible (${error.runtimeType}).');
     }
   }
 

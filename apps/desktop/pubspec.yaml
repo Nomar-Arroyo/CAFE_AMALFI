@@ -44,6 +44,8 @@ dependencies:
   pdf: ^3.13.1
   printing: ^5.15.1
   http: ^1.6.0
+  ffi: ^2.1.4
+  win32: ^6.4.0
 
 dev_dependencies:
   flutter_test:

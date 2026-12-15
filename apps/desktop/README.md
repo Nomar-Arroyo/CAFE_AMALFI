@@ -43,12 +43,24 @@ intenta llamar al backend):
 
 ```powershell
 flutter run -d windows `
+  --dart-define=SUPABASE_ENVIRONMENT=staging `
   --dart-define=SUPABASE_URL=https://<ref>.supabase.co `
-  --dart-define=SUPABASE_ANON_KEY=<anon-key>
+  --dart-define=SUPABASE_ANON_KEY=<publishable-key>
 ```
 
-El JWT del usuario autenticado se guarda en la preferencia local
-`supabase.access_token`; sin token el ciclo de sincronización se omite.
+`SUPABASE_ENVIRONMENT` es obligatorio cuando hay URL y clave: acepta `staging` o
+`production` y solo admite el host explícito de cada entorno (allowlist). Se
+rechazan HTTP, hosts desconocidos, credenciales incrustadas, puertos distintos de
+443, rutas, consultas y fragmentos. No existe un valor por defecto de producción.
+El botón de prueba de conexión de Configuración lee la misma URL desde
+`SUPABASE_URL` y la clave desde `SUPABASE_PUBLISHABLE_KEY`.
+
+La sesión de Supabase ya no se guarda en SQLite. En Windows se almacena en el
+Credential Manager mediante `SecureSessionStore`; si el almacenamiento seguro no
+está disponible o falla, la sincronización queda deshabilitada y la app no
+reutiliza ningún token inseguro. Un token legacy en la preferencia
+`supabase.access_token` se migra una sola vez y solo se borra tras verificar la
+copia segura.
 
 ## Validación
 
