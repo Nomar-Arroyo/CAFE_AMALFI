@@ -5,13 +5,22 @@ import 'package:core_sync/core_sync.dart';
 
 import 'rpc_invoker.dart';
 
-/// Maps local outbox operations to the backend RPC contracts that are already
-/// published and receipt-compatible.
+/// Maps local outbox operations to the backend RPC contracts whose receipt
+/// returns the same `entity_id` that the outbox stores.
 ///
-/// Only `confirm_sale` qualifies today: its receipt returns the same
-/// `entity_id` that the outbox stores. Operations without a matching RPC keep
-/// their local state and produce a non-retryable `OPERATION_UNSUPPORTED` error
-/// so they are never reported as `SYNCED`.
+/// Mapped today:
+/// - `confirm_sale` → `rpc_confirm_sale` (the local payload already matches
+///   the `sale.v1` contract and carries `idempotency_key`).
+/// - `close_cash_session` → `rpc_close_cash_session` (the local payload is
+///   adapted to `cash.v1`: `schema_version`, `idempotency_key` and
+///   `closing_minor.usd_minor`; the server receipt returns the local
+///   `cash_session_id`).
+///
+/// `open_cash_session`, `adjust_inventory`, dining and production operations
+/// are not mapped yet: their backend RPC generates a server-side entity id or
+/// expects a different payload that cannot be correlated with the local
+/// outbox entity. They keep their local state and produce a non-retryable
+/// `OPERATION_UNSUPPORTED` error so they are never reported as `SYNCED`.
 class SupabaseSyncTransport implements SyncTransport {
   SupabaseSyncTransport({
     required this.invoker,
@@ -25,6 +34,7 @@ class SupabaseSyncTransport implements SyncTransport {
 
   static const defaultFunctionByOperation = {
     'confirm_sale': 'rpc_confirm_sale',
+    'close_cash_session': 'rpc_close_cash_session',
   };
 
   @override
@@ -96,6 +106,9 @@ class SupabaseSyncTransport implements SyncTransport {
         retryable: false,
       );
     }
+    if (envelope.operationType == 'close_cash_session') {
+      return _closeCashSessionPayload(envelope, decoded);
+    }
     if (decoded['idempotency_key'] != envelope.idempotencyKey) {
       return SyncError(
         code: 'PAYLOAD_MISMATCH',
@@ -114,6 +127,41 @@ class SupabaseSyncTransport implements SyncTransport {
       }
     }
     return decoded;
+  }
+
+  /// Adapts the local `close_cash_session` outbox payload (which has no
+  /// `schema_version`/`idempotency_key` and stores `counted_usd_minor`) to the
+  /// published `rpc_close_cash_session` contract (`cash.v1`).
+  Object _closeCashSessionPayload(
+    SyncEnvelope envelope,
+    Map<String, dynamic> decoded,
+  ) {
+    final sessionId = decoded['cash_session_id'];
+    final counted = decoded['counted_usd_minor'];
+    if (sessionId is! String || sessionId != envelope.entityId) {
+      return SyncError(
+        code: 'PAYLOAD_MISMATCH',
+        message: 'La sesión de caja del payload no coincide con la entidad en '
+            'outbox',
+        retryable: false,
+      );
+    }
+    if (counted is! String ||
+        counted.trim().isEmpty ||
+        int.tryParse(counted) == null) {
+      return SyncError(
+        code: 'PAYLOAD_INVALID',
+        message: 'El conteo de cierre de caja no es un entero en unidades '
+            'menores',
+        retryable: false,
+      );
+    }
+    return <String, dynamic>{
+      'schema_version': 'cash.v1',
+      'idempotency_key': envelope.idempotencyKey,
+      'cash_session_id': sessionId,
+      'closing_minor': <String, dynamic>{'usd_minor': counted},
+    };
   }
 
   SyncTransportResult _result(

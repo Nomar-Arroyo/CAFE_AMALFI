@@ -1,0 +1,538 @@
+TAP version 13
+# Subtest: esquema aplicado con RLS y privilegios mínimos
+ok 1 - esquema aplicado con RLS y privilegios mínimos
+  ---
+  duration_ms: 352.3276
+  type: 'test'
+  ...
+# Subtest: anon no lee tablas ni ejecuta RPC de personal
+ok 2 - anon no lee tablas ni ejecuta RPC de personal
+  ---
+  duration_ms: 63.3426
+  type: 'test'
+  ...
+# Subtest: helpers internos de app no son ejecutables por roles de cliente
+ok 3 - helpers internos de app no son ejecutables por roles de cliente
+  ---
+  duration_ms: 27.8267
+  type: 'test'
+  ...
+# Subtest: aislamiento por organización y denegación de escritura directa
+not ok 4 - aislamiento por organización y denegación de escritura directa
+  ---
+  duration_ms: 83.3351
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:306:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:313:12
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:307:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: cajero no administra configuración ni tablets
+ok 5 - cajero no administra configuración ni tablets
+  ---
+  duration_ms: 60.658
+  type: 'test'
+  ...
+# Subtest: venta atómica, idempotente y con recibo verificable
+not ok 6 - venta atómica, idempotente y con recibo verificable
+  ---
+  duration_ms: 22.4953
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:372:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:375:22
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:373:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: precio manipulado se rechaza, se audita y exige nueva clave
+not ok 7 - precio manipulado se rechaza, se audita y exige nueva clave
+  ---
+  duration_ms: 34.4736
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:449:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:452:22
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:450:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: stock insuficiente revierte la venta completa
+not ok 8 - stock insuficiente revierte la venta completa
+  ---
+  duration_ms: 22.3073
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:526:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:529:22
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:527:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: venta de mesa cierra sesión y libera la mesa
+not ok 9 - venta de mesa cierra sesión y libera la mesa
+  ---
+  duration_ms: 36.0236
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:579:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:582:22
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:580:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: terminal revocado no puede confirmar ventas
+not ok 10 - terminal revocado no puede confirmar ventas
+  ---
+  duration_ms: 24.2862
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:626:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:629:22
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:627:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: perfil deshabilitado no opera
+ok 11 - perfil deshabilitado no opera
+  ---
+  duration_ms: 28.9684
+  type: 'test'
+  ...
+# Subtest: pairing: código de un solo uso, hash persistido y vencimiento
+not ok 12 - pairing: código de un solo uso, hash persistido y vencimiento
+  ---
+  duration_ms: 15.4906
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:676:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:678:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:677:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: dispositivo revocado pierde acceso al menú
+not ok 13 - dispositivo revocado pierde acceso al menú
+  ---
+  duration_ms: 23.3648
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:731:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:733:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:732:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: menú de tablet sin productos sintéticos y con precios de servidor
+not ok 14 - menú de tablet sin productos sintéticos y con precios de servidor
+  ---
+  duration_ms: 29.5689
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:751:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:753:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:752:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: pedido de cliente: totales de servidor, producción y sin venta/pagos
+not ok 15 - pedido de cliente: totales de servidor, producción y sin venta/pagos
+  ---
+  duration_ms: 28.9166
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:767:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:769:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:768:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: cocina/barra actualizan el estado visible del pedido
+not ok 16 - cocina/barra actualizan el estado visible del pedido
+  ---
+  duration_ms: 20.7585
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:862:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:864:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:863:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: estación de producción limita lectura, envío y cambio de estado
+not ok 17 - estación de producción limita lectura, envío y cambio de estado
+  ---
+  duration_ms: 21.2886
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:930:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:932:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:931:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: venta de mesa consume las reservas del pedido sin liberarlas dos veces
+not ok 18 - venta de mesa consume las reservas del pedido sin liberarlas dos veces
+  ---
+  duration_ms: 105.2701
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1026:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1028:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1027:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: venta directa no consume ni libera reservas de una mesa
+not ok 19 - venta directa no consume ni libera reservas de una mesa
+  ---
+  duration_ms: 12.5729
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1159:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1161:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1160:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: venta de mesa libera las reservas de líneas no vendidas
+not ok 20 - venta de mesa libera las reservas de líneas no vendidas
+  ---
+  duration_ms: 6.5178
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1217:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1219:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1218:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: estación autorizada envía y avanza su comanda; el replay es idempotente
+not ok 21 - estación autorizada envía y avanza su comanda; el replay es idempotente
+  ---
+  duration_ms: 21.1372
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1321:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1324:22
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1322:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: cancelación del cliente libera reservas y es idempotente
+not ok 22 - cancelación del cliente libera reservas y es idempotente
+  ---
+  duration_ms: 19.2316
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1434:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1436:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1435:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: no se cancela un pedido que ya está en preparación
+not ok 23 - no se cancela un pedido que ya está en preparación
+  ---
+  duration_ms: 20.0626
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1502:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1504:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1503:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: descarga incremental de catálogo con cursor y alcance de sucursal
+not ok 24 - descarga incremental de catálogo con cursor y alcance de sucursal
+  ---
+  duration_ms: 116.4194
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1537:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1557:12
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1552:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: auditoría y movimientos son append-only
+ok 25 - auditoría y movimientos son append-only
+  ---
+  duration_ms: 60.3937
+  type: 'test'
+  ...
+# Subtest: lista blanca de ejecución y defaults estrictos
+not ok 26 - lista blanca de ejecución y defaults estrictos
+  ---
+  duration_ms: 79.3836
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1604:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1660:12
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1654:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: all_branches es explícito y deny-by-default
+not ok 27 - all_branches es explícito y deny-by-default
+  ---
+  duration_ms: 5.7693
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1681:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1684:12
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1682:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: sucursal ajena bloquea RPC, terminal y payload manipulados
+not ok 28 - sucursal ajena bloquea RPC, terminal y payload manipulados
+  ---
+  duration_ms: 19.9631
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1716:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1742:24
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1721:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: tablet no resuelve mesas ni códigos de otra organización/sucursal
+not ok 29 - tablet no resuelve mesas ni códigos de otra organización/sucursal
+  ---
+  duration_ms: 9.9005
+  type: 'test'
+  location: 'C:\\Users\\Acer\\Desktop\\Wojob\\CAFE_AMALFI\\supabase\\tests\\backend.test.mjs:1865:1'
+  failureType: 'testCodeFailure'
+  error: 'FORBIDDEN: sucursal fuera del alcance del perfil'
+  code: 'P0001'
+  name: 'error'
+  stack: |-
+    C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async rpc (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:85:15)
+    async newDevice (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:177:19)
+    async file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1867:20
+    async withTx (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:63:5)
+    async TestContext.<anonymous> (file:///C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/supabase/tests/backend.test.mjs:1866:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 6
+# fail 23
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4516.6029

@@ -99,6 +99,20 @@ async function expectReject(sql, params, pattern) {
   }
 }
 
+let savepointSeq = 0;
+
+// Ejecuta una denegación en un SAVEPOINT para que el error real de la
+// sentencia (y no 25P02 de una transacción ya abortada) sea el que se valide.
+async function expectRejectIsolated(sql, params, pattern) {
+  const name = `denial_${++savepointSeq}`;
+  await client.query(`savepoint ${name}`);
+  try {
+    return await expectReject(sql, params, pattern);
+  } finally {
+    await client.query(`rollback to savepoint ${name}`);
+  }
+}
+
 async function scalar(sql, params = []) {
   const res = await client.query(sql, params);
   const row = res.rows[0];
@@ -344,7 +358,9 @@ test('aislamiento por organización y denegación de escritura directa', async (
           idempotency_key: key('term'),
         }),
       ],
-      /BRANCH_INVALID/,
+      // El wrapper responde FORBIDDEN (no BRANCH_INVALID) para no revelar si
+      // la sucursal existe en otra organización.
+      /FORBIDDEN/,
     );
   });
 });
@@ -1766,7 +1782,7 @@ test('sucursal ajena bloquea RPC, terminal y payload manipulados', async () => {
     assert.equal(diningA2.accepted, true);
 
     await asUser(CASHIER_A);
-    await expectReject(
+    await expectRejectIsolated(
       'select public.rpc_open_cash_session($1::jsonb)',
       [
         JSON.stringify({
@@ -1778,7 +1794,7 @@ test('sucursal ajena bloquea RPC, terminal y payload manipulados', async () => {
       ],
       /FORBIDDEN/,
     );
-    await expectReject(
+    await expectRejectIsolated(
       'select public.rpc_close_cash_session($1::jsonb)',
       [
         JSON.stringify({
@@ -1796,7 +1812,7 @@ test('sucursal ajena bloquea RPC, terminal y payload manipulados', async () => {
       method: 'TARJETA',
     });
     saleA2.sale.branch_id = BRANCH_A2;
-    await expectReject(
+    await expectRejectIsolated(
       'select public.rpc_confirm_sale($1::jsonb)',
       [JSON.stringify(saleA2)],
       /FORBIDDEN/,
@@ -1807,14 +1823,14 @@ test('sucursal ajena bloquea RPC, terminal y payload manipulados', async () => {
       idempotencyKey: key('sale-cross'),
       method: 'TARJETA',
     });
-    await expectReject(
+    await expectRejectIsolated(
       'select public.rpc_confirm_sale($1::jsonb)',
       [JSON.stringify(saleCross)],
       /FORBIDDEN/,
     );
 
     await asUser(WAITER_A);
-    await expectReject(
+    await expectRejectIsolated(
       'select public.rpc_open_dining_session($1::jsonb)',
       [
         JSON.stringify({
@@ -1826,7 +1842,7 @@ test('sucursal ajena bloquea RPC, terminal y payload manipulados', async () => {
       ],
       /FORBIDDEN/,
     );
-    await expectReject(
+    await expectRejectIsolated(
       'select public.rpc_add_dining_item($1::jsonb)',
       [
         JSON.stringify({
@@ -1839,7 +1855,7 @@ test('sucursal ajena bloquea RPC, terminal y payload manipulados', async () => {
       ],
       /FORBIDDEN/,
     );
-    await expectReject(
+    await expectRejectIsolated(
       'select public.rpc_send_production($1::jsonb)',
       [
         JSON.stringify({

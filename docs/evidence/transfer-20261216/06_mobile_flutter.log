@@ -1,0 +1,204 @@
+=== mobile flutter analyze ===
+Analyzing mobile...                                             
+
+  error - Target of URI doesn't exist: 'package:supabase_flutter/supabase_flutter.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\core\session\supabase_manager_backend.dart:1:8 - uri_does_not_exist
+  error - Undefined class 'SupabaseClient'. Try changing the name to the name of an existing class, or creating a class with the name 'SupabaseClient' - lib\core\session\supabase_manager_backend.dart:9:9 - undefined_class
+  error - The name 'AuthException' isn't a type and can't be used in an on-catch clause. Try correcting the name to match an existing class - lib\core\session\supabase_manager_backend.dart:28:10 - non_type_in_catch_clause
+  error - The name 'AuthException' isn't a type and can't be used in an on-catch clause. Try correcting the name to match an existing class - lib\core\session\supabase_manager_backend.dart:39:10 - non_type_in_catch_clause
+  error - Target of URI doesn't exist: 'package:supabase_flutter/supabase_flutter.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\main.dart:4:8 - uri_does_not_exist
+  error - Undefined name 'Supabase'. Try correcting the name to one that is defined, or defining the name - lib\main.dart:21:9 - undefined_identifier
+  error - Undefined name 'Supabase'. Try correcting the name to one that is defined, or defining the name - lib\main.dart:27:53 - undefined_identifier
+  error - Target of URI doesn't exist: 'package:supabase_flutter/supabase_flutter.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - test\staging_backend_integration_test.dart:7:8 - uri_does_not_exist
+  error - Undefined class 'SupabaseClient'. Try changing the name to the name of an existing class, or creating a class with the name 'SupabaseClient' - test\staging_backend_integration_test.dart:20:3 - undefined_class
+  error - The function 'SupabaseClient' isn't defined. Try importing the library that defines 'SupabaseClient', correcting the name to the name of an existing function, or defining a function named 'SupabaseClient' - test\staging_backend_integration_test.dart:38:14 - undefined_function
+  error - Target of URI doesn't exist: 'package:shared_preferences/shared_preferences.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - test\supabase_initialization_test.dart:3:8 - uri_does_not_exist
+  error - Target of URI doesn't exist: 'package:supabase_flutter/supabase_flutter.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - test\supabase_initialization_test.dart:4:8 - uri_does_not_exist
+  error - Undefined name 'SharedPreferences'. Try correcting the name to one that is defined, or defining the name - test\supabase_initialization_test.dart:10:5 - undefined_identifier
+  error - Undefined name 'Supabase'. Try correcting the name to one that is defined, or defining the name - test\supabase_initialization_test.dart:13:11 - undefined_identifier
+  error - Undefined name 'Supabase'. Try correcting the name to one that is defined, or defining the name - test\supabase_initialization_test.dart:21:12 - undefined_identifier
+  error - Undefined name 'Supabase'. Try correcting the name to one that is defined, or defining the name - test\supabase_initialization_test.dart:22:12 - undefined_identifier
+
+16 issues found. (ran in 14.6s)
+analyze_exit=1
+=== mobile flutter test ===
+00:00 +0: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart
+Error: Couldn't resolve the package 'supabase_flutter' in 'package:supabase_flutter/supabase_flutter.dart'.
+test/staging_backend_integration_test.dart:7:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+import 'package:supabase_flutter/supabase_flutter.dart';
+       ^
+lib/core/session/supabase_manager_backend.dart:1:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+import 'package:supabase_flutter/supabase_flutter.dart';
+       ^
+lib/core/session/supabase_manager_backend.dart:9:9: Error: Type 'SupabaseClient' not found.
+  final SupabaseClient _client;
+        ^^^^^^^^^^^^^^
+test/staging_backend_integration_test.dart:20:3: Error: 'SupabaseClient' isn't a type.
+  SupabaseClient? client;
+  ^^^^^^^^^^^^^^
+test/staging_backend_integration_test.dart:38:14: Error: Method not found: 'SupabaseClient'.
+    client = SupabaseClient(url, publishableKey);
+             ^^^^^^^^^^^^^^
+lib/core/session/supabase_manager_backend.dart:9:9: Error: 'SupabaseClient' isn't a type.
+  final SupabaseClient _client;
+        ^^^^^^^^^^^^^^
+lib/core/session/supabase_manager_backend.dart:28:10: Error: 'AuthException' isn't a type.
+    } on AuthException {
+         ^^^^^^^^^^^^^
+lib/core/session/supabase_manager_backend.dart:39:10: Error: 'AuthException' isn't a type.
+    } on AuthException {
+         ^^^^^^^^^^^^^
+00:00 +0 -1: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart [E]
+  Failed to load "C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart":
+  Compilation failed for testPath=C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart: Error: Couldn't resolve the package 'supabase_flutter' in 'package:supabase_flutter/supabase_flutter.dart'.
+  test/staging_backend_integration_test.dart:7:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+  import 'package:supabase_flutter/supabase_flutter.dart';
+         ^
+  lib/core/session/supabase_manager_backend.dart:1:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+  import 'package:supabase_flutter/supabase_flutter.dart';
+         ^
+  lib/core/session/supabase_manager_backend.dart:9:9: Error: Type 'SupabaseClient' not found.
+    final SupabaseClient _client;
+          ^^^^^^^^^^^^^^
+  test/staging_backend_integration_test.dart:20:3: Error: 'SupabaseClient' isn't a type.
+    SupabaseClient? client;
+    ^^^^^^^^^^^^^^
+  test/staging_backend_integration_test.dart:38:14: Error: Method not found: 'SupabaseClient'.
+      client = SupabaseClient(url, publishableKey);
+               ^^^^^^^^^^^^^^
+  lib/core/session/supabase_manager_backend.dart:9:9: Error: 'SupabaseClient' isn't a type.
+    final SupabaseClient _client;
+          ^^^^^^^^^^^^^^
+  lib/core/session/supabase_manager_backend.dart:28:10: Error: 'AuthException' isn't a type.
+      } on AuthException {
+           ^^^^^^^^^^^^^
+  lib/core/session/supabase_manager_backend.dart:39:10: Error: 'AuthException' isn't a type.
+      } on AuthException {
+           ^^^^^^^^^^^^^
+  .
+00:00 +0 -2: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart [E]
+  Error: The Dart compiler exited unexpectedly.
+  package:flutter_tools/src/base/common.dart 34:3  throwToolExit
+  package:flutter_tools/src/compile.dart 1024:11   DefaultResidentCompiler._compile.<fn>
+  dart:async/zone_root.dart 48:47                  _rootRunUnary
+  dart:async/zone.dart 816:35                      _CustomZone.runUnary
+  dart:async/future_impl.dart 948:45               Future._propagateToListeners.handleValueCallback
+  dart:async/future_impl.dart 977:13               Future._propagateToListeners
+  dart:async/future_impl.dart 862:9                Future._propagateToListeners
+  dart:async/future_impl.dart 720:5                Future._completeWithValue
+  dart:async/future_impl.dart 804:7                Future._asyncCompleteWithValue.<fn>
+  dart:async/zone_root.dart 35:13                  _rootRun
+  dart:async/zone.dart 810:35                      _CustomZone.run
+  dart:async/zone.dart 702:7                       _CustomZone.runGuarded
+  dart:async/zone.dart 743:23                      _CustomZone.bindCallbackGuarded.<fn>
+  dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+  dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+  dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+  dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+  
+00:00 +0 -2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart: accepts an HTTPS Supabase URL and a publishable key
+00:00 +1 -2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart: rejects a service role JWT before client initialization
+00:00 +2 -2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart: rejects non-HTTPS Supabase URLs
+Error: Couldn't resolve the package 'shared_preferences' in 'package:shared_preferences/shared_preferences.dart'.
+Error: Couldn't resolve the package 'supabase_flutter' in 'package:supabase_flutter/supabase_flutter.dart'.
+test/supabase_initialization_test.dart:3:8: Error: Not found: 'package:shared_preferences/shared_preferences.dart'
+import 'package:shared_preferences/shared_preferences.dart';
+       ^
+test/supabase_initialization_test.dart:4:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+import 'package:supabase_flutter/supabase_flutter.dart';
+       ^
+test/supabase_initialization_test.dart:10:5: Error: Undefined name 'SharedPreferences'.
+    SharedPreferences.setMockInitialValues({});
+    ^^^^^^^^^^^^^^^^^
+test/supabase_initialization_test.dart:13:11: Error: Undefined name 'Supabase'.
+    await Supabase.initialize(
+          ^^^^^^^^
+test/supabase_initialization_test.dart:21:12: Error: Undefined name 'Supabase'.
+    expect(Supabase.instance.isInitialized, isTrue);
+           ^^^^^^^^
+test/supabase_initialization_test.dart:22:12: Error: Undefined name 'Supabase'.
+    expect(Supabase.instance.client.auth.currentSession, isNull);
+           ^^^^^^^^
+00:01 +3 -3: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/supabase_initialization_test.dart [E]
+  Failed to load "C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/supabase_initialization_test.dart":
+  Compilation failed for testPath=C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/supabase_initialization_test.dart: Error: Couldn't resolve the package 'shared_preferences' in 'package:shared_preferences/shared_preferences.dart'.
+  Error: Couldn't resolve the package 'supabase_flutter' in 'package:supabase_flutter/supabase_flutter.dart'.
+  test/supabase_initialization_test.dart:3:8: Error: Not found: 'package:shared_preferences/shared_preferences.dart'
+  import 'package:shared_preferences/shared_preferences.dart';
+         ^
+  test/supabase_initialization_test.dart:4:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+  import 'package:supabase_flutter/supabase_flutter.dart';
+         ^
+  test/supabase_initialization_test.dart:10:5: Error: Undefined name 'SharedPreferences'.
+      SharedPreferences.setMockInitialValues({});
+      ^^^^^^^^^^^^^^^^^
+  test/supabase_initialization_test.dart:13:11: Error: Undefined name 'Supabase'.
+      await Supabase.initialize(
+            ^^^^^^^^
+  test/supabase_initialization_test.dart:21:12: Error: Undefined name 'Supabase'.
+      expect(Supabase.instance.isInitialized, isTrue);
+             ^^^^^^^^
+  test/supabase_initialization_test.dart:22:12: Error: Undefined name 'Supabase'.
+      expect(Supabase.instance.client.auth.currentSession, isNull);
+             ^^^^^^^^
+  .
+Error: Couldn't resolve the package 'supabase_flutter' in 'package:supabase_flutter/supabase_flutter.dart'.
+lib/main.dart:4:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+import 'package:supabase_flutter/supabase_flutter.dart';
+       ^
+lib/core/session/supabase_manager_backend.dart:1:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+import 'package:supabase_flutter/supabase_flutter.dart';
+       ^
+lib/core/session/supabase_manager_backend.dart:9:9: Error: Type 'SupabaseClient' not found.
+  final SupabaseClient _client;
+        ^^^^^^^^^^^^^^
+lib/main.dart:21:9: Error: Undefined name 'Supabase'.
+  await Supabase.initialize(
+        ^^^^^^^^
+lib/main.dart:27:53: Error: Undefined name 'Supabase'.
+    AmalfiMobileApp(backend: SupabaseManagerBackend(Supabase.instance.client)),
+                                                    ^^^^^^^^
+lib/core/session/supabase_manager_backend.dart:9:9: Error: 'SupabaseClient' isn't a type.
+  final SupabaseClient _client;
+        ^^^^^^^^^^^^^^
+lib/core/session/supabase_manager_backend.dart:28:10: Error: 'AuthException' isn't a type.
+    } on AuthException {
+         ^^^^^^^^^^^^^
+lib/core/session/supabase_manager_backend.dart:39:10: Error: 'AuthException' isn't a type.
+    } on AuthException {
+         ^^^^^^^^^^^^^
+00:03 +3 -4: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/widget_test.dart [E]
+  Failed to load "C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/widget_test.dart":
+  Compilation failed for testPath=C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/widget_test.dart: Error: Couldn't resolve the package 'supabase_flutter' in 'package:supabase_flutter/supabase_flutter.dart'.
+  lib/main.dart:4:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+  import 'package:supabase_flutter/supabase_flutter.dart';
+         ^
+  lib/core/session/supabase_manager_backend.dart:1:8: Error: Not found: 'package:supabase_flutter/supabase_flutter.dart'
+  import 'package:supabase_flutter/supabase_flutter.dart';
+         ^
+  lib/core/session/supabase_manager_backend.dart:9:9: Error: Type 'SupabaseClient' not found.
+    final SupabaseClient _client;
+          ^^^^^^^^^^^^^^
+  lib/main.dart:21:9: Error: Undefined name 'Supabase'.
+    await Supabase.initialize(
+          ^^^^^^^^
+  lib/main.dart:27:53: Error: Undefined name 'Supabase'.
+      AmalfiMobileApp(backend: SupabaseManagerBackend(Supabase.instance.client)),
+                                                      ^^^^^^^^
+  lib/core/session/supabase_manager_backend.dart:9:9: Error: 'SupabaseClient' isn't a type.
+    final SupabaseClient _client;
+          ^^^^^^^^^^^^^^
+  lib/core/session/supabase_manager_backend.dart:28:10: Error: 'AuthException' isn't a type.
+      } on AuthException {
+           ^^^^^^^^^^^^^
+  lib/core/session/supabase_manager_backend.dart:39:10: Error: 'AuthException' isn't a type.
+      } on AuthException {
+           ^^^^^^^^^^^^^
+  .
+00:03 +3 -4: Some tests failed.
+
+Failing tests:
+  C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart
+  C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart
+  C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/supabase_initialization_test.dart: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/supabase_initialization_test.dart
+  C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/widget_test.dart: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/widget_test.dart
+test_exit=1

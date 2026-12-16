@@ -1,0 +1,20 @@
+== core_money ==
+Analyzing core_money...
+No issues found!
+EXIT_core_money=0
+== core_sync ==
+Analyzing core_sync...
+No issues found!
+EXIT_core_sync=0
+== data_local ==
+Analyzing data_local...
+No issues found!
+EXIT_data_local=0
+== data_migration ==
+Analyzing data_migration...
+No issues found!
+EXIT_data_migration=0
+== amalfi_brand_assets ==
+Analyzing amalfi_brand_assets...                                
+No issues found! (ran in 17.9s)
+EXIT_brand=0

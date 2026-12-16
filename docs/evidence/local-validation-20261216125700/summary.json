@@ -1,0 +1,132 @@
+{
+  "startedAt": "2026-12-16T12:57:00.225Z",
+  "postgresVersion": "postgres (PostgreSQL) 16.16",
+  "host": "127.0.0.1",
+  "port": 55432,
+  "database": "amalfi_val_20261216125700",
+  "postgresRolePresent": true,
+  "steps": [
+    {
+      "name": "crear base nueva",
+      "ok": true,
+      "detail": "amalfi_val_20261216125700"
+    },
+    {
+      "name": "bootstrap.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261126090000_0001_core_schema.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261126090100_0002_authz_rls.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261126090200_0003_commercial_rpc.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261126090300_0004_customer_sync.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261126090500_0005_production_station_reservations.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261126090600_0006_harden_app_grants.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261213090000_0007_branch_scope.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261213090100_0008_authz_helpers.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261213090200_0009_rpc_branch_checks.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261213090300_0010_internal_helpers.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migración 20261213090400_0011_privileges.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "seed/demo.sql",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inspección de esquema",
+      "ok": true,
+      "detail": "tablas=40, sin_rls=0"
+    },
+    {
+      "name": "suite oficial backend.test.mjs",
+      "ok": true,
+      "detail": "29/29 aprobadas"
+    },
+    {
+      "name": "suite adicional backend.additional.test.mjs",
+      "ok": true,
+      "detail": "8/8 aprobadas"
+    }
+  ],
+  "hashes": {
+    "bootstrap.sql": "95541098768bbbdbf40137dbf9a8c7077e314356f99fc88a6fe4e1029e2931ec",
+    "20261126090000_0001_core_schema.sql": "9480ed0ae14974b3e84c4a9c69581f978baf43df6d2076c705d0f25b88719c37",
+    "20261126090100_0002_authz_rls.sql": "e5387a420030e9226cd23f5029d51c0a6b0e2403a629b998217fbf8789984e4d",
+    "20261126090200_0003_commercial_rpc.sql": "71cef4d57a8a9e4eb6a76433a72b51c3bc6a09854b2e3d243a17f26b9d96fd6e",
+    "20261126090300_0004_customer_sync.sql": "8b32b8845fb4cd0f7488f916e57d7bc44cab9c5135865ef6c5fb6a732d24a079",
+    "20261126090500_0005_production_station_reservations.sql": "e94d00584b8956fb30b835d9ccf92288f3f121e2c599da56f5a03bc0fcc9620e",
+    "20261126090600_0006_harden_app_grants.sql": "3af29068763e0b0512472a04c3f50920d7e4589357001c8f0cf39ba378b12c55",
+    "20261213090000_0007_branch_scope.sql": "f2637e53b7cdd71eb44c535a23eb3881497d0c6c2b2b366e8653b2472756de3d",
+    "20261213090100_0008_authz_helpers.sql": "f8ae18e67b2252f0e1e94091c27789e9079a5e963a7498bd736d4604edf74861",
+    "20261213090200_0009_rpc_branch_checks.sql": "1697c054828ce884f5e108bea5f346ec49c90759fd5a59db9b879f561d634773",
+    "20261213090300_0010_internal_helpers.sql": "cab542f42e7eec9601155c9d7afb416eaf89c3ae049175d117ff4aeb4b1c09be",
+    "20261213090400_0011_privileges.sql": "c2fcc0899d35a009505a2231f60b8fe5e6b3a25b40477faf0bf47d38614e14af",
+    "seed/demo.sql": "cc26d62bc05ece047d388ef7c8884c3579f808073d9b2c60a84599fb738d237f"
+  },
+  "objects": {
+    "organizations": "2",
+    "profiles": "5",
+    "publicTables": "40",
+    "tablesWithoutRls": "0"
+  },
+  "official": {
+    "exitCode": 0,
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "skipped": 0
+  },
+  "additional": {
+    "exitCode": 0,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "skipped": 0
+  },
+  "ok": true,
+  "finishedAt": "2026-12-16T12:57:09.829Z"
+}

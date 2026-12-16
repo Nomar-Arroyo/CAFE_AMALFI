@@ -56,12 +56,12 @@ insert into auth.users(id, email) values
   ('dddddddd-dddd-4ddd-8ddd-ddddddddddd1', 'admin@ajena.demo')
 on conflict (id) do nothing;
 
-insert into public.profiles(id, organization_id, display_name) values
-  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc1', '11111111-1111-4111-8111-111111111111', 'Admin Demo'),
-  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc2', '11111111-1111-4111-8111-111111111111', 'Cajero Demo'),
-  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc3', '11111111-1111-4111-8111-111111111111', 'Cocina Demo'),
-  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc4', '11111111-1111-4111-8111-111111111111', 'Mesonero Demo'),
-  ('dddddddd-dddd-4ddd-8ddd-ddddddddddd1', '22222222-2222-4222-8222-222222222222', 'Admin Ajena')
+insert into public.profiles(id, organization_id, display_name, all_branches) values
+  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc1', '11111111-1111-4111-8111-111111111111', 'Admin Demo', true),
+  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc2', '11111111-1111-4111-8111-111111111111', 'Cajero Demo', false),
+  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc3', '11111111-1111-4111-8111-111111111111', 'Cocina Demo', false),
+  ('cccccccc-cccc-4ccc-8ccc-ccccccccccc4', '11111111-1111-4111-8111-111111111111', 'Mesonero Demo', false),
+  ('dddddddd-dddd-4ddd-8ddd-ddddddddddd1', '22222222-2222-4222-8222-222222222222', 'Admin Ajena', true)
 on conflict (id) do nothing;
 
 select app.install_default_roles('11111111-1111-4111-8111-111111111111');

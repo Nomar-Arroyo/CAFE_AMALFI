@@ -1,0 +1,5 @@
+ migrations | tables | without_rls | profiles | auth_users | sales | payments | cash_sessions | inventory_movements | production_orders | audit_logs | probe_leftovers | public_funcs_anon | public_funcs_authenticated | app_funcs_authenticated 
+------------+--------+-------------+----------+------------+-------+----------+---------------+---------------------+-------------------+------------+-----------------+-------------------+----------------------------+-------------------------
+         11 |     40 |           0 |        7 |          7 |     5 |        5 |             1 |                   2 |                 2 |          2 |               0 |                 7 |                         13 |                       5
+(1 row)
+

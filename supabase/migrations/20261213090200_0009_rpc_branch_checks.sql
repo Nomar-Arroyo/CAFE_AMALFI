@@ -194,6 +194,7 @@ declare
   v_terminal uuid := nullif(p_payload->>'terminal_id', '')::uuid;
   v_warehouse_branch uuid;
   v_terminal_branch uuid;
+  v_terminal_status text;
 begin
   perform app.require_profile();
 
@@ -208,17 +209,34 @@ begin
   end if;
 
   if v_terminal is not null then
-    select t.branch_id into v_terminal_branch
+    select t.branch_id, t.status
+      into v_terminal_branch, v_terminal_status
       from public.terminals t
      where t.id = v_terminal
        and t.organization_id = v_org;
-    if v_terminal_branch is not null then
-      perform app.assert_branch_allowed(v_org, v_terminal_branch);
-      if v_warehouse_branch is not null
-         and v_terminal_branch <> v_warehouse_branch then
-        raise exception 'FORBIDDEN: terminal y almacén de sucursales distintas'
-          using errcode = 'P0001', hint = 'FORBIDDEN';
+
+    -- Un terminal de otra organización, inexistente o revocado no puede
+    -- quedar como origen de un ajuste de inventario.
+    if v_terminal_branch is null or v_terminal_status <> 'active' then
+      if coalesce(p_payload->>'idempotency_key', '') <> '' then
+        return app.finish_conflict(
+          v_org, null, 'adjust_inventory',
+          p_payload->>'idempotency_key', p_payload->>'schema_version',
+          p_payload, 'TERMINAL_INVALID',
+          'Terminal inexistente, de otra organización o revocado'
+        );
       end if;
+      perform app.conflict(
+        'TERMINAL_INVALID',
+        'Terminal inexistente, de otra organización o revocado'
+      );
+    end if;
+
+    perform app.assert_branch_allowed(v_org, v_terminal_branch);
+    if v_warehouse_branch is not null
+       and v_terminal_branch <> v_warehouse_branch then
+      raise exception 'FORBIDDEN: terminal y almacén de sucursales distintas'
+        using errcode = 'P0001', hint = 'FORBIDDEN';
     end if;
   end if;
 
@@ -467,10 +485,42 @@ returns table (
 language plpgsql volatile security definer
 set search_path = public, pg_temp
 as $$
+declare
+  v_organization_id uuid;
+  v_branch_id uuid;
 begin
   if p_token is null or length(p_token) < 16 then
     perform app.conflict('DEVICE_SESSION_INVALID', 'Token de dispositivo requerido');
   end if;
+
+  select s.organization_id, d.branch_id
+    into v_organization_id, v_branch_id
+    from public.customer_device_sessions s
+    join public.customer_devices d on d.id = s.customer_device_id
+    join public.customer_table_bindings b
+      on b.customer_device_id = d.id and b.status = 'ACTIVE'
+    join public.dining_tables t on t.id = b.dining_table_id
+   where s.token_hash = app.hash_token(p_token)
+     and s.status = 'ACTIVE'
+     and s.expires_at > now()
+     and d.status = 'ACTIVE'
+     and s.organization_id = d.organization_id
+     and b.organization_id = d.organization_id
+     and t.organization_id = d.organization_id
+     and t.branch_id = d.branch_id
+     and t.active
+   limit 1;
+
+  if not found then
+    perform app.conflict(
+      'DEVICE_SESSION_INVALID',
+      'Sesión de dispositivo inválida, vencida o revocada'
+    );
+  end if;
+
+  -- Contexto de sucursal del dispositivo para acotar la idempotencia (0010).
+  perform set_config('app.device_organization_id', v_organization_id::text, true);
+  perform set_config('app.device_branch_id', v_branch_id::text, true);
 
   return query
   select s.organization_id, d.branch_id, d.id, b.dining_table_id, t.name, s.id
@@ -488,13 +538,6 @@ begin
      and t.organization_id = d.organization_id
      and t.branch_id = d.branch_id
      and t.active;
-
-  if not found then
-    perform app.conflict(
-      'DEVICE_SESSION_INVALID',
-      'Sesión de dispositivo inválida, vencida o revocada'
-    );
-  end if;
 end;
 $$;
 

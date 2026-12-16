@@ -47,6 +47,12 @@ catálogo y no se comparte entre modo demo y operación real.
 - Una clave que quedó en `CONFLICT` se replica: el reintento devuelve el mismo
   `{accepted:false, code}` en lugar de fallar por unicidad. La operación local
   se conserva y se reenvía corregida con una clave nueva.
+- **Alcance por sucursal (H8)**: cada operación y recibo persiste su `branch_id`
+  efectivo. Si un perfil de staff intenta consultar o reutilizar una clave de
+  otra sucursal, recibe `FORBIDDEN` sin metadatos; una tablet solo ve recibos de
+  la sucursal de su dispositivo. Esto aplica también a recibos con
+  `terminal_id = NULL` (por ejemplo, cierres de caja o conflictos registrados
+  sin terminal).
 
 ## 4. `confirm_sale` v1
 

@@ -1,0 +1,27 @@
+=== SUPABASE_ADMIN DEFAULT ACL IN PUBLIC ===
+f|postgres=X/supabase_admin, anon=X/supabase_admin, authenticated=X/supabase_admin, service_role=X/supabase_admin
+r|postgres=arwdDxtm/supabase_admin, anon=arwdDxtm/supabase_admin, authenticated=arwdDxtm/supabase_admin, service_role=arwdDxtm/supabase_admin
+S|postgres=rwU/supabase_admin, anon=rwU/supabase_admin, authenticated=rwU/supabase_admin, service_role=rwU/supabase_admin
+=== RESET 00_reset_tx.sql ===
+RESET_OK
+=== COUNTS AFTER RESET ===
+           t            | count 
+------------------------+-------
+ sales                  |     0
+ payments               |     0
+ cash_sessions          |     0
+ cash_movements         |     0
+ inventory_movements    |     0
+ production_orders      |     0
+ production_order_items |     0
+ audit_logs             |     0
+ dining_sessions        |     0
+ dining_session_items   |     0
+ terminals              |     0
+ sale_items             |     0
+ profiles               |     7
+ auth.users             |     7
+ roles                  |    14
+ products               |     5
+(16 rows)
+

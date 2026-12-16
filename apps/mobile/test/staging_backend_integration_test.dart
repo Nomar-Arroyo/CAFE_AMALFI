@@ -67,7 +67,10 @@ void main() {
       await service.signOut();
       expect(service.currentUserId, isNull);
     },
-    skip: configured ? false : 'Set staging API variables to run this test.',
+    skip: configured
+        ? false
+        : 'Set STAGING_SUPABASE_URL, STAGING_SUPABASE_PUBLISHABLE_KEY and '
+            'STAGING_USER_PASSWORD to run this test.',
   );
 
   test(
@@ -86,6 +89,9 @@ void main() {
       await service.signOut();
       expect(service.currentUserId, isNull);
     },
-    skip: configured ? false : 'Set staging API variables to run this test.',
+    skip: configured
+        ? false
+        : 'Set STAGING_SUPABASE_URL, STAGING_SUPABASE_PUBLISHABLE_KEY and '
+            'STAGING_USER_PASSWORD to run this test.',
   );
 }

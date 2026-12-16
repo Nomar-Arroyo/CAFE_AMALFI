@@ -1,8 +1,10 @@
 # Autorización y seguridad
 
-Estado: **implementado en PostgreSQL** (`20261126090100_0002_authz_rls.sql` y RPC
-`SECURITY DEFINER`), verificado por las pruebas de autorización, aislamiento y
-anónimo de `supabase/tests/backend.test.mjs`. No depende de la interfaz: una
+Estado: **implementado en PostgreSQL** (`20261126090100_0002_authz_rls.sql`,
+endurecido por 0006–0011 y RPC `SECURITY DEFINER`), verificado localmente en
+PostgreSQL 16.16 el 16 de diciembre de 2026 por las 29 pruebas de
+`supabase/tests/backend.test.mjs` y las 8 pruebas adicionales de
+`supabase/tests/backend.additional.test.mjs`. No depende de la interfaz: una
 tablet o un cliente no obtienen permisos por cambiar una opción en Flutter.
 
 ## 1. Modelo
@@ -25,22 +27,31 @@ servidor recalcula permisos en cada llamada.
 | `current_organization_id()` | Organización del perfil |
 | `has_permission_in(org, code)` | Permiso efectivo vía `profile_roles` → `role_permissions` |
 | `has_permission(code)` | Permiso en la organización actual |
-| `branch_allowed(org, branch)` | `org.read` y (sin restricciones o sucursal listada) |
+| `branch_allowed(org, branch)` | `org.read`, organización activa y (`all_branches=true` o sucursal listada en `profile_branches`) |
+| `assert_branch_allowed(org, branch)` | Eleva `FORBIDDEN` si la sucursal está fuera del alcance |
 | `assert_permission(code)` | Eleva `FORBIDDEN` |
 | `require_profile()` | Eleva `UNAUTHENTICATED` |
 | `assert_active_terminal(id, branch)` | Terminal activo de la organización/sucursal |
 | `conflict(code, msg)` | Eleva `P0001` con `hint = code` |
-| `lookup_receipt` / `record_receipt` | Idempotencia y recibo verificable |
-| `finish_conflict` | Guarda `sync_operations` CONFLICT + auditoría |
-| `issue_device_session` / `resolve_device` | Sesión y alcance de tablet |
+| `lookup_receipt` / `record_receipt` | Idempotencia y recibo verificable con sucursal efectiva |
+| `operation_branch` | Deriva la sucursal del recibo (terminal, entidad o payload) |
+| `receipt_branch_allowed` | Alcance de recibo para staff (`branch_allowed`) o tablet (sucursal del dispositivo) |
+| `finish_conflict` | Guarda `sync_operations` CONFLICT + auditoría con sucursal |
+| `issue_device_session` / `resolve_device` | Sesión y alcance de tablet (fija organización/sucursal en la transacción) |
 | `write_audit` | Auditoría con actor, terminal y organización actuales |
 
-Todos estos helpers son internos. La migración 0006 revoca `EXECUTE` de
-`PUBLIC` en el esquema `app`, retira `USAGE` a `anon` y deja `ALTER DEFAULT
-PRIVILEGES` sin `EXECUTE` para funciones futuras. Solo `authenticated` conserva
-los grants explícitos que necesitan las políticas RLS; las RPC `SECURITY
-DEFINER` los invocan como owner. Prueba: “helpers internos de app no son
-ejecutables por roles de cliente”.
+Todos estos helpers son internos. La migración 0011 aplica una lista blanca
+estricta: `anon` no tiene `USAGE` en `app` ni `EXECUTE` sobre helpers;
+`authenticated` conserva `EXECUTE` solo sobre los 5 helpers que necesitan las
+políticas RLS (`current_profile_id`, `current_organization_id`,
+`has_permission_in`, `branch_allowed`, `production_station_allows`) y sobre las
+13 RPC de personal de `public`; `anon` solo puede ejecutar las 7 RPC de tablet.
+El resto de funciones de `public` y `app` queda sin `EXECUTE` para clientes.
+Además se revocó el privilegio **global** por defecto de `EXECUTE` a `PUBLIC`
+para funciones nuevas del rol `postgres` (ver `0011_privileges.sql`).
+Pruebas: “helpers internos de app no son ejecutables por roles de cliente” y
+“lista blanca de ejecución y defaults estrictos”, más las pruebas adicionales
+de H3 (función nueva creada tras las migraciones).
 
 ## 3. Permisos
 
@@ -78,6 +89,9 @@ por el cliente.
 - `role_permissions` exige `settings.read` de la organización dueña del rol.
 - `customer_device_sessions` no tiene política: ni siquiera un perfil
   autenticado puede leer tokens o sesiones de tablets.
+- `sync_operations` y `sync_receipts` exigen además `branch_id is not null` y
+  `branch_allowed(organization_id, branch_id)`; una fila sin sucursal resoluble
+  no es visible para perfiles de staff.
 - No hay políticas de INSERT/UPDATE/DELETE. Las escrituras directas están
   revocadas para `anon` y `authenticated`; cualquier mutación pasa por RPC
   `SECURITY DEFINER` con `search_path` fijo.
@@ -89,11 +103,42 @@ tablets” y “perfil deshabilitado no opera”.
 
 ## 5. Alcance de sucursal
 
-Si un perfil no tiene filas en `profile_branches`, opera en toda la
-organización. Si tiene filas, `branch_allowed` solo devuelve verdadero para las
-sucursales listadas. Esto afecta lectura, RPC de caja/salón/terminales y la
-descarga de mesas en `rpc_pull_catalog`. Un administrador de otra organización no
-puede registrar terminales ni leer datos ajenos.
+El alcance es **deny-by-default** desde la migración 0007:
+
+- `profiles.all_branches = true` concede acceso explícito a todas las
+  sucursales de la propia organización (nunca de otra).
+- Con `all_branches = false`, el perfil solo alcanza las sucursales listadas en
+  `profile_branches`. Si no tiene ninguna fila, no alcanza ninguna sucursal.
+- `branch_allowed()` exige organización activa y `org.read`; no se infiere
+  acceso global por el nombre del rol. El seed asigna `all_branches=true` solo
+  a `ADMIN_A` y `ADMIN_B`; el resto de perfiles queda denegado hasta recibir
+  asignaciones explícitas.
+- Esto afecta lectura, RPC de caja/salón/terminales, recibos de sincronización
+  y la descarga de mesas en `rpc_pull_catalog`.
+
+### Contrato de errores
+
+Una sucursal fuera del alcance del perfil responde `FORBIDDEN` (`P0001`,
+`hint = 'FORBIDDEN'`), no `BRANCH_INVALID`, para no revelar la existencia de
+recursos de otra organización o sucursal. `BRANCH_INVALID` queda reservado para
+validaciones de payload dentro de la organización (por ejemplo, referencias
+internas incoherentes). Las pruebas adicionales de H2 verifican que el mensaje
+de `FORBIDDEN` no contiene `BRANCH_INVALID` ni identificadores ajenos.
+
+### Recibos de sincronización (H8)
+
+`sync_operations` y `sync_receipts` persisten `branch_id`, derivado por
+`app.operation_branch()` desde el terminal, la entidad o el payload. Al
+recuperar una clave (`lookup_receipt`):
+
+- Un perfil de staff solo accede a recibos/conflictos de una sucursal permitida;
+  si no, `FORBIDDEN` sin metadatos.
+- Una tablet solo accede a recibos de la sucursal de su dispositivo
+  (`app.device_branch_id`, fijada por `app.resolve_device` en la transacción).
+- Una clave de otra sucursal no se reutiliza ni sobrescribe la operación
+  existente, aunque `terminal_id` sea `NULL`.
+- Las lecturas directas de `sync_operations`/`sync_receipts` también filtran
+  por `branch_allowed`.
 
 ### Estación de producción
 
@@ -119,6 +164,11 @@ operación completas para administración, caja y mesoneros.
   pertenezca a la organización/sucursal y esté `active`.
 - `rpc_revoke_terminal` marca `revoked_at`; las ventas posteriores fallan con
   `TERMINAL_INVALID`.
+- `rpc_adjust_inventory` valida que el `terminal_id` (si se envía) exista,
+  pertenezca a la organización y esté `active`; si no, registra conflicto
+  `TERMINAL_INVALID` (o eleva el conflicto si no hay clave de idempotencia) sin
+  mover inventario. También rechaza que el almacén y el terminal sean de
+  sucursales distintas (`FORBIDDEN`).
 
 ## 7. Tablets de cliente
 

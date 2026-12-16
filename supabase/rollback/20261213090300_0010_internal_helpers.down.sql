@@ -1,7 +1,31 @@
--- Rollback 0010: restaura lookup_receipt (0005), record_receipt, write_audit e
--- install_default_roles (0002) al comportamiento anterior.
--- Orden de reversión completo: 0009 -> 0008 -> 0010 -> 0007 -> 0011. Este script elimina las
--- validaciones de organización/terminal/sucursal añadidas en 0010.
+-- Rollback 0010: revierte el endurecimiento de recibos, la sucursal efectiva en
+-- sync_operations/sync_receipts y la unicidad de sale_number.
+-- Restaura lookup_receipt (0005), record_receipt, finish_conflict (0003),
+-- write_audit e install_default_roles (0002) y las políticas de lectura de
+-- sincronización (0002).
+-- Orden de reversión completo: 0009 -> 0008 -> 0010 -> 0007 -> 0011.
+
+drop policy if exists sync_operations_select on public.sync_operations;
+create policy sync_operations_select on public.sync_operations
+  for select to authenticated
+  using (organization_id = app.current_organization_id()
+         and app.has_permission_in(organization_id, 'sync.read'));
+
+drop policy if exists sync_receipts_select on public.sync_receipts;
+create policy sync_receipts_select on public.sync_receipts
+  for select to authenticated
+  using (organization_id = app.current_organization_id()
+         and app.has_permission_in(organization_id, 'sync.read'));
+
+drop index if exists public.uq_sales_org_sale_number;
+drop index if exists public.idx_sync_operations_branch;
+drop index if exists public.idx_sync_receipts_branch;
+alter table public.sync_operations drop column if exists branch_id;
+alter table public.sync_receipts drop column if exists branch_id;
+
+drop function if exists app.receipt_branch_allowed(uuid, uuid, uuid);
+drop function if exists app.operation_branch(uuid, uuid, text, text, uuid, jsonb);
+drop function if exists app.lookup_receipt(uuid, text, uuid);
 
 create or replace function app.lookup_receipt(p_organization uuid, p_key text)
 returns jsonb
@@ -106,6 +130,57 @@ begin
     'idempotency_key', p_idempotency_key,
     'remote_version', p_remote_version,
     'applied_at', now()
+  );
+end;
+$$;
+
+create or replace function app.finish_conflict(
+  p_organization uuid,
+  p_terminal uuid,
+  p_operation_type text,
+  p_key text,
+  p_schema_version text,
+  p_payload jsonb,
+  p_hint text,
+  p_message text
+) returns jsonb
+language plpgsql security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_operation uuid;
+begin
+  if p_key is null or p_key = '' then
+    return jsonb_build_object('accepted', false, 'code', p_hint, 'message', p_message);
+  end if;
+
+  insert into public.sync_operations(
+    organization_id, terminal_id, operation_type, entity_type, entity_id,
+    idempotency_key, schema_version, payload, status, conflict_code
+  ) values (
+    p_organization, p_terminal, p_operation_type, 'operation', gen_random_uuid(),
+    p_key, coalesce(p_schema_version, 'unknown'), coalesce(p_payload, '{}'::jsonb),
+    'CONFLICT', p_hint
+  )
+  on conflict (organization_id, idempotency_key) do update
+    set status = 'CONFLICT', conflict_code = excluded.conflict_code
+  returning id into v_operation;
+
+  insert into public.audit_logs(
+    organization_id, terminal_id, profile_id, action, entity_type, entity_id,
+    reason, after_json, occurred_at
+  ) values (
+    p_organization, p_terminal, app.current_profile_id(),
+    'SYNC_OPERATION_CONFLICT', p_operation_type, v_operation, p_hint,
+    jsonb_build_object('code', p_hint, 'message', p_message), now()
+  );
+
+  return jsonb_build_object(
+    'accepted', false,
+    'code', p_hint,
+    'message', p_message,
+    'operation_id', v_operation,
+    'idempotency_key', p_key
   );
 end;
 $$;

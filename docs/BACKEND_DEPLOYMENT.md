@@ -1,12 +1,14 @@
 # Despliegue del backend
 
 Este documento describe cómo llevar las migraciones a un proyecto Supabase.
-El backend fue verificado localmente contra PostgreSQL 19 con 19 pruebas de
-integración y en GitHub Actions contra PostgreSQL 16 con 19/19 pruebas
-(migraciones 0001–0004). La suite ampliada a 25 pruebas con las migraciones 0005
-y 0006 pasó localmente en PostgreSQL 17 en dos ejecuciones consecutivas, pero
-todavía no se ha ejecutado en GitHub Actions. **No se ha desplegado a un
-proyecto Supabase real** desde este entorno.
+El backend está verificado localmente el 16 de diciembre de 2026 en PostgreSQL
+16.16 desde una base vacía (bootstrap + migraciones 0001–0011 + seed): suite
+oficial 29/29 y pruebas adicionales 8/8 (evidencia en
+`docs/evidence/transfer-20261216/14_local_validate_scripted/`). El paquete de
+migración a Staging está preparado en `docs/transfer-20261216/PAQUETE_STAGING.md`.
+**No se ha desplegado ni validado en un proyecto Supabase real** (Staging o
+Producción) desde este entorno; esa operación queda pendiente de autorización
+expresa.
 
 ## 1. Requisitos
 
@@ -151,19 +153,30 @@ Prueba también desde un cliente con la clave `anon`:
 
 ## 6. Staging y CI
 
-- Ejecuta `supabase/tests/backend.test.mjs` contra un PostgreSQL efímero en CI
-  (job `backend` de `.github/workflows/ci.yml`).
+- Validación local reproducible (PostgreSQL 16.16 portable, base nueva):
+  `node supabase/scripts/local-validate.mjs validate`. Ejecuta la suite oficial
+  (29) y la adicional (8) y guarda hashes, esquema y logs.
+- `supabase/tests/backend.test.mjs` también se ejecuta contra PostgreSQL 16 en
+  CI (job `backend` de `.github/workflows/ci.yml`); el job no se ha re-ejecutado
+  en GitHub Actions tras las migraciones 0007–0011.
 - Para staging, repite el orden de migraciones en una base vacía y luego carga
-  datos de prueba no productivos.
+  datos de prueba no productivos. El paquete preparado (hashes, orden, backup,
+  verificaciones, rollback revisado, matriz de grants, casos remotos y usuarios
+  sintéticos) está en `docs/transfer-20261216/PAQUETE_STAGING.md`.
 - No ejecutes migraciones destructivas ni borres datos reales sin autorización.
 - Toda corrección de esquema va en una migración nueva; no edites migraciones ya
-  aplicadas.
+  aplicadas. Las migraciones 0009–0011 de este repositorio se corrigieron antes
+  de cualquier despliegue remoto (no hay historial aplicado en Supabase).
 
 ## 7. Limitaciones conocidas
 
-- El job de backend de GitHub Actions pasó 19/19 en PostgreSQL 16 con las
-  migraciones 0001–0004; la suite de 25 pruebas con 0005/0006 aún no se ha
-  corrido en CI.
+- La validación local está en verde (29/29 oficiales + 8/8 adicionales en
+  PostgreSQL 16.16); la ejecución en Supabase Staging y en GitHub Actions con
+  0007–0011 sigue pendiente.
+- Diferencias de plataforma no reproducibles en PostgreSQL estándar:
+  `service_role` sin grants de tabla en el bootstrap local (en Supabase tiene
+  privilegios administrativos) y `supabase_admin` inexistente en local. Ver
+  H6/H7 en `docs/transfer-20261216/INFORME_FINAL_TRANSFERENCIA.md`.
 - No hay despliegue Supabase ejecutado en este entorno.
 - No se implementaron Edge Functions ni Realtime; el transporte usa RPC y el
   cliente consulta el estado.

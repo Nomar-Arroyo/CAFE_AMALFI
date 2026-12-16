@@ -1,0 +1,23 @@
+== BASELINE PIPELINE 2026-12-16T07:31:37-04:00 ==
+-- APPLY 20261126090000_0001_core_schema.sql
+-- APPLY 20261126090100_0002_authz_rls.sql
+-- APPLY 20261126090200_0003_commercial_rpc.sql
+-- APPLY 20261126090300_0004_customer_sync.sql
+-- APPLY 20261126090500_0005_production_station_reservations.sql
+-- APPLY 20261126090600_0006_harden_app_grants.sql
+-- APPLY 20261213090000_0007_branch_scope.sql
+-- APPLY 20261213090100_0008_authz_helpers.sql
+-- APPLY 20261213090200_0009_rpc_branch_checks.sql
+-- APPLY 20261213090300_0010_internal_helpers.sql
+-- APPLY 20261213090400_0011_privileges.sql
+-- APPLY seed/demo.sql
+ install_default_roles 
+-----------------------
+ 
+(1 row)
+
+ install_default_roles 
+-----------------------
+ 
+(1 row)
+

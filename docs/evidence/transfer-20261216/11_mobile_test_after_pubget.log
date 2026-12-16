@@ -1,0 +1,15 @@
+00:00 +0: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart
+00:00 +0: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart: accepts an HTTPS Supabase URL and a publishable key
+00:00 +1: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart: rejects a service role JWT before client initialization
+00:00 +2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/mobile_config_test.dart: rejects non-HTTPS Supabase URLs
+00:01 +3: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart: (setUpAll)
+00:01 +3: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart: manager authenticates, reads profile and permissions, refreshes and logs out
+  Skip: Set staging API variables to run this test.
+00:01 +3 ~1: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart: restricted user is denied the manager profile and permission view
+  Skip: Set staging API variables to run this test.
+00:01 +3 ~2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/staging_backend_integration_test.dart: (tearDownAll)
+00:01 +3 ~2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/supabase_initialization_test.dart: Supabase initializes with empty persisted auth storage
+00:01 +4 ~2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/widget_test.dart: manager can log in, see their profile and sign out
+00:03 +5 ~2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/widget_test.dart: user without the manager permission is denied
+00:03 +6 ~2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/apps/mobile/test/widget_test.dart: restores an existing authenticated session on startup
+00:03 +7 ~2: All tests passed!

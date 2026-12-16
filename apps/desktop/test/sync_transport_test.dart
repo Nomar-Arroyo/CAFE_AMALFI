@@ -368,6 +368,84 @@ void main() {
       expect(result.error!.retryable, isFalse);
     });
 
+    test('adapts close_cash_session payload to the cash.v1 RPC contract',
+        () async {
+      final invoker = _FakeInvoker((function, payload) async {
+        expect(function, 'rpc_close_cash_session');
+        expect(payload, {
+          'schema_version': 'cash.v1',
+          'idempotency_key': 'close-cash:session-1',
+          'cash_session_id': 'session-1',
+          'closing_minor': {'usd_minor': '1200'},
+        });
+        return {
+          'accepted': true,
+          'duplicate': false,
+          'operation_id': 'op-close',
+          'operation_type': 'close_cash_session',
+          'entity_id': 'session-1',
+          'idempotency_key': 'close-cash:session-1',
+          'remote_version': 1,
+        };
+      });
+      final transport = SupabaseSyncTransport(invoker: invoker);
+      final envelope = SyncEnvelope(
+        operationId: 'outbox-close',
+        idempotencyKey: 'close-cash:session-1',
+        operationType: 'close_cash_session',
+        entityId: 'session-1',
+        organizationId: 'org-1',
+        terminalId: 'terminal-1',
+        baseVersion: 2,
+        payloadJson: jsonEncode({
+          'cash_session_id': 'session-1',
+          'expected_usd_minor': '1000',
+          'counted_usd_minor': '1200',
+          'difference_usd_minor': '200',
+        }),
+      );
+
+      final result = await transport.send(envelope);
+
+      expect(result.receipt, isNotNull);
+      expect(result.receipt!.entityId, 'session-1');
+      expect(result.receipt!.operationType, 'close_cash_session');
+      expect(result.receipt!.idempotencyKey, 'close-cash:session-1');
+      expect(result.receipt!.remoteVersion, 1);
+      expect(invoker.calls, hasLength(1));
+    });
+
+    test('rejects close_cash_session payloads with mismatched session or amount',
+        () async {
+      final invoker = _FakeInvoker(
+        (function, payload) async => throw StateError('must not be called'),
+      );
+      final transport = SupabaseSyncTransport(invoker: invoker);
+      SyncEnvelope closeEnvelope(Map<String, dynamic> payload) => SyncEnvelope(
+            operationId: 'outbox-close',
+            idempotencyKey: 'close-cash:session-1',
+            operationType: 'close_cash_session',
+            entityId: 'session-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 2,
+            payloadJson: jsonEncode(payload),
+          );
+
+      final wrongSession = await transport.send(closeEnvelope({
+        'cash_session_id': 'other-session',
+        'counted_usd_minor': '1200',
+      }));
+      expect(wrongSession.error!.code, 'PAYLOAD_MISMATCH');
+
+      final badAmount = await transport.send(closeEnvelope({
+        'cash_session_id': 'session-1',
+        'counted_usd_minor': 'not-a-number',
+      }));
+      expect(badAmount.error!.code, 'PAYLOAD_INVALID');
+      expect(invoker.calls, isEmpty);
+    });
+
     test('rejects a receipt without operation or entity', () async {
       final invoker = _FakeInvoker(
         (function, payload) async => {

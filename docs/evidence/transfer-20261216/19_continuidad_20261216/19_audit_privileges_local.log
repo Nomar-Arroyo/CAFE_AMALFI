@@ -1,0 +1,14 @@
+Auditoría de privilegios — destino: (local)
+PASS anon sin EXECUTE en funciones de app -> 0 de 0
+PASS anon solo ejecuta las 7 RPC de tablet -> 7 permitidas
+PASS authenticated solo ejecuta los 5 helpers RLS de app -> 5 permitidas
+PASS authenticated solo ejecuta las 13 RPC de personal -> 13 permitidas
+PASS PUBLIC sin EXECUTE en funciones de app/public -> 0 funciones
+PASS anon sin privilegios de tabla/secuencia en public -> 0 grants de tabla, 0 de secuencia
+PASS authenticated sin escritura directa en tablas ni privilegios de secuencia -> 0 grants de escritura, 0 de secuencia
+PASS anon/authenticated sin CREATE en esquemas public/app -> sin CREATE
+PASS objetos de public/app propiedad de postgres -> todos propiedad de postgres
+PASS default privileges de postgres sin EXECUTE para PUBLIC en funciones -> 0 concesiones a PUBLIC
+PASS default privileges de supabase_admin -> rol ausente (PostgreSQL estándar)
+
+Resumen auditoría: 11/11 OK

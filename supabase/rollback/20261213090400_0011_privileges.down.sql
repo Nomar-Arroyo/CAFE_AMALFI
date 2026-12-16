@@ -45,3 +45,7 @@ alter default privileges for role postgres in schema public
   revoke execute on functions from public;
 alter default privileges for role postgres in schema app
   revoke execute on functions from public;
+-- Revierte la revocación GLOBAL de EXECUTE para funciones introducida en 0011
+-- (sin IN SCHEMA). Debe ser el último paso para no reabrir funciones futuras.
+alter default privileges for role postgres
+  grant execute on functions to public;

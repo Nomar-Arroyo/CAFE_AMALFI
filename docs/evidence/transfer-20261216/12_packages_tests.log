@@ -1,0 +1,71 @@
+===== core_money =====
+00:00 +0: loading test\money_test.dart
+00:00 +0: test\money_test.dart: Money parses and formats exact minor units
+00:00 +1: test\money_test.dart: Money rejects excess decimal scale and malformed values
+00:00 +2: test\money_test.dart: Money adds and subtracts only matching currencies
+00:00 +3: test\money_test.dart: Money handles arbitrarily large integer minor units
+00:00 +4: test\money_test.dart: RoundingPolicy rounds half up for positive and negative ratios
+00:00 +5: test\money_test.dart: RoundingPolicy supports half even
+00:00 +6: test\money_test.dart: ExchangeRate and Conversion converts USD to VES exactly and preserves historical rate
+00:00 +7: test\money_test.dart: ExchangeRate and Conversion rejects a rate outside its effective interval
+00:00 +8: test\money_test.dart: ExchangeRate and Conversion settles mixed USD and VES payments
+00:00 +9: test\money_test.dart: ExchangeRate and Conversion calculates remaining balance and change
+00:00 +10: test\money_test.dart: TaxCalculation does not enable taxes without an explicit rule
+00:00 +11: test\money_test.dart: TaxCalculation calculates an explicitly supplied tax rule
+00:00 +12: All tests passed!
+EXIT_core_money=0
+===== core_sync =====
+00:00 +0: loading test\sync_engine_test.dart
+00:00 +0: test\sync_engine_test.dart: RetryPolicy uses exponential backoff and bounded jitter
+00:00 +1: test\sync_engine_test.dart: RetryPolicy stops at configured attempt limit
+00:00 +2: test\sync_engine_test.dart: SyncInbox returns the original receipt for repeated idempotency key
+00:00 +3: test\sync_engine_test.dart: SyncEngine stores a receipt and marks operation synced
+00:00 +4: test\sync_engine_test.dart: SyncEngine does not resend an already received idempotency key
+00:00 +5: test\sync_engine_test.dart: SyncEngine persists errors and schedules the next attempt
+00:00 +6: test\sync_engine_test.dart: SyncEngine creates a reviewable commercial conflict
+00:00 +7: test\sync_engine_test.dart: SyncEngine rejects a receipt correlated to another entity
+00:00 +8: test\sync_engine_test.dart: SyncEngine rejects a receipt that is not accepted
+00:00 +9: test\sync_engine_test.dart: SyncEngine does not confuse distinct sales with equal payload
+00:00 +10: test\sync_engine_test.dart: SyncEngine persists cursor only as a ChangeCursor value
+00:00 +11: test\sync_engine_test.dart: SyncEngine exports the live engine state as a snapshot
+00:00 +12: test\sync_engine_test.dart: SyncEngine round-trips a snapshot through JSON
+00:00 +13: test\sync_engine_test.dart: SyncEngine rejects an unsupported snapshot version
+00:00 +14: All tests passed!
+EXIT_core_sync=0
+===== data_local =====
+00:00 +0: loading test\local_database_test.dart
+00:00 +0: test\local_database_test.dart: SQLite migrations applies migration once and enables foreign keys
+00:00 +1: test\local_database_test.dart: SQLite migrations reopens a file database and preserves migration state
+00:00 +2: test\local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:02 +3: test\local_database_test.dart: local profiles and demo isolation allows simulated sales only in the isolated demo database
+00:03 +4: test\local_database_test.dart: local workspace and operations loads clearly marked demo products without making them syncable
+00:04 +5: test\local_database_test.dart: local workspace and operations stock adjustment is audited and cannot consume reserved inventory
+00:05 +6: test\local_database_test.dart: local workspace and operations configures workspace, creates inventory and records a cash sale
+00:06 +7: test\local_database_test.dart: local workspace and operations keeps products excluded from offline sale out of POS catalog
+00:07 +8: test\local_database_test.dart: confirmed local sale writes sale, items, payment, inventory and outbox together
+00:08 +9: test\local_database_test.dart: confirmed local sale rolls back every effect when stock is insufficient
+00:09 +10: test\local_database_test.dart: confirmed local sale same idempotency key returns existing sale without duplicate
+00:10 +11: test\local_database_test.dart: confirmed local sale does not confuse distinct sales with equal total
+00:11 +12: test\local_database_test.dart: outbox and cursors persists pending state, sync receipt and cursor
+00:11 +13: test\local_database_test.dart: outbox and cursors retains conflicts and stops retrying them
+00:12 +14: test\local_database_test.dart: local dining, production and checkout reserves stock, routes station tickets and atomically pays table
+00:14 +15: test\local_database_test.dart: local dining, production and checkout rejects invalid production transitions and releases removed stock
+00:14 +16: test\local_database_test.dart: fail-closed authorization rejects operations when no local session is active
+00:15 +17: test\local_database_test.dart: fail-closed authorization rejects operations after the session is revoked
+00:16 +18: test\local_database_test.dart: fail-closed authorization rejects operations after the session expires
+00:17 +19: test\local_database_test.dart: fail-closed authorization rejects sales for another terminal or without a cash session
+00:18 +20: test\local_database_test.dart: sale outbox payload queues the complete sale.v1 contract
+00:19 +21: test\local_database_test.dart: local preferences removes a stored preference without touching the others
+00:19 +22: test\local_database_test.dart: local preferences removing a missing preference is a no-op
+00:19 +23: All tests passed!
+EXIT_data_local=0
+===== data_migration =====
+00:00 +0: loading test\beta_importer_test.dart
+00:00 +0: test\beta_importer_test.dart: Beta importer preview accepts an explicitly synthetic export
+00:00 +1: test\beta_importer_test.dart: Beta importer preview rejects real data in synthetic-only mode
+00:00 +2: test\beta_importer_test.dart: Beta importer preview detects duplicate Beta identifiers
+00:00 +3: test\beta_importer_test.dart: Beta importer preview reports malformed product references
+00:00 +4: test\beta_importer_test.dart: transactional import and reconciliation imports catalog and profile in one transaction
+00:00 +5: test\beta_importer_test.dart: transactional import and reconciliation rejects import after JSON changes
+00:00 +6: All tests passed!
+EXIT_data_migration=0

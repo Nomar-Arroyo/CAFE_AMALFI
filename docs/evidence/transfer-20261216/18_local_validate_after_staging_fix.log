@@ -1,0 +1,35 @@
+waiting for server to start............... done
+server started
+PostgreSQL activo en 127.0.0.1:55432 (rol local postgres verificado).
+OK  crear base nueva — amalfi_val_after_staging_20261216
+OK  bootstrap.sql
+OK  migración 20261126090000_0001_core_schema.sql
+OK  migración 20261126090100_0002_authz_rls.sql
+OK  migración 20261126090200_0003_commercial_rpc.sql
+OK  migración 20261126090300_0004_customer_sync.sql
+OK  migración 20261126090500_0005_production_station_reservations.sql
+OK  migración 20261126090600_0006_harden_app_grants.sql
+OK  migración 20261213090000_0007_branch_scope.sql
+OK  migración 20261213090100_0008_authz_helpers.sql
+OK  migración 20261213090200_0009_rpc_branch_checks.sql
+OK  migración 20261213090300_0010_internal_helpers.sql
+OK  migración 20261213090400_0011_privileges.sql
+ install_default_roles 
+-----------------------
+ 
+(1 row)
+
+ install_default_roles 
+-----------------------
+ 
+(1 row)
+
+OK  seed/demo.sql
+OK  inspección de esquema — tablas=40, sin_rls=0
+OK  suite oficial backend.test.mjs — 29/29 aprobadas
+OK  suite adicional backend.additional.test.mjs — 8/8 aprobadas
+waiting for server to shut down..... done
+server stopped
+PostgreSQL detenido.
+Evidencias: C:\Users\Acer\Desktop\Wojob\CAFE_AMALFI\docs\evidence\transfer-20261216\18_local_validate_after_staging_fix
+VALIDACIÓN LOCAL APROBADA

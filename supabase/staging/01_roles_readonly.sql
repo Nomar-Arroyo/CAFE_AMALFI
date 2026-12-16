@@ -1,6 +1,8 @@
 -- Roles y perfiles de SOLO LECTURA para staging.
--- Ejecutar como owner (postgres) sobre una base con 0001-0006 y seed/demo.sql.
+-- Ejecutar como owner (postgres) sobre una base con 0001-0011 y seed/demo.sql.
 -- No usar en producción: crea roles y perfiles de prueba.
+-- Nota H1: los perfiles se crean con all_branches=false (default) y reciben
+-- sus sucursales explícitas en profile_branches (paso 6).
 
 -- 1) Roles personalizados por organización (Café Amalfi demo).
 insert into public.roles(organization_id, code, name, is_system) values

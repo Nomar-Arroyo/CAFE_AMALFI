@@ -41,7 +41,7 @@ Verificado el 26 de noviembre de 2026 ejecutando analyze y pruebas locales.
 | `apps/desktop` | Funcional en desarrollo | analyze limpio, 8 pruebas |
 | `apps/mobile` | Scaffold | analyze limpio, 1 prueba |
 | CI | Paquetes, Desktop, Mobile y backend | `.github/workflows/ci.yml` (backend pendiente de primera ejecución en GitHub) |
-| Backend | Implementado y probado localmente | 6 migraciones, 25 pruebas; no desplegado a Supabase |
+| Backend | Implementado y probado localmente | 11 migraciones (0001–0011), 29 pruebas oficiales + 8 adicionales en PostgreSQL 16.16 (16 dic 2026); no desplegado a Supabase |
 
 Separación que debe mantenerse en la comunicación del proyecto:
 

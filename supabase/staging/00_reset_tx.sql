@@ -1,6 +1,7 @@
 -- Elimina SOLO los datos sintéticos transaccionales de 02_synthetic_tx.sql.
--- Sirve para dejar la base en el estado que esperan las 25 pruebas de backend
--- (migraciones + seed/demo.sql + roles), antes de volver a sembrar el dashboard.
+-- Sirve para dejar la base en el estado que esperan las suites de backend
+-- (29 pruebas oficiales + 8 adicionales: migraciones + seed/demo.sql + roles),
+-- antes de volver a sembrar el dashboard.
 -- Solo staging. No toca producción ni datos reales.
 --
 -- audit_logs e inventory_movements son append-only por trigger. Los triggers se

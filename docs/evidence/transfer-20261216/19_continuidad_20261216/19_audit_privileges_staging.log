@@ -1,0 +1,29 @@
+Auditoría de privilegios — destino: qkvwvaykkblpgzabvtkx
+PASS anon sin EXECUTE en funciones de app -> 0 de 0
+PASS anon solo ejecuta las 7 RPC de tablet -> 7 permitidas
+PASS authenticated solo ejecuta los 5 helpers RLS de app -> 5 permitidas
+PASS authenticated solo ejecuta las 13 RPC de personal -> 13 permitidas
+PASS PUBLIC sin EXECUTE en funciones de app/public -> 0 funciones
+PASS anon sin privilegios de tabla/secuencia en public -> 0 grants de tabla, 0 de secuencia
+PASS authenticated sin escritura directa en tablas ni privilegios de secuencia -> 0 grants de escritura, 0 de secuencia
+PASS anon/authenticated sin CREATE en esquemas public/app -> sin CREATE
+PASS objetos de public/app propiedad de postgres -> todos propiedad de postgres
+PASS default privileges de postgres sin EXECUTE para PUBLIC en funciones -> 0 concesiones a PUBLIC
+WARN default privileges de supabase_admin no alterables por postgres -> 15 entradas; los objetos creados por esa ruta se detectan en los checks 1–3
+  info supabase_admin extensions f: {postgres=X*/supabase_admin}
+  info supabase_admin extensions r: {postgres=a*r*w*d*D*x*t*m*/supabase_admin}
+  info supabase_admin extensions S: {postgres=r*w*U*/supabase_admin}
+  info supabase_admin graphql f: {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+  info supabase_admin graphql r: {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}
+  info supabase_admin graphql S: {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}
+  info supabase_admin graphql_public f: {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+  info supabase_admin graphql_public r: {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}
+  info supabase_admin graphql_public S: {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}
+  info supabase_admin public f: {postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}
+  info supabase_admin public r: {postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}
+  info supabase_admin public S: {postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}
+  info supabase_admin realtime f: {postgres=X/supabase_admin,dashboard_user=X/supabase_admin}
+  info supabase_admin realtime r: {postgres=a*r*wdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}
+  info supabase_admin realtime S: {postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}
+
+Resumen auditoría: 11/11 OK

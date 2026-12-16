@@ -1,8 +1,10 @@
 # Esquema de datos PostgreSQL
 
 Estado: **implementado como migraciones versionadas**, verificado localmente en
-PostgreSQL 17 y cubierto por CI en PostgreSQL 16 con
-`supabase/tests/backend.test.mjs` (29 pruebas al 13 de diciembre de 2026).
+PostgreSQL 16.16 desde una base vacía el 16 de diciembre de 2026 con
+`supabase/tests/backend.test.mjs` (29 pruebas) y
+`supabase/tests/backend.additional.test.mjs` (8 pruebas). La evidencia está en
+`docs/evidence/transfer-20261216/14_local_validate_scripted/`.
 Las migraciones son la fuente de verdad; este documento las resume.
 
 | Migración | Contenido |
@@ -16,8 +18,8 @@ Las migraciones son la fuente de verdad; este documento las resume.
 | `20261213090000_0007_branch_scope.sql` | `profiles.all_branches` explícito y backfill único para `org_admin` de la propia organización |
 | `20261213090100_0008_authz_helpers.sql` | Helpers de identidad y permisos con validación de organización activa y `branch_allowed` deny-by-default |
 | `20261213090200_0009_rpc_branch_checks.sql` | Puerta de autorización por sucursal delante de los RPC de personal y validación organización/sucursal en tablets |
-| `20261213090300_0010_internal_helpers.sql` | Endurecimiento de recibos, auditoría e instalación de roles |
-| `20261213090400_0011_privileges.sql` | Lista blanca de `EXECUTE` por RPC, helpers de RLS y default privileges estrictos |
+| `20261213090300_0010_internal_helpers.sql` | `branch_id` en `sync_operations`/`sync_receipts`, `app.operation_branch`, `app.receipt_branch_allowed`, recibos acotados por sucursal (H8), unicidad `sales(organization_id, sale_number)` y endurecimiento de auditoría/roles |
+| `20261213090400_0011_privileges.sql` | Lista blanca de `EXECUTE` por RPC (13 staff / 7 tablet), 5 helpers de RLS, default privileges estrictos con revocación global de `PUBLIC` (H3) |
 
 No se ha desplegado en un proyecto Supabase real; ver
 [BACKEND_DEPLOYMENT.md](BACKEND_DEPLOYMENT.md).
@@ -246,15 +248,15 @@ audit_logs(id uuid pk, organization_id fk, branch_id fk null,
   action, entity_type, entity_id, reason, before_json, after_json,
   occurred_at, immutable_hash);
 
-sync_operations(id uuid pk, organization_id fk, terminal_id fk null,
-  operation_type, entity_type, entity_id, idempotency_key, schema_version,
-  payload, status APPLIED|CONFLICT|REJECTED, conflict_code, applied_at,
-  created_at, unique(organization_id, idempotency_key));
+sync_operations(id uuid pk, organization_id fk, branch_id fk null,
+  terminal_id fk null, operation_type, entity_type, entity_id, idempotency_key,
+  schema_version, payload, status APPLIED|CONFLICT|REJECTED, conflict_code,
+  applied_at, created_at, unique(organization_id, idempotency_key));
 
-sync_receipts(id uuid pk, organization_id fk, terminal_id fk null,
-  sync_operation_id fk, idempotency_key, operation_type, entity_id,
-  result_status accepted|rejected, remote_version, payload_hash, accepted,
-  received_at, unique(organization_id, idempotency_key));
+sync_receipts(id uuid pk, organization_id fk, branch_id fk null,
+  terminal_id fk null, sync_operation_id fk, idempotency_key, operation_type,
+  entity_id, result_status accepted|rejected, remote_version, payload_hash,
+  accepted, received_at, unique(organization_id, idempotency_key));
 
 sync_events(id uuid pk, organization_id fk, terminal_id fk null,
   operation_type, entity_type, entity_id, idempotency_key, event_type,
@@ -268,6 +270,11 @@ sync_events(id uuid pk, organization_id fk, terminal_id fk null,
   nueva tras reconciliar.
 - `sync_receipts` es la respuesta reutilizable; `sync_operations` conserva el
   estado y el payload original, incluido el conflicto.
+- `branch_id` en `sync_operations`/`sync_receipts` es la sucursal efectiva del
+  recibo (derivada por `app.operation_branch`). Los perfiles de staff solo
+  recuperan recibos de sucursales permitidas; las tablets, los de su sucursal.
+- `sales` tiene índice único `uq_sales_org_sale_number(organization_id,
+  sale_number)`: el número de venta es único por organización.
 
 ## 9. Salón y producción
 

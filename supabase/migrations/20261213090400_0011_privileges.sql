@@ -51,6 +51,14 @@ grant select on all tables in schema public to authenticated;
 
 revoke all on all sequences in schema public from anon, authenticated;
 
+-- En PostgreSQL 16, EXECUTE por defecto para PUBLIC en funciones es un
+-- privilegio GLOBAL (pg_default_acl sin esquema). Revocar solo "in schema"
+-- crea una entrada por esquema que no elimina el grant global; hay que revocar
+-- también sin IN SCHEMA para que las funciones nuevas no nazcan ejecutables
+-- por PUBLIC (y por tanto por anon/authenticated).
+alter default privileges for role postgres
+  revoke execute on functions from public;
+
 alter default privileges for role postgres in schema public
   revoke execute on functions from anon, authenticated, public;
 alter default privileges for role postgres in schema app

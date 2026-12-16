@@ -1,0 +1,246 @@
+== official ==
+TAP version 13
+# Subtest: esquema aplicado con RLS y privilegios mínimos
+ok 1 - esquema aplicado con RLS y privilegios mínimos
+  ---
+  duration_ms: 139.7159
+  type: 'test'
+  ...
+# Subtest: anon no lee tablas ni ejecuta RPC de personal
+ok 2 - anon no lee tablas ni ejecuta RPC de personal
+  ---
+  duration_ms: 21.6969
+  type: 'test'
+  ...
+# Subtest: helpers internos de app no son ejecutables por roles de cliente
+ok 3 - helpers internos de app no son ejecutables por roles de cliente
+  ---
+  duration_ms: 25.8102
+  type: 'test'
+  ...
+# Subtest: aislamiento por organización y denegación de escritura directa
+ok 4 - aislamiento por organización y denegación de escritura directa
+  ---
+  duration_ms: 85.7156
+  type: 'test'
+  ...
+# Subtest: cajero no administra configuración ni tablets
+ok 5 - cajero no administra configuración ni tablets
+  ---
+  duration_ms: 29.7132
+  type: 'test'
+  ...
+# Subtest: venta atómica, idempotente y con recibo verificable
+ok 6 - venta atómica, idempotente y con recibo verificable
+  ---
+  duration_ms: 339.6563
+  type: 'test'
+  ...
+# Subtest: precio manipulado se rechaza, se audita y exige nueva clave
+ok 7 - precio manipulado se rechaza, se audita y exige nueva clave
+  ---
+  duration_ms: 187.0325
+  type: 'test'
+  ...
+# Subtest: stock insuficiente revierte la venta completa
+ok 8 - stock insuficiente revierte la venta completa
+  ---
+  duration_ms: 128.0683
+  type: 'test'
+  ...
+# Subtest: venta de mesa cierra sesión y libera la mesa
+ok 9 - venta de mesa cierra sesión y libera la mesa
+  ---
+  duration_ms: 113.9379
+  type: 'test'
+  ...
+# Subtest: terminal revocado no puede confirmar ventas
+ok 10 - terminal revocado no puede confirmar ventas
+  ---
+  duration_ms: 65.9063
+  type: 'test'
+  ...
+# Subtest: perfil deshabilitado no opera
+ok 11 - perfil deshabilitado no opera
+  ---
+  duration_ms: 5.8123
+  type: 'test'
+  ...
+# Subtest: pairing: código de un solo uso, hash persistido y vencimiento
+ok 12 - pairing: código de un solo uso, hash persistido y vencimiento
+  ---
+  duration_ms: 110.3539
+  type: 'test'
+  ...
+# Subtest: dispositivo revocado pierde acceso al menú
+ok 13 - dispositivo revocado pierde acceso al menú
+  ---
+  duration_ms: 47.2699
+  type: 'test'
+  ...
+# Subtest: menú de tablet sin productos sintéticos y con precios de servidor
+ok 14 - menú de tablet sin productos sintéticos y con precios de servidor
+  ---
+  duration_ms: 38.0189
+  type: 'test'
+  ...
+# Subtest: pedido de cliente: totales de servidor, producción y sin venta/pagos
+ok 15 - pedido de cliente: totales de servidor, producción y sin venta/pagos
+  ---
+  duration_ms: 97.5433
+  type: 'test'
+  ...
+# Subtest: cocina/barra actualizan el estado visible del pedido
+ok 16 - cocina/barra actualizan el estado visible del pedido
+  ---
+  duration_ms: 106.5572
+  type: 'test'
+  ...
+# Subtest: estación de producción limita lectura, envío y cambio de estado
+ok 17 - estación de producción limita lectura, envío y cambio de estado
+  ---
+  duration_ms: 97.2646
+  type: 'test'
+  ...
+# Subtest: venta de mesa consume las reservas del pedido sin liberarlas dos veces
+ok 18 - venta de mesa consume las reservas del pedido sin liberarlas dos veces
+  ---
+  duration_ms: 175.7869
+  type: 'test'
+  ...
+# Subtest: venta directa no consume ni libera reservas de una mesa
+ok 19 - venta directa no consume ni libera reservas de una mesa
+  ---
+  duration_ms: 122.7905
+  type: 'test'
+  ...
+# Subtest: venta de mesa libera las reservas de líneas no vendidas
+ok 20 - venta de mesa libera las reservas de líneas no vendidas
+  ---
+  duration_ms: 87.9149
+  type: 'test'
+  ...
+# Subtest: estación autorizada envía y avanza su comanda; el replay es idempotente
+ok 21 - estación autorizada envía y avanza su comanda; el replay es idempotente
+  ---
+  duration_ms: 145.3298
+  type: 'test'
+  ...
+# Subtest: cancelación del cliente libera reservas y es idempotente
+ok 22 - cancelación del cliente libera reservas y es idempotente
+  ---
+  duration_ms: 39.4138
+  type: 'test'
+  ...
+# Subtest: no se cancela un pedido que ya está en preparación
+ok 23 - no se cancela un pedido que ya está en preparación
+  ---
+  duration_ms: 42.9317
+  type: 'test'
+  ...
+# Subtest: descarga incremental de catálogo con cursor y alcance de sucursal
+ok 24 - descarga incremental de catálogo con cursor y alcance de sucursal
+  ---
+  duration_ms: 62.7271
+  type: 'test'
+  ...
+# Subtest: auditoría y movimientos son append-only
+ok 25 - auditoría y movimientos son append-only
+  ---
+  duration_ms: 3.581
+  type: 'test'
+  ...
+# Subtest: lista blanca de ejecución y defaults estrictos
+ok 26 - lista blanca de ejecución y defaults estrictos
+  ---
+  duration_ms: 107.697
+  type: 'test'
+  ...
+# Subtest: all_branches es explícito y deny-by-default
+ok 27 - all_branches es explícito y deny-by-default
+  ---
+  duration_ms: 20.992
+  type: 'test'
+  ...
+# Subtest: sucursal ajena bloquea RPC, terminal y payload manipulados
+ok 28 - sucursal ajena bloquea RPC, terminal y payload manipulados
+  ---
+  duration_ms: 92.3451
+  type: 'test'
+  ...
+# Subtest: tablet no resuelve mesas ni códigos de otra organización/sucursal
+ok 29 - tablet no resuelve mesas ni códigos de otra organización/sucursal
+  ---
+  duration_ms: 51.2066
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2919.3155
+OFFICIAL_EXIT=0
+== additional ==
+TAP version 13
+# Subtest: H1: all_branches explícito, asignaciones, perfil deshabilitado y organización suspendida
+ok 1 - H1: all_branches explícito, asignaciones, perfil deshabilitado y organización suspendida
+  ---
+  duration_ms: 443.4818
+  type: 'test'
+  ...
+# Subtest: H2: contrato FORBIDDEN sin enumeración y casos positivos de sucursal
+ok 2 - H2: contrato FORBIDDEN sin enumeración y casos positivos de sucursal
+  ---
+  duration_ms: 119.8116
+  type: 'test'
+  ...
+# Subtest: H3: default privileges globales, whitelist y helpers internos
+ok 3 - H3: default privileges globales, whitelist y helpers internos
+  ---
+  duration_ms: 91.6969
+  type: 'test'
+  ...
+# Subtest: H8: recibos sin terminal aislados por sucursal (staff, conflictos y sync RLS)
+ok 4 - H8: recibos sin terminal aislados por sucursal (staff, conflictos y sync RLS)
+  ---
+  duration_ms: 236.8363
+  type: 'test'
+  ...
+# Subtest: H8: recibos de tablet sin terminal aislados por sucursal del dispositivo
+ok 5 - H8: recibos de tablet sin terminal aislados por sucursal del dispositivo
+  ---
+  duration_ms: 181.1444
+  type: 'test'
+  ...
+# Subtest: H6/H7: matriz local de service_role y ausencia de supabase_admin
+ok 6 - H6/H7: matriz local de service_role y ausencia de supabase_admin
+  ---
+  duration_ms: 18.3269
+  type: 'test'
+  ...
+# Subtest: autorización: rol no autorizado, terminal revocado, dispositivo revocado y ajuste de inventario
+ok 7 - autorización: rol no autorizado, terminal revocado, dispositivo revocado y ajuste de inventario
+  ---
+  duration_ms: 184.1627
+  type: 'test'
+  ...
+# Subtest: integridad: unicidad de sale_number por organización y rollback de la venta duplicada
+ok 8 - integridad: unicidad de sale_number por organización y rollback de la venta duplicada
+  ---
+  duration_ms: 143.2653
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1698.5953
+ADDITIONAL_EXIT=0

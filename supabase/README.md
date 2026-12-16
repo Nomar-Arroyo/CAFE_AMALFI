@@ -20,8 +20,11 @@ sql_editor_all_migrations.sql  # script unificado para Supabase Dashboard
 rollback/                     # scripts .down.sql de 0007–0011 (último recurso)
 seed/demo.sql                 # datos sintéticos idempotentes para desarrollo
 tests/bootstrap.sql           # simula auth/esquemas para PostgreSQL local
-tests/backend.test.mjs        # pruebas de integración y seguridad
+tests/backend.test.mjs        # 29 pruebas de integración y seguridad (oficial)
+tests/backend.additional.test.mjs # 8 pruebas adicionales H1-H8 / autorización / integridad
 tests/package.json
+scripts/local-validate.mjs    # PostgreSQL 16 portable: init/start/stop/status/validate
+staging/                      # herramientas de Staging (no ejecutadas en esta entrega)
 functions/                    # reservado; el transporte usa RPC, no Edge Functions
 ```
 
@@ -52,7 +55,23 @@ psql "$DATABASE_URL" -f migrations/20261213090400_0011_privileges.sql
 psql "$DATABASE_URL" -f seed/demo.sql
 
 cd tests && npm ci && DATABASE_URL="$DATABASE_URL" npm test
+DATABASE_URL="$DATABASE_URL" node --test backend.additional.test.mjs
 ```
+
+## Validación reproducible en PostgreSQL 16
+
+Con el runtime portable de PostgreSQL 16.16 (ver `docs/transfer-20261216/`
+para el procedimiento completo):
+
+```bash
+node supabase/scripts/local-validate.mjs validate
+```
+
+Crea una base nueva, aplica `bootstrap.sql` + las 11 migraciones + `seed/demo.sql`,
+ejecuta la suite oficial (29) y la adicional (8), y guarda hashes SHA-256,
+inspección de esquema y logs en `docs/evidence/local-validation-<timestamp>/`.
+El script exige el rol local `postgres` con contraseña aleatoria protegida y
+nunca imprime credenciales ni toca Supabase.
 
 `bootstrap.sql` crea `auth.users` y `auth.uid()`; en Supabase ya existen y **no**
 debe aplicarse allí. `seed/demo.sql` inserta usuarios de Auth directos y solo es

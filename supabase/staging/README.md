@@ -22,8 +22,9 @@ valores.
 | `STAGING_USER_PASSWORD` | Contraseña común de los usuarios sintéticos. |
 | `SUPABASE_DB_CA_PATH` | Opcional: CA oficial `prod-ca-2021.crt` del dashboard. |
 
-> El pooler en `:5432` (modo sesión) no responde desde esta máquina; usar
-> `:6543` (modo transacción), que es el que trae `DATABASE_URL`.
+> En la ejecución del 16 dic 2026 el pooler en `:5432` (modo sesión) respondió
+> correctamente. Si no responde desde otra máquina, usar `:6543` (modo
+> transacción), que es el que suele traer `DATABASE_URL`.
 
 ## Guardas de destino y TLS
 
@@ -55,7 +56,9 @@ supabase db push --db-url $env:DATABASE_URL
 node ..\staging\apply-staging.mjs ../seed/demo.sql 01_roles_readonly.sql
 
 # 4. Pruebas de backend: requieren la base SIN datos transaccionales
-npm test                               # 25 pruebas de backend
+npm test                               # 29 pruebas oficiales (backend.test.mjs)
+node --test backend.additional.test.mjs # 8 pruebas adicionales H1-H8
+node ..\staging\audit-privileges.mjs   # auditoría preventiva de privilegios (solo lectura)
 
 # 5. Datos sintéticos del dashboard y verificaciones de API/dashboard
 node ..\staging\apply-staging.mjs 02_synthetic_tx.sql
@@ -68,8 +71,9 @@ datos ni usuarios.
 
 ### Fases y reset
 
-Las 25 pruebas de backend asumen una base **sin** ventas, caja, comandas ni
-movimientos sembrados (esperan conteos en 0). Por eso hay dos fases:
+Las 29 pruebas oficiales (y las 8 adicionales) asumen una base **sin** ventas,
+caja, comandas ni movimientos sembrados (esperan conteos en 0). Por eso hay dos
+fases:
 
 - **Fase backend**: migraciones + `seed/demo.sql` + `01_roles_readonly.sql`.
 - **Fase dashboard**: lo anterior + `02_synthetic_tx.sql`.
@@ -125,7 +129,9 @@ funcional; hoy el contrato es explícitamente UTC.
 
 ## Pruebas cubiertas
 
-- `supabase/tests/backend.test.mjs`: **25** pruebas SQL/RLS/RPC.
+- `supabase/tests/backend.test.mjs`: **29** pruebas SQL/RLS/RPC (suite oficial).
+- `supabase/tests/backend.additional.test.mjs`: **8** pruebas adicionales de
+  autorización, RPC, seguridad, integridad y cierre de H1–H8.
 - `verify-api.mjs`: login, perfil, roles/permisos, lecturas RLS, aislamiento,
   rechazo de escrituras y RPC, refresh, logout y token inválido.
 - `verify-dashboard.mjs`: ventas por moneda, anuladas, sucursal, paginación,
@@ -133,11 +139,37 @@ funcional; hoy el contrato es explícitamente UTC.
 
 ## Notas
 
-- `supabase/tests/backend.test.mjs` acepta `permission denied` o el error de
-  aplicación (`UNAUTHENTICATED`/`FORBIDDEN`) en tres aserciones de `anon`,
-  porque Supabase conserva `EXECUTE` por defecto sobre RPCs de `public` y la
-  función falla cerrada. El rechazo se sigue verificando.
+- Tras la migración 0011 la lista blanca es estricta: `anon` solo puede ejecutar
+  las 7 RPC de tablet; `authenticated` las 13 RPC de personal más 5 helpers de
+  `app` usados por RLS; el resto de helpers internos no es ejecutable por
+  clientes. Las pruebas de `anon` en `backend.test.mjs` verifican el rechazo por
+  `permission denied` o por error de aplicación (`UNAUTHENTICATED`/`FORBIDDEN`).
+- El seed asigna `all_branches=true` explícitamente solo a los administradores
+  sintéticos (ADMIN_A y ADMIN_B); cajero, cocina y mesonero quedan con
+  `all_branches=false` y sin sucursales asignadas (denegados hasta asignarles
+  `profile_branches`). `01_roles_readonly.sql` crea los perfiles de solo lectura
+  con `all_branches=false` y sucursales explícitas.
+- Los recibos de sincronización guardan la sucursal efectiva (`branch_id`) en
+  `sync_operations` y `sync_receipts`; una clave de otra sucursal responde
+  `FORBIDDEN` sin revelar metadatos, incluso cuando `terminal_id` es `NULL`.
+- Un error de sucursal fuera de alcance responde `FORBIDDEN` (no
+  `BRANCH_INVALID`) para no enumerar recursos de otras organizaciones.
 - Las escrituras de negocio van por RPC `SECURITY DEFINER`; las tablas solo
   tienen políticas de `SELECT`.
 - Las claves privadas nunca deben incluirse en la app Flutter: el cliente móvil
   usa solo la clave publishable y la sesión del usuario.
+
+## Validación local previa (PostgreSQL 16 portable)
+
+Antes de autorizar cualquier operación remota, el backend se valida localmente
+desde una base vacía con:
+
+```powershell
+node supabase/scripts/local-validate.mjs validate
+```
+
+El script exige PostgreSQL 16.16, el rol local `postgres` (H5), crea una base
+nueva, aplica `bootstrap.sql` + migraciones 0001–0011 + `seed/demo.sql`, ejecuta
+ambas suites y guarda hashes SHA-256, inspección de esquema y logs en
+`docs/evidence/local-validation-<timestamp>/`. No imprime contraseñas ni toca
+Supabase.

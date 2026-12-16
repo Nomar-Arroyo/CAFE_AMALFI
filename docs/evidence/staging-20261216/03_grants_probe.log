@@ -1,0 +1,22 @@
+=== PROBE AS POSTGRES (rolled back) ===
+BEGIN
+CREATE FUNCTION
+CREATE TABLE
+          grantee          | can_exec 
+---------------------------+----------
+ fn: public                | f
+ fn: anon                  | f
+ fn: authenticated         | f
+ tbl: anon select          | f
+ tbl: authenticated select | t
+ tbl: authenticated insert | f
+(6 rows)
+
+ROLLBACK
+=== TRY SET ROLE supabase_admin (expected denied) ===
+ERROR:  permission denied to set role "supabase_admin"
+=== SUPABASE_ADMIN DEFAULT ACL IN PUBLIC ===
+ERROR:  operator is not unique: "char" || unknown
+LINE 1: select d.defaclobjtype || '|' || array_to_string(d.defaclacl...
+                               ^
+HINT:  Could not choose a best candidate operator. You might need to add explicit type casts.

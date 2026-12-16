@@ -1,0 +1,49 @@
+=== PAID SALES TODAY UTC BY CURRENCY ===
+ total_currency | sales | total_minor 
+----------------+-------+-------------
+ USD            |     4 |        2050
+(1 row)
+
+=== VOIDED SALES ===
+ voided 
+--------
+      1
+(1 row)
+
+=== SALES BY BRANCH ===
+              branch_id               | status | count 
+--------------------------------------+--------+-------
+ aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1 | paid   |     3
+ aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1 | voided |     1
+ aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2 | paid   |     1
+(3 rows)
+
+=== PRODUCTION ORDERS WITH ITEMS ===
+                  id                  | station |  status   | items 
+--------------------------------------+---------+-----------+-------
+ aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa23 | BAR     | PENDING   |     1
+ aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa25 | KITCHEN | PREPARING |     1
+(2 rows)
+
+=== CASH / INVENTORY / AUDIT ===
+          t          | count 
+---------------------+-------
+ cash_sessions       |     1
+ cash_movements      |     2
+ inventory_movements |     2
+ audit_logs          |     2
+(4 rows)
+
+=== STABLE PAGINATION SAMPLE ===
+                  id                  
+--------------------------------------
+ 77777777-7777-4777-8777-777777777771
+ 77777777-7777-4777-8777-777777777772
+(2 rows)
+
+                  id                  
+--------------------------------------
+ 77777777-7777-4777-8777-777777777773
+ 77777777-7777-4777-8777-777777777774
+(2 rows)
+

@@ -188,3 +188,10 @@ jobs:
       - name: Run backend tests
         run: npm test
         working-directory: supabase/tests
+
+      - name: Run additional backend tests (H1-H8 regression)
+        run: node --test backend.additional.test.mjs
+        working-directory: supabase/tests
+
+      - name: Audit privileges (supabase_admin preventive control)
+        run: node supabase/staging/audit-privileges.mjs
