@@ -637,6 +637,34 @@ CREATE INDEX idx_local_profile_sessions_active
   ON local_profile_sessions(terminal_id, ended_at, revoked_at, expires_at);
 ''',
     ),
+    (
+      version: 7,
+      name: '0007_local_catalog_modifiers_and_rate_units',
+      sql: r'''
+CREATE TABLE product_modifiers (
+  id TEXT PRIMARY KEY,
+  organization_id TEXT NOT NULL,
+  product_id TEXT NOT NULL,
+  group_name TEXT NOT NULL DEFAULT 'Opciones',
+  name TEXT NOT NULL,
+  price_delta_minor TEXT NOT NULL DEFAULT '0',
+  min_select INTEGER NOT NULL DEFAULT 0,
+  max_select INTEGER NOT NULL DEFAULT 1,
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  version INTEGER NOT NULL DEFAULT 1,
+  deleted_at TEXT,
+  FOREIGN KEY (organization_id) REFERENCES organizations(id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+ALTER TABLE exchange_rates ADD COLUMN rate_minor_units TEXT;
+
+CREATE INDEX idx_modifiers_product
+  ON product_modifiers(product_id);
+''',
+    ),
   ];
 
   Future<void> migrate() async {

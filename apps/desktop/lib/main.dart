@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
+import 'services/catalog_sync_service.dart';
 import 'services/desktop_sync_service.dart';
 import 'services/rpc_invoker.dart';
 import 'services/session_store.dart';
@@ -32,16 +33,16 @@ Future<void> main() async {
   );
 
   final sessionStore = await _openSessionStore(database);
-  final syncService = await _openSyncService(
+  final syncRuntime = await _openSyncService(
     database,
     dataDirectory,
     sessionStore,
   );
-  if (syncService != null) {
-    if (syncService.restoreWarning != null) {
-      debugPrint(syncService.restoreWarning);
+  if (syncRuntime != null) {
+    if (syncRuntime.syncService.restoreWarning != null) {
+      debugPrint(syncRuntime.syncService.restoreWarning);
     }
-    _startSync(syncService, sessionStore!);
+    _startSync(syncRuntime, sessionStore!);
   }
 
   runApp(AmalfiDesktopApp(database: database));
@@ -116,7 +117,17 @@ Future<SecureSessionStore?> _openSessionStore(LocalDatabase database) async {
   return store;
 }
 
-Future<DesktopSyncService?> _openSyncService(
+class _SyncRuntime {
+  const _SyncRuntime({
+    required this.syncService,
+    required this.catalogService,
+  });
+
+  final DesktopSyncService syncService;
+  final CatalogSyncService catalogService;
+}
+
+Future<_SyncRuntime?> _openSyncService(
   LocalDatabase database,
   Directory dataDirectory,
   SecureSessionStore? sessionStore,
@@ -145,15 +156,21 @@ Future<DesktopSyncService?> _openSyncService(
       }
     },
   );
-  return DesktopSyncService.open(
+  final syncService = await DesktopSyncService.open(
     database: database,
     transport: SupabaseSyncTransport(invoker: invoker),
     snapshotPath:
         '${dataDirectory.path}${Platform.pathSeparator}sync_state.json',
   );
+  return _SyncRuntime(
+    syncService: syncService,
+    catalogService: CatalogSyncService(database: database, invoker: invoker),
+  );
 }
 
-void _startSync(DesktopSyncService service, SecureSessionStore sessionStore) {
+void _startSync(_SyncRuntime runtime, SecureSessionStore sessionStore) {
+  final service = runtime.syncService;
+  final catalog = runtime.catalogService;
   Future<void> run() async {
     final SupabaseSession? session;
     try {
@@ -176,6 +193,14 @@ void _startSync(DesktopSyncService service, SecureSessionStore sessionStore) {
     } catch (error) {
       // Only the type: a caught error must never print token material.
       debugPrint('Sincronización no disponible (${error.runtimeType}).');
+    }
+    try {
+      final catalogSummary = await catalog.pull();
+      if (!catalogSummary.isEmpty) {
+        debugPrint('Catálogo actualizado: $catalogSummary');
+      }
+    } catch (error) {
+      debugPrint('Descarga de catálogo no disponible (${error.runtimeType}).');
     }
   }
 

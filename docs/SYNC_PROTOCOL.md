@@ -183,6 +183,12 @@ cursor. Realtime no reemplaza este mecanismo.
   con `next_attempt_at`). `SYNCED` exige recibo correlacionado; un recibo
   ausente o no correlacionado produce `RECEIPT_MISMATCH` terminal.
 - El ciclo corre al arrancar y cada 45 s; se omite si no hay token.
+- Descarga de catálogo: `CatalogSyncService` llama a `rpc_pull_catalog` con el
+  cursor por terminal (`sync_cursors`, stream `catalog`), aplica el snapshot en
+  una sola transacción local (`LocalDatabase.applyCatalogSnapshot`) y solo
+  entonces avanza el cursor. Los snapshots de otra organización se rechazan;
+  las referencias ausentes se guardan como `NULL` y el estado operativo de las
+  mesas no se sobrescribe.
 
 ## 10. Implementación
 
@@ -191,11 +197,12 @@ cursor. Realtime no reemplaza este mecanismo.
 - `packages/data_local`: outbox transaccional, recibos, errores, cursores,
   sesiones locales con expiración.
 - Desktop: `apps/desktop/lib/services/` (configuración, invoker, transporte,
-  orquestador) y `apps/desktop/test/sync_transport_test.dart` +
-  `desktop_sync_service_test.dart`.
+  orquestador, catálogo) y `apps/desktop/test/sync_transport_test.dart` +
+  `desktop_sync_service_test.dart` + `catalog_sync_service_test.dart`.
 - Backend: `app.lookup_receipt` (recibos y replay de conflictos),
   `app.record_receipt`, `app.finish_conflict`, triggers append-only y RPC por
   operación.
 
-Pendiente: publicar RPC para el resto de operaciones de la outbox, aplicar la
-descarga de catálogo en Desktop, Realtime/notificaciones y despliegue real.
+Pendiente: publicar RPC para el resto de operaciones de la outbox, validar la
+descarga de catálogo contra la API real de Staging, Realtime/notificaciones y
+despliegue real.

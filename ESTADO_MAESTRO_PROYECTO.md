@@ -51,11 +51,11 @@ SUFICIENTE** / **PENDIENTE** / **BLOQUEADO POR DEPENDENCIA EXTERNA** /
 | `verify-api.mjs` (Auth/GoTrue/PostgREST) | BLOQUEADO POR DEPENDENCIA EXTERNA | Faltan `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `STAGING_USER_PASSWORD` |
 | `verify-dashboard.mjs` (API) | BLOQUEADO POR DEPENDENCIA EXTERNA | Mismas claves; contrato SQL ya verificado |
 | Mobile Staging (2 pruebas) | BLOQUEADO POR DEPENDENCIA EXTERNA | Faltan `STAGING_SUPABASE_URL`, `STAGING_SUPABASE_PUBLISHABLE_KEY`, `STAGING_USER_PASSWORD` |
-| Desktop sync (`confirm_sale`, `close_cash_session`) | COMPLETADO Y VERIFICADO (unitario) | `supabase_sync_transport.dart` + 2 pruebas nuevas; 90/90; falta prueba contra API real |
+| Desktop sync (`confirm_sale`, `close_cash_session`) | COMPLETADO Y VERIFICADO (unitario) | `supabase_sync_transport.dart` + 2 pruebas; falta prueba contra API real |
 | Desktop sync resto de operaciones | PENDIENTE / REQUIERE MEJORA | `open_cash_session`, `adjust_inventory`, salón y producción devuelven `OPERATION_UNSUPPORTED` porque el RPC genera `entity_id` en servidor o espera otro payload |
-| Descarga de catálogo en Desktop (`rpc_pull_catalog`) | PENDIENTE | No implementada en cliente Desktop; backend probado (test 24 + adicional 1) |
+| Descarga de catálogo en Desktop (`rpc_pull_catalog`) | COMPLETADO Y VERIFICADO (unitario) | `CatalogSyncService` + `LocalDatabase.applyCatalogSnapshot` + migración local 7 (`product_modifiers`, `rate_minor_units`) + cursor por terminal; 4 pruebas `data_local` + 4 Desktop; falta prueba contra API real |
 | CI/CD | IMPLEMENTADO SIN VALIDACIÓN REMOTA | `.github/workflows/ci.yml` añade suite adicional y auditoría; no ejecutado en GitHub (sin push) |
-| Builds (instalador Windows / APK) | BLOQUEADO POR DEPENDENCIA EXTERNA | `flutter doctor` bloqueado por sandbox (`reg.EXE`); Android sin `cmdline-tools` ni licencias confirmadas |
+| Builds (Windows / APK) | COMPLETADO Y VERIFICADO (artefactos locales) | Windows release OK (`20_build_windows.log`, carpeta `Release/` 40 MB, sin config de instalador MSIX/Inno en `pubspec.yaml`); APK debug OK (`21_build_apk_retry.log`, `app-debug.apk` 155 MB). Primer intento APK falló por corte de red al instalar `platforms;android-35`; el reintento instaló SDK 35 + CMake 3.22.1 y compiló |
 | Rotación de contraseña de Staging | PENDIENTE (acción del propietario) | La contraseña de BD fue compartida en el chat; rotar en Dashboard y actualizar `.env.supabase.test` |
 
 ## 3. Hallazgos H1–H8
@@ -80,10 +80,10 @@ SUFICIENTE** / **PENDIENTE** / **BLOQUEADO POR DEPENDENCIA EXTERNA** /
 | 3 | Pruebas Mobile Staging (2 omitidas) | BLOQUEADO | Mensaje de omisión actualizado con las 3 variables exactas |
 | 4 | Control preventivo `supabase_admin` | COMPLETADO Y VERIFICADO | `audit-privileges.mjs` (solo lectura, TLS estricto, guarda anti-Producción) + CI; sin migración 0012 porque `postgres` no puede alterar los defaults de `supabase_admin` |
 | 5 | TLS estricto del pooler | COMPLETADO Y VERIFICADO | Auditoría Staging 11/11 con CA fijada y `servername` |
-| 6 | Integración Desktop (sync pendientes, catálogo) | PARCIAL | `close_cash_session` añadido con adaptador `cash.v1` y 2 pruebas (90/90). Resto de operaciones y descarga de catálogo siguen pendientes y documentados |
+| 6 | Integración Desktop (sync pendientes, catálogo) | PARCIAL (catálogo completado) | `close_cash_session` con adaptador `cash.v1` y descarga de catálogo (`rpc_pull_catalog`) con cursor y migración local 7; 94/94 pruebas Desktop y 27/27 `data_local`. Resto de operaciones de outbox siguen pendientes y documentados |
 | 7 | Integración Mobile | BLOQUEADO | Mismo bloqueo que #3 |
 | 8 | CI/CD (backend 0001–0011 + suite adicional + auditoría) | IMPLEMENTADO SIN VALIDACIÓN REMOTA | Workflow actualizado; validado localmente por ejecución equivalente; sin push |
-| 9 | Builds (instalador Windows, APK) | BLOQUEADO | No ejecutados; limitaciones de sandbox y toolchain documentadas |
+| 9 | Builds (Windows, APK) | COMPLETADO Y VERIFICADO | `flutter build windows --release` y `flutter build apk --debug` OK con Visual Studio 18, JDK de Android Studio y Android SDK locales; sin instalador MSIX configurado |
 | 10 | Validación operativa de flujos de negocio | PARCIAL | Flujos cubiertos por suites SQL (ventas, caja, inventario, salón, producción, tablets) y pruebas locales Desktop; falta extremo a extremo con API/dispositivo |
 
 ## 5. Pruebas ejecutadas en esta continuidad (16 dic 2026)
@@ -94,13 +94,16 @@ SUFICIENTE** / **PENDIENTE** / **BLOQUEADO POR DEPENDENCIA EXTERNA** /
 | `node supabase/staging/audit-privileges.mjs` (Staging, TLS estricto) | 11/11 OK; WARN informativo default ACL `supabase_admin` (15 entradas); todos los objetos de `public`/`app` propiedad de `postgres` | `19_continuidad_20261216/19_audit_privileges_staging.log` |
 | `node supabase/staging/audit-privileges.mjs` (local) | 11/11 OK; `supabase_admin` ausente | `19_continuidad_20261216/19_audit_privileges_local.log` |
 | `flutter analyze --no-pub` Desktop | Sin issues | `19_continuidad_20261216/19_desktop_analyze.log` |
-| `flutter test --no-pub` Desktop | 90/90 (88 previas + 2 de `close_cash_session`) | `19_continuidad_20261216/19_desktop_test.log` |
+| `flutter test --no-pub` Desktop | 94/94 (88 previas + 2 de `close_cash_session` + 4 de catálogo) | `19_continuidad_20261216/19_desktop_test.log` (90/90) y ejecución posterior 94/94 |
+| `flutter test --no-pub` `packages/data_local` | 27/27 (23 previas + 4 de snapshot de catálogo) | `21_catalogo_20261216/01_data_local_test.log` |
+| `flutter build windows --release` (Desktop) | OK; `amalfi_pos_desktop.exe` + `data/` + DLLs (40 MB) | `19_continuidad_20261216/20_build_windows.log` |
+| `flutter build apk --debug` (Mobile) | OK; `app-debug.apk` (155 MB); primer intento falló por red al instalar `platforms;android-35`, reintento OK | `19_continuidad_20261216/20_build_apk.log` y `21_build_apk_retry.log` |
 | `flutter analyze --no-pub` Mobile | Sin issues | `19_continuidad_20261216/19_mobile_analyze.log` |
 | `flutter test --no-pub` Mobile | 7 aprobadas, 2 omitidas (variables Staging) | `19_continuidad_20261216/19_mobile_test.log` |
 | Staging (histórico 16 dic 2026) | 0007–0011 aplicadas; 29/29 + 8/8; reset + recarga sintética; contrato dashboard SQL | `docs/evidence/staging-20261216/` |
 
 Pendientes de ejecutar (bloqueadas): `verify-api.mjs`, `verify-dashboard.mjs`,
-`flutter test` Mobile con variables Staging, builds nativos y CI remoto.
+`flutter test` Mobile con variables Staging y CI remoto.
 
 ## 6. Riesgos residuales
 
@@ -118,9 +121,11 @@ Pendientes de ejecutar (bloqueadas): `verify-api.mjs`, `verify-dashboard.mjs`,
 4. **Sincronización Desktop incompleta:** solo `confirm_sale` y
    `close_cash_session` tienen contrato remoto correlacionable; el resto queda
    en `OPERATION_UNSUPPORTED` (no se marca como `SYNCED`). La descarga de
-   catálogo en Desktop no está implementada.
-5. **Builds nativos no verificados:** instalador Windows y APK no se generaron;
-   CI tampoco se ha ejecutado en remoto.
+   catálogo está implementada y probada unitariamente (cursor + aplicación
+   transaccional), pero falta validarla contra la API real de Staging.
+5. **Builds nativos:** Windows release y APK debug generados localmente y
+   verificados como artefactos; el instalador MSIX/Inno no está configurado en
+   el proyecto y CI tampoco se ha ejecutado en remoto.
 6. **Evidencia histórica:** los logs de la entrega inicial conservan sus
    conteos de esa fecha (p. ej. Desktop 88/88, suite adicional 8/8); los
    documentos ahora distinguen explícitamente lo histórico de lo vigente.
@@ -133,6 +138,12 @@ Pendientes de ejecutar (bloqueadas): `verify-api.mjs`, `verify-dashboard.mjs`,
 - Mapear en Desktop solo operaciones cuyo recibo remoto devuelve el mismo
   `entity_id` del outbox: `confirm_sale` y `close_cash_session` (con adaptador
   de payload a `cash.v1`). No inventar contratos para el resto.
+- Descarga de catálogo en Desktop: `CatalogSyncService` invoca
+  `rpc_pull_catalog` con el cursor por terminal (`sync_cursors`, stream
+  `catalog`) y aplica el snapshot en una transacción; el cursor solo avanza si
+  la aplicación fue exitosa. Se añadió migración SQLite 7 para almacenar
+  `product_modifiers` y `exchange_rates.rate_minor_units`; el estado operativo
+  de las mesas (`status`) no se sobrescribe al sincronizar definiciones.
 - Corregir contradicciones documentales marcando lo histórico sin borrar ni
   alterar evidencia.
 - Mantener Producción y el tercer proyecto sin tocar; no hubo commits, push ni
@@ -146,6 +157,16 @@ Pendientes de ejecutar (bloqueadas): `verify-api.mjs`, `verify-dashboard.mjs`,
 - `apps/desktop/lib/services/supabase_sync_transport.dart` (mapeo
   `close_cash_session` + adaptador).
 - `apps/desktop/test/sync_transport_test.dart` (2 pruebas nuevas).
+- `apps/desktop/lib/services/catalog_sync_service.dart` (nuevo).
+- `apps/desktop/lib/main.dart` (integración de la descarga de catálogo al ciclo
+  de sincronización).
+- `apps/desktop/test/catalog_sync_service_test.dart` (nuevo, 4 pruebas).
+- `packages/data_local/lib/src/migrations.dart` (migración 7:
+  `product_modifiers`, `exchange_rates.rate_minor_units`).
+- `packages/data_local/lib/src/local_database.dart` (`applyCatalogSnapshot`).
+- `packages/data_local/test/local_database_test.dart` (versión 7).
+- `packages/data_local/test/catalog_snapshot_test.dart` (nuevo, 4 pruebas).
+- `.env.supabase.test.example` (plantilla completa de variables).
 - `apps/mobile/test/staging_backend_integration_test.dart` (mensaje de omisión
   con variables exactas).
 - `docs/transfer-20261216/PAQUETE_STAGING.md` (§0, §5, §7, §9, §10, hash suite
@@ -155,9 +176,11 @@ Pendientes de ejecutar (bloqueadas): `verify-api.mjs`, `verify-dashboard.mjs`,
 - Evidencia nueva: `docs/evidence/transfer-20261216/19_continuidad_20261216/`
   y `docs/evidence/local-validation-20261216125700/`.
 
-Migraciones: **sin cambios en esta continuidad** (0001–0011, hashes de
+Migraciones backend: **sin cambios** (0001–0011, hashes de
 `PAQUETE_STAGING.md` §1 vigentes; `backend.additional.test.mjs` actualizado a
 `c6668d51143982062d98305efe2b71ced40e8d8f671df1a0325da7511109b1af`).
+Migración local SQLite: nueva versión 7
+(`0007_local_catalog_modifiers_and_rate_units`).
 
 ## 9. Estado de Staging (verificado por última vez el 16 dic 2026)
 
@@ -188,10 +211,14 @@ Para desbloquear lo pendiente se necesita:
    - `node supabase/staging/audit-privileges.mjs`
 4. Subir la rama en un entorno autorizado para ejecutar CI remoto (job backend
    con 29 + 8 + auditoría, Desktop, Mobile Android/iOS).
-5. Builds: ejecutar en máquina con Visual Studio (Windows) y Android SDK con
-   `cmdline-tools`/licencias aceptadas (`flutter build windows --release`,
-   `flutter build apk --debug`).
-6. Siguiente incremento funcional Desktop: descarga de catálogo con
-   `rpc_pull_catalog` y adaptadores para operaciones cuyo RPC devuelve
-   `entity_id` propio (requiere decisión de contrato: aceptar id de cliente o
-   reconciliación por recibo).
+5. Builds: Windows release y APK debug generados localmente
+   (`docs/evidence/transfer-20261216/19_continuidad_20261216/20_build_windows.log`,
+   `21_build_apk_retry.log`; artefactos en
+   `apps/desktop/build/windows/x64/runner/Release/` y
+   `apps/mobile/build/app/outputs/flutter-apk/app-debug.apk`). Si se requiere
+   instalador Windows, añadir configuración MSIX/Inno (no existe hoy en
+   `pubspec.yaml`) y compilar en máquina con Visual Studio.
+6. Siguientes incrementos funcionales Desktop: adaptadores para operaciones
+   cuyo RPC devuelve `entity_id` propio (requiere decisión de contrato: aceptar
+   id de cliente o reconciliación por recibo) y prueba de integración real de
+   `rpc_pull_catalog` contra Staging cuando exista `.env.supabase.test`.

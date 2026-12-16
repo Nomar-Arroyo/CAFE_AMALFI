@@ -371,8 +371,10 @@ customer_order_modifiers(id uuid pk, organization_id fk,
 
 ## 12. SQLite espejo
 
-Las migraciones locales v1–v5 están en
+Las migraciones locales v1–v7 están en
 `packages/data_local/lib/src/migrations.dart` (ver [SYNC_PROTOCOL.md](SYNC_PROTOCOL.md)).
-SQLite usa UUID `TEXT`, enteros para unidades menores, JSON `TEXT`, timestamps
-ISO 8601 y `PRAGMA foreign_keys = ON`. La outbox local no se marca `SYNCED`
-hasta recibir un recibo válido del servidor.
+La v7 añade `product_modifiers` y `exchange_rates.rate_minor_units` para
+almacenar el snapshot de `rpc_pull_catalog`. SQLite usa UUID `TEXT`, enteros
+para unidades menores, JSON `TEXT`, timestamps ISO 8601 y
+`PRAGMA foreign_keys = ON`. La outbox local no se marca `SYNCED` hasta recibir
+un recibo válido del servidor.

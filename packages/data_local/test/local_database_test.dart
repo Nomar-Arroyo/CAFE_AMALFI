@@ -119,8 +119,8 @@ void main() {
   group('SQLite migrations', () {
     test('applies migration once and enables foreign keys', () async {
       final database = await LocalDatabase.openInMemory();
-      expect(database.migrationCount, 6);
-      expect(database.userVersion, 6);
+      expect(database.migrationCount, 7);
+      expect(database.userVersion, 7);
       final foreignKeys = database.database
           .select('PRAGMA foreign_keys')
           .first
@@ -137,12 +137,12 @@ void main() {
       addTearDown(() => directory.delete(recursive: true));
 
       final first = await LocalDatabase.open(path);
-      expect(first.migrationCount, 6);
+      expect(first.migrationCount, 7);
       first.close();
 
       final reopened = await LocalDatabase.open(path);
-      expect(reopened.migrationCount, 6);
-      expect(reopened.userVersion, 6);
+      expect(reopened.migrationCount, 7);
+      expect(reopened.userVersion, 7);
       reopened.close();
     });
   });

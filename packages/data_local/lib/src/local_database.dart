@@ -729,6 +729,354 @@ class LocalDatabase {
         .toList(growable: false);
   }
 
+  /// Applies an incremental catalog snapshot returned by `rpc_pull_catalog`.
+  ///
+  /// Rows are upserted by id inside a single transaction. References that are
+  /// not present locally (for example a parent category omitted from an
+  /// incremental delta) are stored as `NULL` instead of breaking local foreign
+  /// keys. The operational status of a dining table is never overwritten.
+  Map<String, int> applyCatalogSnapshot(Map<String, dynamic> snapshot) {
+    final workspace = localWorkspace;
+    if (workspace == null) {
+      throw StateError('Configure the local workspace first');
+    }
+    final snapshotOrganization = snapshot['organization_id'];
+    if (snapshotOrganization != null &&
+        snapshotOrganization.toString() != workspace.organizationId) {
+      throw StateError('Catalog snapshot belongs to another organization');
+    }
+    final organizationId = workspace.organizationId;
+    final now = DateTime.now().toUtc().toIso8601String();
+    final categories = _snapshotRows(snapshot['categories'], organizationId);
+    final products = _snapshotRows(snapshot['products'], organizationId);
+    final variants = _snapshotRows(snapshot['variants'], organizationId);
+    final modifiers = _snapshotRows(snapshot['modifiers'], organizationId);
+    final tables = _snapshotRows(snapshot['tables'], organizationId);
+    final rates = _snapshotRows(snapshot['exchange_rates'], organizationId);
+    final counts = <String, int>{
+      'categories': 0,
+      'products': 0,
+      'variants': 0,
+      'modifiers': 0,
+      'tables': 0,
+      'exchange_rates': 0,
+    };
+
+    database.execute('BEGIN IMMEDIATE');
+    try {
+      for (final row in categories) {
+        database.execute(
+          'INSERT INTO categories(id, organization_id, parent_id, name, '
+          'sort_order, active, beta_origin_id, created_at, updated_at, version, '
+          'deleted_at) VALUES (?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?) '
+          'ON CONFLICT(id) DO UPDATE SET parent_id = NULL, '
+          'name = excluded.name, sort_order = excluded.sort_order, '
+          'active = excluded.active, beta_origin_id = excluded.beta_origin_id, '
+          'created_at = excluded.created_at, updated_at = excluded.updated_at, '
+          'version = excluded.version, deleted_at = excluded.deleted_at',
+          [
+            row['id'].toString(),
+            organizationId,
+            row['name']?.toString() ?? '',
+            _snapshotInt(row['sort_order'], 0),
+            _snapshotBool(row['active'], true) ? 1 : 0,
+            _nullableText(row['beta_origin_id']),
+            _snapshotTimestamp(row['created_at'], now),
+            _snapshotTimestamp(row['updated_at'], now),
+            _snapshotInt(row['version'], 1),
+            _nullableTimestamp(row['deleted_at']),
+          ],
+        );
+        counts['categories'] = counts['categories']! + 1;
+      }
+      // Second pass so a parent can appear after its children in the delta.
+      for (final row in categories) {
+        final parent = _nullableText(row['parent_id']);
+        if (parent == null) continue;
+        if (_localReferenceExists('categories', parent)) {
+          database.execute(
+            'UPDATE categories SET parent_id = ? WHERE id = ?',
+            [parent, row['id'].toString()],
+          );
+        }
+      }
+
+      for (final row in products) {
+        final categoryId = _localReference(
+          'categories',
+          _nullableText(row['category_id']),
+        );
+        database.execute(
+          'INSERT INTO products(id, organization_id, category_id, sku, name, '
+          'description, base_currency, price_minor, cost_minor, '
+          'offline_sellable, fulfillment_station, is_synthetic, active, '
+          'beta_origin_id, created_at, updated_at, version, deleted_at) '
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+          'ON CONFLICT(id) DO UPDATE SET category_id = excluded.category_id, '
+          'sku = excluded.sku, name = excluded.name, '
+          'description = excluded.description, '
+          'base_currency = excluded.base_currency, '
+          'price_minor = excluded.price_minor, cost_minor = excluded.cost_minor, '
+          'offline_sellable = excluded.offline_sellable, '
+          'fulfillment_station = excluded.fulfillment_station, '
+          'is_synthetic = excluded.is_synthetic, active = excluded.active, '
+          'beta_origin_id = excluded.beta_origin_id, '
+          'created_at = excluded.created_at, updated_at = excluded.updated_at, '
+          'version = excluded.version, deleted_at = excluded.deleted_at',
+          [
+            row['id'].toString(),
+            organizationId,
+            categoryId,
+            _nullableText(row['sku']),
+            row['name']?.toString() ?? '',
+            _nullableText(row['description']),
+            row['base_currency']?.toString() ?? 'USD',
+            _snapshotMinor(row['price_minor']),
+            _snapshotMinor(row['cost_minor']),
+            _snapshotBool(row['offline_sellable'], true) ? 1 : 0,
+            _snapshotStation(row['fulfillment_station']),
+            _snapshotBool(row['is_synthetic'], false) ? 1 : 0,
+            _snapshotBool(row['active'], true) ? 1 : 0,
+            _nullableText(row['beta_origin_id']),
+            _snapshotTimestamp(row['created_at'], now),
+            _snapshotTimestamp(row['updated_at'], now),
+            _snapshotInt(row['version'], 1),
+            _nullableTimestamp(row['deleted_at']),
+          ],
+        );
+        counts['products'] = counts['products']! + 1;
+      }
+
+      for (final row in variants) {
+        final productId = _localReference(
+          'products',
+          _nullableText(row['product_id']),
+        );
+        if (productId == null) continue;
+        database.execute(
+          'INSERT INTO product_variants(id, organization_id, product_id, sku, '
+          'name, price_minor, cost_minor, active, beta_origin_id, created_at, '
+          'updated_at, version, deleted_at) '
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+          'ON CONFLICT(id) DO UPDATE SET product_id = excluded.product_id, '
+          'sku = excluded.sku, name = excluded.name, '
+          'price_minor = excluded.price_minor, cost_minor = excluded.cost_minor, '
+          'active = excluded.active, beta_origin_id = excluded.beta_origin_id, '
+          'created_at = excluded.created_at, updated_at = excluded.updated_at, '
+          'version = excluded.version, deleted_at = excluded.deleted_at',
+          [
+            row['id'].toString(),
+            organizationId,
+            productId,
+            _nullableText(row['sku']),
+            row['name']?.toString() ?? 'Default',
+            _snapshotMinor(row['price_minor']),
+            _snapshotMinor(row['cost_minor']),
+            _snapshotBool(row['active'], true) ? 1 : 0,
+            _nullableText(row['beta_origin_id']),
+            _snapshotTimestamp(row['created_at'], now),
+            _snapshotTimestamp(row['updated_at'], now),
+            _snapshotInt(row['version'], 1),
+            _nullableTimestamp(row['deleted_at']),
+          ],
+        );
+        counts['variants'] = counts['variants']! + 1;
+      }
+
+      for (final row in modifiers) {
+        final productId = _localReference(
+          'products',
+          _nullableText(row['product_id']),
+        );
+        if (productId == null) continue;
+        database.execute(
+          'INSERT INTO product_modifiers(id, organization_id, product_id, '
+          'group_name, name, price_delta_minor, min_select, max_select, active, '
+          'created_at, updated_at, version, deleted_at) '
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+          'ON CONFLICT(id) DO UPDATE SET product_id = excluded.product_id, '
+          'group_name = excluded.group_name, name = excluded.name, '
+          'price_delta_minor = excluded.price_delta_minor, '
+          'min_select = excluded.min_select, max_select = excluded.max_select, '
+          'active = excluded.active, created_at = excluded.created_at, '
+          'updated_at = excluded.updated_at, version = excluded.version, '
+          'deleted_at = excluded.deleted_at',
+          [
+            row['id'].toString(),
+            organizationId,
+            productId,
+            row['group_name']?.toString() ?? 'Opciones',
+            row['name']?.toString() ?? '',
+            _snapshotMinor(row['price_delta_minor']),
+            _snapshotInt(row['min_select'], 0),
+            _snapshotInt(row['max_select'], 1),
+            _snapshotBool(row['active'], true) ? 1 : 0,
+            _snapshotTimestamp(row['created_at'], now),
+            _snapshotTimestamp(row['updated_at'], now),
+            _snapshotInt(row['version'], 1),
+            _nullableTimestamp(row['deleted_at']),
+          ],
+        );
+        counts['modifiers'] = counts['modifiers']! + 1;
+      }
+
+      for (final row in tables) {
+        final branchId = _localReference(
+          'branches',
+          _nullableText(row['branch_id']),
+        );
+        if (branchId == null) continue;
+        final rawStatus = (row['status']?.toString() ?? 'FREE').toUpperCase();
+        final status = const {'FREE', 'OCCUPIED', 'PREBILL'}.contains(rawStatus)
+            ? rawStatus
+            : 'FREE';
+        database.execute(
+          'INSERT INTO dining_tables(id, organization_id, branch_id, name, '
+          'capacity, status, active, sort_order, created_at, updated_at) '
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+          'ON CONFLICT(id) DO UPDATE SET branch_id = excluded.branch_id, '
+          'name = excluded.name, capacity = excluded.capacity, '
+          'active = excluded.active, sort_order = excluded.sort_order, '
+          'updated_at = excluded.updated_at',
+          [
+            row['id'].toString(),
+            organizationId,
+            branchId,
+            row['name']?.toString() ?? '',
+            _snapshotInt(row['capacity'], 1) < 1 ? 1 : _snapshotInt(row['capacity'], 1),
+            status,
+            _snapshotBool(row['active'], true) ? 1 : 0,
+            _snapshotInt(row['sort_order'], 0),
+            _snapshotTimestamp(row['created_at'], now),
+            _snapshotTimestamp(row['updated_at'], now),
+          ],
+        );
+        counts['tables'] = counts['tables']! + 1;
+      }
+
+      for (final row in rates) {
+        database.execute(
+          'INSERT INTO exchange_rates(id, organization_id, base_currency, '
+          'quote_currency, rate_numerator, rate_denominator, rate_minor_units, '
+          'effective_from, effective_to, source, source_reference, created_at, '
+          'created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) '
+          'ON CONFLICT(id) DO UPDATE SET base_currency = excluded.base_currency, '
+          'quote_currency = excluded.quote_currency, '
+          'rate_numerator = excluded.rate_numerator, '
+          'rate_denominator = excluded.rate_denominator, '
+          'rate_minor_units = excluded.rate_minor_units, '
+          'effective_from = excluded.effective_from, '
+          'effective_to = excluded.effective_to, source = excluded.source, '
+          'source_reference = excluded.source_reference, '
+          'created_at = excluded.created_at, created_by = excluded.created_by',
+          [
+            row['id'].toString(),
+            organizationId,
+            row['base_currency']?.toString() ?? 'USD',
+            row['quote_currency']?.toString() ?? 'USD',
+            _snapshotMinor(row['rate_numerator']),
+            _snapshotMinor(row['rate_denominator']),
+            _nullableText(row['rate_minor_units']),
+            _snapshotTimestamp(row['effective_from'], now),
+            _nullableTimestamp(row['effective_to']),
+            row['source']?.toString() ?? 'remote',
+            _nullableText(row['source_reference']),
+            _snapshotTimestamp(row['created_at'], now),
+            _nullableText(row['created_by']),
+          ],
+        );
+        counts['exchange_rates'] = counts['exchange_rates']! + 1;
+      }
+      database.execute('COMMIT');
+    } catch (_) {
+      database.execute('ROLLBACK');
+      rethrow;
+    }
+    return counts;
+  }
+
+  List<Map<String, dynamic>> _snapshotRows(
+    Object? value,
+    String organizationId,
+  ) {
+    if (value == null) return const [];
+    if (value is! List) {
+      throw const FormatException('Catalog snapshot list expected');
+    }
+    final rows = <Map<String, dynamic>>[];
+    for (final entry in value) {
+      if (entry is! Map) continue;
+      final row = entry.map((key, item) => MapEntry(key.toString(), item));
+      final rowOrganization = row['organization_id'];
+      if (rowOrganization != null &&
+          rowOrganization.toString() != organizationId) {
+        throw StateError('Catalog snapshot row belongs to another organization');
+      }
+      if (row['id'] == null) continue;
+      rows.add(row);
+    }
+    return rows;
+  }
+
+  bool _localReferenceExists(String table, String id) {
+    final rows = database.select('SELECT 1 FROM $table WHERE id = ?', [id]);
+    return rows.isNotEmpty;
+  }
+
+  String? _localReference(String table, String? id) {
+    if (id == null) return null;
+    return _localReferenceExists(table, id) ? id : null;
+  }
+
+  static String? _nullableText(Object? value) {
+    if (value == null) return null;
+    final text = value.toString();
+    return text.isEmpty ? null : text;
+  }
+
+  static String _snapshotMinor(Object? value) {
+    if (value == null) return '0';
+    if (value is num) return value.toInt().toString();
+    return value.toString();
+  }
+
+  static int _snapshotInt(Object? value, int fallback) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '') ?? fallback;
+  }
+
+  static bool _snapshotBool(Object? value, bool fallback) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    if (value is String) {
+      if (value == 'true' || value == '1') return true;
+      if (value == 'false' || value == '0') return false;
+    }
+    return fallback;
+  }
+
+  static String _snapshotStation(Object? value) {
+    final station = value?.toString() ?? 'UNASSIGNED';
+    return const {'KITCHEN', 'BAR', 'UNASSIGNED'}.contains(station)
+        ? station
+        : 'UNASSIGNED';
+  }
+
+  static String _snapshotTimestamp(Object? value, String fallback) {
+    final text = _nullableText(value);
+    if (text == null) return fallback;
+    final parsed = DateTime.tryParse(text);
+    return parsed == null ? text : parsed.toUtc().toIso8601String();
+  }
+
+  static String? _nullableTimestamp(Object? value) {
+    final text = _nullableText(value);
+    if (text == null) return null;
+    final parsed = DateTime.tryParse(text);
+    return parsed == null ? text : parsed.toUtc().toIso8601String();
+  }
+
   void createLocalProduct(LocalProductInput input) {
     requireCurrentPermission('inventory.manage');
     final workspace = localWorkspace;

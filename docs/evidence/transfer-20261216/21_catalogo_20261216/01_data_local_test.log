@@ -1,0 +1,30 @@
+00:00 +0: loading C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/catalog_snapshot_test.dart
+00:00 +0: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/catalog_snapshot_test.dart: catalog snapshot applies categories, products, variants, modifiers, tables and rates
+00:00 +1: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/catalog_snapshot_test.dart: catalog snapshot applies categories, products, variants, modifiers, tables and rates
+00:00 +2: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/catalog_snapshot_test.dart: catalog snapshot applies categories, products, variants, modifiers, tables and rates
+00:00 +3: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:01 +4: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:01 +5: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:01 +6: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:02 +7: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local profiles and demo isolation allows simulated sales only in the isolated demo database
+00:02 +8: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local workspace and operations loads clearly marked demo products without making them syncable
+00:05 +9: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local workspace and operations stock adjustment is audited and cannot consume reserved inventory
+00:07 +10: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local workspace and operations configures workspace, creates inventory and records a cash sale
+00:09 +11: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local workspace and operations keeps products excluded from offline sale out of POS catalog
+00:11 +12: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: confirmed local sale writes sale, items, payment, inventory and outbox together
+00:13 +13: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: confirmed local sale rolls back every effect when stock is insufficient
+00:14 +14: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: confirmed local sale same idempotency key returns existing sale without duplicate
+00:16 +15: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: confirmed local sale does not confuse distinct sales with equal total
+00:18 +16: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: outbox and cursors persists pending state, sync receipt and cursor
+00:20 +17: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: outbox and cursors retains conflicts and stops retrying them
+00:22 +18: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local dining, production and checkout reserves stock, routes station tickets and atomically pays table
+00:24 +19: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local dining, production and checkout rejects invalid production transitions and releases removed stock
+00:26 +20: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: fail-closed authorization rejects operations when no local session is active
+00:27 +21: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: fail-closed authorization rejects operations after the session is revoked
+00:29 +22: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: fail-closed authorization rejects operations after the session expires
+00:32 +23: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: fail-closed authorization rejects sales for another terminal or without a cash session
+00:40 +24: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: sale outbox payload queues the complete sale.v1 contract
+00:42 +25: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local preferences removes a stored preference without touching the others
+00:42 +26: C:/Users/Acer/Desktop/Wojob/CAFE_AMALFI/packages/data_local/test/local_database_test.dart: local preferences removing a missing preference is a no-op
+00:42 +27: All tests passed!
+EXIT=0
