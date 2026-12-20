@@ -1,0 +1,41 @@
+{
+  "auditedHead": "18ca6ae",
+  "runtime": {
+    "version": "v24.22.1",
+    "executable": "C:/Users/USUARIO/AppData/Local/Programs/Qoder/Qoder.exe",
+    "environment": { "ELECTRON_RUN_AS_NODE": "1" },
+    "reason": "El node del PATH es v26.4.0; se usa el runtime Node 24 ya disponible, sin instalación."
+  },
+  "testCommand": "ELECTRON_RUN_AS_NODE=1 \"C:/Users/USUARIO/AppData/Local/Programs/Qoder/Qoder.exe\" --test --test-reporter=tap \"C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs\"",
+  "beforeFix": {
+    "log": "01-regression-before-fix.log",
+    "exitCode": 1,
+    "tests": 24,
+    "passed": 0,
+    "failed": 24,
+    "state": "Constructor extraído conservando exactamente los spreads defectuosos de HEAD18ca6ae antes de aplicar la corrección."
+  },
+  "afterFix": {
+    "log": "02-regression-after-fix.log",
+    "exitCode": 0,
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0
+  },
+  "syntaxAndDiffCheck": {
+    "log": "03-syntax-and-diff-check.log",
+    "exitCode": 0,
+    "checks": [
+      "Node 24 --check supabase/staging/verify-dashboard.mjs",
+      "Node 24 --check supabase/staging/lib/dashboard-period.mjs",
+      "Node 24 --check supabase/tests/dashboard_period.test.mjs",
+      "git diff --check -- supabase/staging/verify-dashboard.mjs"
+    ]
+  },
+  "queryFilter": "and=(created_at.gte.<inicioUTC>,created_at.lt.<finUTC>)",
+  "fixedReferenceDayUTC": "2026-12-16",
+  "coveredDaysUTC": ["2026-12-15", "2026-12-16", "2026-12-17"],
+  "coverage": "Cuatro consultas reales del constructor; serialización URLSearchParams; opciones de sucursal/orden/limit/offset; inicio incluido; inicio-1ms, fin y fin+1ms excluidos; fin-1ms incluido; offsets horarios.",
+  "scope": "Validación local hermética del constructor, sin importar/ejecutar el verificador ni staging-env, leer .env, usar Auth, red o BD. No valida API real."
+}

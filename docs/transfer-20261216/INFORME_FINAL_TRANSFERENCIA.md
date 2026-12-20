@@ -1,5 +1,9 @@
 # Informe final de transferencia — Café Amalfi POS
 
+Este informe es histórico. Su dictamen «APTO PARA INICIAR PRUEBAS» no habilita
+el piloto del local. El cierre vigente y los bloqueos críticos están en
+[../PILOTO_CIERRE_TECNICO.md](../PILOTO_CIERRE_TECNICO.md).
+
 Fecha: 16 de diciembre de 2026
 Rama: `main` · HEAD: `1e06f3a` (sin commits ni push en esta misión)
 Paquete de pruebas: [PAQUETE_PRUEBAS.md](PAQUETE_PRUEBAS.md)

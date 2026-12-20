@@ -9,7 +9,12 @@ dic 2026:** con autorización expresa se aplicó el paquete en Staging
 por SQL); ver [INFORME_EJECUCION_STAGING_20261216.md](INFORME_EJECUCION_STAGING_20261216.md)
 y `docs/evidence/staging-20261216/`. Las validaciones que dependen de claves
 de API (`verify-api.mjs`, `verify-dashboard.mjs`, 2 pruebas Mobile Staging)
-siguen pendientes de `.env.supabase.test`.
+siguen pendientes de un mecanismo seguro de configuración Staging. El cierre
+vigente se documenta en [../PILOTO_CIERRE_TECNICO.md](../PILOTO_CIERRE_TECNICO.md):
+los resultados siguientes son históricos, no habilitan el piloto. Los scripts
+ya no cargan automáticamente `.env.supabase.test`; usar variables proporcionadas
+por el propietario o `STAGING_ENV_FILE` explícito y autorizado. No recuperar el
+archivo heredado ni distribuir el ZIP sensible.
 
 Documentos relacionados:
 

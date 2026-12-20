@@ -35,8 +35,10 @@ Producción no fue tocada.
   (control preventivo de `supabase_admin`); rechaza Producción y cualquier
   proyecto distinto de Staging.
 - `00_reset_tx.sql` exige `--allow-reset`.
-- Los scripts cargan `CAFE_AMALFI_STAGING_PREP/.env.supabase.test` (ignorado
-  por git) y nunca imprimen valores. Variables requeridas: `DATABASE_URL`
+- Configuración vigente: variables de proceso suministradas de forma segura,
+  o `STAGING_ENV_FILE` explícito autorizado. No se carga automáticamente ningún
+  `.env` heredado. `verify-api.mjs` y `verify-dashboard.mjs` no requieren la
+  contraseña de BD; los scripts SQL sí. Variables según herramienta: `DATABASE_URL`
   (pooler `:6543`, usuario `postgres.<ref>`; el `:5432` también respondió el
   16 dic 2026), `SUPABASE_URL`, `SUPABASE_PROJECT_REF`, `SUPABASE_ANON_KEY`,
   `SUPABASE_SERVICE_ROLE_KEY` (solo scripts locales), `STAGING_USER_PASSWORD`,
@@ -47,8 +49,9 @@ Producción no fue tocada.
 ## 1. Migraciones definitivas
 
 Once migraciones en `supabase/migrations/` (fuente de verdad). Las versiones
-0009, 0010 y 0011 fueron corregidas en esta misión **antes** de cualquier
-despliegue remoto; no existe historial aplicado en Supabase.
+0009, 0010 y 0011 fueron corregidas en la preparación inicial **antes** de su
+aplicación autorizada posterior en Staging. Esta sección conserva los hashes
+históricos; no autoriza reaplicar migraciones ni resetear datos.
 
 | # | Archivo | SHA-256 |
 |---|---|---|

@@ -1,0 +1,10 @@
+Analyzing mobile...                                             
+
+  error - Target of URI doesn't exist: 'package:flutter_secure_storage/flutter_secure_storage.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist - lib\core\session\flutter_secure_store.dart:2:8 - uri_does_not_exist
+  error - Undefined class 'FlutterSecureStorage'. Try changing the name to the name of an existing class, or creating a class with the name 'FlutterSecureStorage' - lib\core\session\flutter_secure_store.dart:9:5 - undefined_class
+  error - The name 'FlutterSecureStorage' isn't a class. Try correcting the name to match an existing class - lib\core\session\flutter_secure_store.dart:9:42 - creation_with_non_type
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._storage') to initialize the field - lib\core\session\flutter_secure_store.dart:10:8 - prefer_initializing_formals
+  error - Undefined class 'FlutterSecureStorage'. Try changing the name to the name of an existing class, or creating a class with the name 'FlutterSecureStorage' - lib\core\session\flutter_secure_store.dart:12:9 - undefined_class
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._store') to initialize the field - lib\core\session\secure_session_storage.dart:19:8 - prefer_initializing_formals
+
+6 issues found. (ran in 125.6s)

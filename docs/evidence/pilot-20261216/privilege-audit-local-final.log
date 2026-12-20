@@ -1,0 +1,35 @@
+Node v24.22.1; PostgreSQL16 local synthetic privilege fixtures only
+✔ strict signature whitelist passes with no warnings (367.7886ms)
+✔ allowed authenticated SELECT on public tables is preserved (145.836ms)
+✔ same-name overload is not allowed (60.0916ms)
+✔ missing expected signature fails instead of approving an empty whitelist (64.2642ms)
+✔ unexpected executable procedure is rejected (60.0873ms)
+✔ implicit PUBLIC EXECUTE on a newly created function is rejected (66.8627ms)
+✔ rejects effective PUBLIC table grant (67.9274ms)
+✔ rejects effective column-only write (59.9172ms)
+✔ rejects effective REFERENCES privilege (54.3231ms)
+✔ rejects effective TRIGGER privilege (64.0466ms)
+✔ rejects effective PUBLIC sequence grant (66.8964ms)
+✔ rejects effective app table SELECT (57.666ms)
+✔ rejects inherited table privilege (60.8138ms)
+✔ rejects inherited sequence privilege (61.1347ms)
+✔ absent global default ACL uses PostgreSQL implicit PUBLIC EXECUTE (55.3901ms)
+✔ rejects forbidden default schema additive EXECUTE (58.5528ms)
+✔ rejects forbidden default authenticated table REFERENCES (51.69ms)
+✔ rejects forbidden default anon sequence USAGE (64.7615ms)
+✔ rejects forbidden default app table SELECT (77.2324ms)
+✔ rejects forbidden default inherited future EXECUTE (73.8391ms)
+✔ rejects effective inherited function EXECUTE (59.9233ms)
+✔ rejects effective anon column-only SELECT (74.5602ms)
+✔ rejects effective authenticated sequence UPDATE (78.7913ms)
+✔ rejects effective inherited schema CREATE (57.9406ms)
+✔ rejects effective PUBLIC view SELECT (85.793ms)
+✔ supabase_admin with only implicit defaults is a warning, not absent (48.4575ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2402.4196

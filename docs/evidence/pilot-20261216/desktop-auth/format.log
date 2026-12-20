@@ -1,0 +1,11 @@
+Formatted lib/main.dart
+Formatted lib/app.dart
+Formatted lib/services/desktop_auth_service.dart
+Formatted lib/services/desktop_remote_access.dart
+Formatted lib/services/desktop_sync_runner.dart
+Formatted lib/services/rpc_invoker.dart
+Formatted lib/widgets/profile_login_screen.dart
+Formatted lib/widgets/remote_login_screen.dart
+Formatted test/desktop_auth_service_test.dart
+Formatted test/desktop_sync_runner_test.dart
+Formatted 10 files (10 changed) in 1.04 seconds.

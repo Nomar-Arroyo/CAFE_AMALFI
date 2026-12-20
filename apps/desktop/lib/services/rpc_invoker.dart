@@ -49,8 +49,8 @@ class SupabaseRpcInvoker implements RpcInvoker {
     required this.accessTokenProvider,
     required this.timeout,
     HttpClient? client,
-  })  : _client = client ?? HttpClient(),
-        _ownsClient = client == null {
+  }) : _client = client ?? HttpClient(),
+       _ownsClient = client == null {
     if (!baseUrl.isAbsolute || baseUrl.host.isEmpty) {
       throw ArgumentError('baseUrl must be an absolute URL');
     }
@@ -131,7 +131,7 @@ class SupabaseRpcInvoker implements RpcInvoker {
     Map<String, dynamic> payload,
   ) async {
     if (!_functionPattern.hasMatch(function)) {
-      throw ArgumentError.value(function, 'function', 'invalid RPC name');
+      throw ArgumentError('invalid RPC name');
     }
     final token = await accessTokenProvider();
     if (token == null || token.trim().isEmpty) {
@@ -152,14 +152,15 @@ class SupabaseRpcInvoker implements RpcInvoker {
         'Tiempo de conexión agotado con ${baseUrl.host}',
         retryable: true,
       );
-    } on SocketException catch (error) {
-      throw RpcException(
+    } on SocketException {
+      throw const RpcException(
         'NETWORK_UNAVAILABLE',
-        error.message,
+        'Conexión no disponible',
         retryable: true,
       );
     }
 
+    request.followRedirects = false;
     request.headers
       ..set(HttpHeaders.acceptHeader, 'application/json')
       ..set(HttpHeaders.contentTypeHeader, 'application/json; charset=utf-8')
@@ -178,16 +179,21 @@ class SupabaseRpcInvoker implements RpcInvoker {
         'La respuesta de ${baseUrl.host} excedió el tiempo límite',
         retryable: true,
       );
-    } on SocketException catch (error) {
-      throw RpcException(
+    } on SocketException {
+      throw const RpcException(
         'NETWORK_UNAVAILABLE',
-        error.message,
+        'Conexión no disponible',
         retryable: true,
       );
     }
 
+    // Gateway bodies and receipts may later be persisted as sync errors. Never
+    // retain credentials echoed by a server, even in an otherwise valid reply.
+    final safeBody = body
+        .replaceAll(token.trim(), '[redacted]')
+        .replaceAll(anonKey, '[redacted]');
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw _errorFromStatus(response.statusCode, body);
+      throw _errorFromStatus(response.statusCode, safeBody);
     }
     if (body.trim().isEmpty) {
       throw RpcException(
@@ -197,7 +203,7 @@ class SupabaseRpcInvoker implements RpcInvoker {
         statusCode: response.statusCode,
       );
     }
-    final decoded = jsonDecode(body);
+    final decoded = jsonDecode(safeBody);
     if (decoded is! Map<String, dynamic>) {
       throw RpcException(
         'RPC_INVALID_RESPONSE',
@@ -233,8 +239,10 @@ class SupabaseRpcInvoker implements RpcInvoker {
     if (statusCode == 401) code = 'AUTH_EXPIRED';
     if (message.isEmpty) message = 'HTTP $statusCode';
     final retryable =
-        statusCode >= 500 || statusCode == 408 || statusCode == 429 ||
-            statusCode == 401;
+        statusCode >= 500 ||
+        statusCode == 408 ||
+        statusCode == 429 ||
+        statusCode == 401;
     return RpcException(
       code,
       message,

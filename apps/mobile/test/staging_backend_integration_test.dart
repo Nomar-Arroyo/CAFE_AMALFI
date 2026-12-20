@@ -6,7 +6,6 @@ import 'package:amalfi_mobile/core/session/supabase_manager_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-const _stagingRef = 'qkvwvaykkblpgzabvtkx';
 const _managerEmail = 'gerente.lectura@amalfi.demo';
 const _restrictedEmail = 'restringido@amalfi.demo';
 
@@ -24,16 +23,15 @@ void main() {
     if (!configured) {
       return;
     }
-    final uri = Uri.parse(url);
-    if (uri.host != '$_stagingRef.supabase.co') {
-      throw StateError('Staging tests only accept the approved staging URL.');
-    }
     final config = MobileConfig(
+      environment: 'staging',
       supabaseUrl: url,
       publishableKey: publishableKey,
     );
     if (!config.isValid) {
-      throw StateError('Staging tests refuse privileged Supabase keys.');
+      throw StateError(
+        'Staging tests require an approved origin and public key.',
+      );
     }
     client = SupabaseClient(url, publishableKey);
     backend = SupabaseManagerBackend(client!);
@@ -70,7 +68,7 @@ void main() {
     skip: configured
         ? false
         : 'Set STAGING_SUPABASE_URL, STAGING_SUPABASE_PUBLISHABLE_KEY and '
-            'STAGING_USER_PASSWORD to run this test.',
+              'STAGING_USER_PASSWORD to run this test.',
   );
 
   test(
@@ -92,6 +90,6 @@ void main() {
     skip: configured
         ? false
         : 'Set STAGING_SUPABASE_URL, STAGING_SUPABASE_PUBLISHABLE_KEY and '
-            'STAGING_USER_PASSWORD to run this test.',
+              'STAGING_USER_PASSWORD to run this test.',
   );
 }

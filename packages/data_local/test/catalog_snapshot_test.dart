@@ -224,25 +224,39 @@ void main() {
       expect(productCount, 1);
     });
 
-    test('nulls missing references instead of breaking foreign keys', () async {
+    test('keeps only tables belonging to the selected terminal branch',
+        () async {
+      final database = await _openWorkspace();
+      addTearDown(database.close);
+      final snapshot = _snapshot();
+      snapshot['tables'] = <dynamic>[
+        ...(snapshot['tables'] as List),
+        {
+          ...Map<String, dynamic>.from(
+              (snapshot['tables'] as List).first as Map),
+          'id': 'table-other',
+          'branch_id': 'other-authorized-branch',
+        },
+      ];
+
+      final counts =
+          database.applyCatalogSnapshot(snapshot, cursorStream: 'catalog');
+
+      expect(counts['tables'], 1);
+      expect(
+          database.database.select('SELECT id FROM dining_tables').single['id'],
+          'table-1');
+      expect(
+          database.outbox.getCursor(terminalId: _terminalId, stream: 'catalog'),
+          snapshot['cursor']);
+    });
+
+    test('nulls optional category references missing from an incremental delta',
+        () async {
       final database = await _openWorkspace();
       addTearDown(database.close);
       final snapshot = _snapshot();
       (snapshot['products'] as List).first['category_id'] = 'cat-unknown';
-      (snapshot['variants'] as List).add({
-        'id': 'var-orphan',
-        'organization_id': _organizationId,
-        'product_id': 'prod-unknown',
-        'sku': null,
-        'name': 'Orphan',
-        'price_minor': 100,
-        'cost_minor': 0,
-        'active': true,
-        'created_at': '2026-12-16T09:00:00+00:00',
-        'updated_at': '2026-12-16T09:00:00+00:00',
-        'version': 1,
-        'deleted_at': null,
-      });
 
       final counts = database.applyCatalogSnapshot(snapshot);
 
@@ -251,6 +265,88 @@ void main() {
         "SELECT category_id FROM products WHERE id = 'prod-1'",
       );
       expect(product.first['category_id'], isNull);
+    });
+
+    for (final field in ['variants', 'modifiers']) {
+      test('rejects an orphan $field reference and rolls back all rows',
+          () async {
+        final database = await _openWorkspace();
+        addTearDown(database.close);
+        final snapshot = _snapshot();
+        (snapshot[field] as List).first['product_id'] = 'prod-unknown';
+
+        expect(() => database.applyCatalogSnapshot(snapshot),
+            throwsFormatException);
+        expect(database.getCatalogProducts(), isEmpty);
+        expect(database.database.select('SELECT * FROM categories'), isEmpty);
+      });
+    }
+
+    final malformed = <String, void Function(Map<String, dynamic>)>{
+      'missing list': (s) => s.remove('products'),
+      'non-object row': (s) =>
+          s['products'] = <dynamic>[...(s['products'] as List), 'invalid'],
+      'missing row id': (s) => (s['products'] as List).first.remove('id'),
+      'blank row id': (s) => (s['products'] as List).first['id'] = ' ',
+      'missing organization': (s) =>
+          (s['products'] as List).first.remove('organization_id'),
+      'missing name': (s) => (s['products'] as List).first.remove('name'),
+      'missing price': (s) =>
+          (s['products'] as List).first.remove('price_minor'),
+      'fractional price': (s) =>
+          (s['products'] as List).first['price_minor'] = 2.5,
+      'invalid price': (s) =>
+          (s['products'] as List).first['price_minor'] = 'abc',
+      'negative cost': (s) => (s['products'] as List).first['cost_minor'] = -1,
+      'missing currency': (s) =>
+          (s['products'] as List).first.remove('base_currency'),
+      'invalid date': (s) =>
+          (s['products'] as List).first['updated_at'] = 'invalid',
+      'invalid boolean': (s) =>
+          (s['products'] as List).first['active'] = 'maybe',
+      'zero denominator': (s) =>
+          (s['exchange_rates'] as List).first['rate_denominator'] = 0,
+      'missing table branch': (s) =>
+          (s['tables'] as List).first.remove('branch_id'),
+      'duplicate id': (s) => (s['products'] as List)
+          .add(Map<String, dynamic>.from((s['products'] as List).first as Map)),
+    };
+    for (final entry in malformed.entries) {
+      test('rejects ${entry.key} without changing catalog or cursor', () async {
+        final database = await _openWorkspace();
+        addTearDown(database.close);
+        database.applyCatalogSnapshot(_snapshot(), cursorStream: 'catalog');
+        final snapshot = _snapshot(productPrice: 999);
+        snapshot['cursor'] = 'next-cursor';
+        entry.value(snapshot);
+
+        expect(
+            () => database.applyCatalogSnapshot(snapshot,
+                cursorStream: 'catalog'),
+            throwsFormatException);
+        expect(database.getCatalogProducts().single.priceMinor, '250');
+        expect(
+            database.outbox
+                .getCursor(terminalId: _terminalId, stream: 'catalog'),
+            '2026-12-16T10:00:00.000Z');
+      });
+    }
+
+    test('cursor persistence failure rolls back catalog rows', () async {
+      final database = await _openWorkspace();
+      addTearDown(database.close);
+      database.applyCatalogSnapshot(_snapshot(), cursorStream: 'catalog');
+      database.database.execute(
+          "CREATE TRIGGER reject_cursor BEFORE UPDATE ON sync_cursors BEGIN SELECT RAISE(ABORT, 'test cursor failure'); END");
+
+      expect(
+          () => database.applyCatalogSnapshot(_snapshot(productPrice: 999),
+              cursorStream: 'catalog'),
+          throwsA(isA<Exception>()));
+      expect(database.getCatalogProducts().single.priceMinor, '250');
+      expect(
+          database.outbox.getCursor(terminalId: _terminalId, stream: 'catalog'),
+          '2026-12-16T10:00:00.000Z');
     });
 
     test('rejects snapshots from another organization', () async {

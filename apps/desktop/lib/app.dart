@@ -3,15 +3,31 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'desktop_state.dart';
+import 'services/desktop_auth_service.dart';
+import 'services/desktop_remote_access.dart';
+import 'widgets/remote_login_screen.dart';
 import 'theme/amalfi_theme.dart';
 import 'widgets/first_run_setup.dart';
 import 'widgets/desktop_shell.dart';
 import 'widgets/profile_login_screen.dart';
 
 class AmalfiDesktopApp extends StatefulWidget {
-  const AmalfiDesktopApp({super.key, this.database});
+  const AmalfiDesktopApp({
+    super.key,
+    this.database,
+    this.auth,
+    this.remoteConfigurationError,
+    this.onRemoteReady,
+    this.onRemoteStopped,
+    this.onRemoteDispose,
+  });
 
   final LocalDatabase? database;
+  final DesktopAuthService? auth;
+  final String? remoteConfigurationError;
+  final VoidCallback? onRemoteReady;
+  final VoidCallback? onRemoteStopped;
+  final VoidCallback? onRemoteDispose;
 
   @override
   State<AmalfiDesktopApp> createState() => _AmalfiDesktopAppState();
@@ -32,6 +48,29 @@ class _AmalfiDesktopAppState extends State<AmalfiDesktopApp> {
     _activeDatabase = widget.database;
     _appearance = DesktopAppearanceModel(database: widget.database);
     _workspace = Future.value(_activeDatabase?.localWorkspace);
+    widget.auth?.addListener(_authChanged);
+    if (widget.remoteConfigurationError == null) {
+      widget.auth?.restore().catchError((Object _) {});
+    }
+  }
+
+  void _authChanged() {
+    if (!mounted) return;
+    final auth = widget.auth!;
+    if (auth.status == DesktopAuthStatus.signedOut ||
+        auth.status == DesktopAuthStatus.signingOut ||
+        auth.status == DesktopAuthStatus.offline ||
+        auth.status == DesktopAuthStatus.error) {
+      widget.onRemoteStopped?.call();
+      final sessionId = _profileSessionId;
+      if (sessionId != null) _activeDatabase?.endLocalProfileSession(sessionId);
+      _profileSessionId = null;
+      _authenticated = false;
+    }
+    setState(() {});
+    if (_authenticated && auth.authorization != null) {
+      widget.onRemoteReady?.call();
+    }
   }
 
   void _reloadWorkspace() {
@@ -43,15 +82,25 @@ class _AmalfiDesktopAppState extends State<AmalfiDesktopApp> {
   }
 
   void _onAuthenticated(String sessionId) {
+    final auth = widget.auth;
+    if (auth != null &&
+        (auth.authorization == null ||
+            remoteWorkspaceBlock(_activeDatabase!, auth.authorization!) !=
+                null)) {
+      _activeDatabase?.endLocalProfileSession(sessionId);
+      return;
+    }
     setState(() {
       _profileSessionId = sessionId;
       _authenticated = true;
       _startupError = null;
       _workspace = Future.value(_activeDatabase?.localWorkspace);
     });
+    if (auth != null) widget.onRemoteReady?.call();
   }
 
   Future<void> _openDemo() async {
+    if (widget.auth != null || widget.remoteConfigurationError != null) return;
     if (mounted) setState(() => _startupError = null);
     try {
       final database = await LocalDatabase.openDemoInMemory();
@@ -81,6 +130,11 @@ class _AmalfiDesktopAppState extends State<AmalfiDesktopApp> {
   }
 
   Future<void> _logout() async {
+    if (widget.auth != null) {
+      widget.onRemoteStopped?.call();
+      await widget.auth!.signOut();
+      return;
+    }
     final database = _activeDatabase;
     final sessionId = _profileSessionId;
     if (database != null && sessionId != null) {
@@ -103,6 +157,9 @@ class _AmalfiDesktopAppState extends State<AmalfiDesktopApp> {
 
   @override
   void dispose() {
+    widget.onRemoteDispose?.call();
+    widget.auth?.removeListener(_authChanged);
+    widget.auth?.dispose();
     _demoDatabase?.close();
     _appearance.dispose();
     super.dispose();
@@ -120,10 +177,14 @@ class _AmalfiDesktopAppState extends State<AmalfiDesktopApp> {
           theme: AmalfiTheme.light(),
           darkTheme: AmalfiTheme.dark(),
           themeMode: context.watch<DesktopAppearanceModel>().themeMode,
-          home: database == null
+          home: widget.remoteConfigurationError != null
+              ? _StartupError(message: widget.remoteConfigurationError!)
+              : database == null
               ? const _DatabaseUnavailable()
               : MultiProvider(
-                  key: ObjectKey(_profileSessionId ?? database),
+                  key: ValueKey(
+                    '${_profileSessionId ?? identityHashCode(database)}:${widget.auth?.authorization?.permissions.toList().join(',')}',
+                  ),
                   providers: [
                     Provider<LocalDatabase>.value(value: database),
                     ChangeNotifierProvider(
@@ -143,6 +204,26 @@ class _AmalfiDesktopAppState extends State<AmalfiDesktopApp> {
                       if (snapshot.connectionState != ConnectionState.done) {
                         return const Scaffold(
                           body: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      final auth = widget.auth;
+                      if (auth != null) {
+                        final authorization = auth.authorization;
+                        final reason = authorization == null
+                            ? null
+                            : remoteWorkspaceBlock(database, authorization);
+                        return RemoteLoginScreen(
+                          auth: auth,
+                          blockedReason: reason,
+                          authorizedChild:
+                              authorization == null || reason != null
+                              ? null
+                              : !_authenticated
+                              ? ProfileLoginScreen(
+                                  onAuthenticated: _onAuthenticated,
+                                  requiredProfileId: authorization.profileId,
+                                )
+                              : DesktopShell(onLogout: _logout),
                         );
                       }
                       if (snapshot.data == null) {
@@ -169,6 +250,13 @@ class _AmalfiDesktopAppState extends State<AmalfiDesktopApp> {
   }
 
   Set<DesktopModule> _allowedModules(LocalDatabase database) {
+    final auth = widget.auth;
+    if (auth != null) {
+      final authorization = auth.authorization;
+      return authorization == null
+          ? {}
+          : remoteModules(database, authorization);
+    }
     final allowed = <DesktopModule>{};
     void addIf(String permission, DesktopModule module) {
       if (database.hasPermission(permission)) allowed.add(module);

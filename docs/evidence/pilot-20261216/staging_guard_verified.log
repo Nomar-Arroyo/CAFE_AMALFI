@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: accepts only the authorized API and pooler using supplied environment
+ok 1 - accepts only the authorized API and pooler using supplied environment
+  ---
+  duration_ms: 8.4124
+  type: 'test'
+  ...
+# Subtest: does not implicitly load a repository environment file
+ok 2 - does not implicitly load a repository environment file
+  ---
+  duration_ms: 2.1778
+  type: 'test'
+  ...
+# Subtest: fails when an explicitly authorized file is unavailable
+ok 3 - fails when an explicitly authorized file is unavailable
+  ---
+  duration_ms: 1.4043
+  type: 'test'
+  ...
+# Subtest: API-only verification does not require database credentials
+ok 4 - API-only verification does not require database credentials
+  ---
+  duration_ms: 2.3914
+  type: 'test'
+  ...
+# Subtest: rejects production API before any connection
+ok 5 - rejects production API before any connection
+  ---
+  duration_ms: 1.424
+  type: 'test'
+  ...
+# Subtest: rejects unknown API before any connection
+ok 6 - rejects unknown API before any connection
+  ---
+  duration_ms: 0.8485
+  type: 'test'
+  ...
+# Subtest: rejects HTTP API before any connection
+ok 7 - rejects HTTP API before any connection
+  ---
+  duration_ms: 0.7245
+  type: 'test'
+  ...
+# Subtest: rejects API credentials before any connection
+ok 8 - rejects API credentials before any connection
+  ---
+  duration_ms: 0.6266
+  type: 'test'
+  ...
+# Subtest: rejects API path before any connection
+ok 9 - rejects API path before any connection
+  ---
+  duration_ms: 0.6209
+  type: 'test'
+  ...
+# Subtest: rejects API query before any connection
+ok 10 - rejects API query before any connection
+  ---
+  duration_ms: 1.6862
+  type: 'test'
+  ...
+# Subtest: rejects API fragment before any connection
+ok 11 - rejects API fragment before any connection
+  ---
+  duration_ms: 5.2651
+  type: 'test'
+  ...
+# Subtest: rejects API port before any connection
+ok 12 - rejects API port before any connection
+  ---
+  duration_ms: 0.955
+  type: 'test'
+  ...
+# Subtest: rejects API whitespace before any connection
+ok 13 - rejects API whitespace before any connection
+  ---
+  duration_ms: 0.8292
+  type: 'test'
+  ...
+# Subtest: rejects production pooler user before any connection
+ok 14 - rejects production pooler user before any connection
+  ---
+  duration_ms: 1.1672
+  type: 'test'
+  ...
+# Subtest: rejects foreign pooler host before any connection
+ok 15 - rejects foreign pooler host before any connection
+  ---
+  duration_ms: 0.9077
+  type: 'test'
+  ...
+# Subtest: rejects pooler host suffix before any connection
+ok 16 - rejects pooler host suffix before any connection
+  ---
+  duration_ms: 2.7846
+  type: 'test'
+  ...
+# Subtest: rejects pooler port before any connection
+ok 17 - rejects pooler port before any connection
+  ---
+  duration_ms: 1.7418
+  type: 'test'
+  ...
+# Subtest: rejects database name before any connection
+ok 18 - rejects database name before any connection
+  ---
+  duration_ms: 0.6093
+  type: 'test'
+  ...
+# Subtest: rejects TLS query override before any connection
+ok 19 - rejects TLS query override before any connection
+  ---
+  duration_ms: 4.9788
+  type: 'test'
+  ...
+# Subtest: rejects host query override before any connection
+ok 20 - rejects host query override before any connection
+  ---
+  duration_ms: 0.6737
+  type: 'test'
+  ...
+# Subtest: rejects a mismatching declared project
+ok 21 - rejects a mismatching declared project
+  ---
+  duration_ms: 1.7336
+  type: 'test'
+  ...
+# Subtest: TLS cannot be downgraded when the CA is missing
+ok 22 - TLS cannot be downgraded when the CA is missing
+  ---
+  duration_ms: 2.5496
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 450.0705

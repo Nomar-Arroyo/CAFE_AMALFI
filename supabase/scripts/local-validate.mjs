@@ -21,7 +21,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '..', '..');
@@ -130,13 +130,14 @@ function init() {
   }
 
   if (!existsSync(passFile)) {
-    writeFileSync(passFile, randomBytes(24).toString('base64url'), { encoding: 'utf8' });
+    writeFileSync(passFile, randomBytes(24).toString('base64url'), { encoding: 'utf8', mode: 0o600 });
   }
   if (process.platform === 'win32') {
     // Restringe la ACL al usuario actual (equivale a 0600).
-    spawnSync('icacls', [passFile, '/inheritance:r', '/grant:r', `${process.env.USERNAME}:R`], {
+    const acl = spawnSync('icacls', [passFile, '/inheritance:r', '/grant:r', `${process.env.USERNAME}:R`], {
       stdio: 'ignore',
     });
+    if (acl.error || acl.status !== 0) fail('No se pudo restringir la ACL de credenciales locales.');
   }
 
   console.log(`Inicializando clúster PostgreSQL 16.16 con rol local postgres...`);
@@ -221,8 +222,25 @@ function listMigrations() {
     .sort();
 }
 
+export function summarizeTestRun(result) {
+  const text = `${result.stdout || ''}\n${result.stderr || ''}`;
+  const count = (label) => {
+    const matches = [...text.matchAll(new RegExp(`^# ${label} (\\d+)\\r?$`, 'gm'))];
+    return matches.length === 1 ? Number(matches[0][1]) : null;
+  };
+  return {
+    exitCode: result.status,
+    tests: count('tests'),
+    pass: count('pass'),
+    fail: count('fail'),
+    skipped: count('skipped'),
+    cancelled: count('cancelled'),
+    todo: count('todo'),
+  };
+}
+
 function runNodeTests(env, file) {
-  return run(process.execPath, ['--test', file], {
+  return run(process.execPath, ['--test', '--test-reporter=tap', file], {
     env,
     cwd: testsDir,
     allowFailure: true,
@@ -314,18 +332,12 @@ function validate() {
 
     const official = runNodeTests(env, 'backend.test.mjs');
     writeFileSync(path.join(evidenceDir, 'official-suite.log'), official.stdout + official.stderr);
-    const officialText = `${official.stdout}\n${official.stderr}`;
-    const count = (label) => (officialText.match(new RegExp(`^# ${label} (\\d+)$`, 'm')) || [])[1];
-    summary.official = {
-      exitCode: official.status,
-      tests: Number(count('tests') || 0),
-      pass: Number(count('pass') || 0),
-      fail: Number(count('fail') || 0),
-      skipped: Number(count('skipped') || 0),
-    };
+    summary.official = summarizeTestRun(official);
     record(
       'suite oficial backend.test.mjs',
-      official.status === 0 && summary.official.fail === 0,
+      official.status === 0 && summary.official.tests === 29 &&
+        summary.official.pass === 29 && summary.official.fail === 0 && summary.official.skipped === 0 &&
+        summary.official.cancelled === 0 && summary.official.todo === 0,
       `${summary.official.pass}/${summary.official.tests} aprobadas`,
     );
 
@@ -334,19 +346,12 @@ function validate() {
       path.join(evidenceDir, 'additional-suite.log'),
       additional.stdout + additional.stderr,
     );
-    const extraText = `${additional.stdout}\n${additional.stderr}`;
-    const extraCount = (label) =>
-      (extraText.match(new RegExp(`^# ${label} (\\d+)$`, 'm')) || [])[1];
-    summary.additional = {
-      exitCode: additional.status,
-      tests: Number(extraCount('tests') || 0),
-      pass: Number(extraCount('pass') || 0),
-      fail: Number(extraCount('fail') || 0),
-      skipped: Number(extraCount('skipped') || 0),
-    };
+    summary.additional = summarizeTestRun(additional);
     record(
       'suite adicional backend.additional.test.mjs',
-      additional.status === 0 && summary.additional.fail === 0,
+      additional.status === 0 && summary.additional.tests === 8 &&
+        summary.additional.pass === 8 && summary.additional.fail === 0 && summary.additional.skipped === 0 &&
+        summary.additional.cancelled === 0 && summary.additional.todo === 0,
       `${summary.additional.pass}/${summary.additional.tests} aprobadas`,
     );
 
@@ -365,22 +370,24 @@ function validate() {
   console.log('VALIDACIÓN LOCAL APROBADA');
 }
 
-const command = process.argv[2] || 'status';
-const commands = { init, start, stop, status, validate };
-if (!commands[command]) {
-  fail(`Comando desconocido: ${command}. Usa: init | start | stop | status | validate`);
-}
-// Garantiza que un fallo intermedio no deje el servidor local en ejecución.
-process.on('exit', () => {
-  try {
-    if (command === 'validate' && existsSync(path.join(dataDir, 'postmaster.pid'))) {
-      run(exe('pg_ctl'), ['-D', dataDir, '-m', 'fast', '-w', 'stop'], {
-        allowFailure: true,
-        capture: true,
-      });
-    }
-  } catch {
-    /* limpieza best-effort */
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  const command = process.argv[2] || 'status';
+  const commands = { init, start, stop, status, validate };
+  if (!commands[command]) {
+    fail(`Comando desconocido: ${command}. Usa: init | start | stop | status | validate`);
   }
-});
-commands[command]();
+  // Un fallo de validate no debe dejar su servidor local en ejecución.
+  process.on('exit', () => {
+    try {
+      if (command === 'validate' && existsSync(path.join(dataDir, 'postmaster.pid'))) {
+        run(exe('pg_ctl'), ['-D', dataDir, '-m', 'fast', '-w', 'stop'], {
+          allowFailure: true,
+          capture: true,
+        });
+      }
+    } catch {
+      /* limpieza best-effort */
+    }
+  });
+  commands[command]();
+}

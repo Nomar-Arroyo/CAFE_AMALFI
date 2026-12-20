@@ -1,0 +1,25 @@
+Analyzing desktop...                                            
+
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\app.dart:53:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\app.dart:71:7 - curly_braces_in_flow_control_structures
+   info - Use an initializing formal to assign a parameter to a field. Try using an initialing formal ('this._legacyStore') to initialize the field - lib\services\desktop_auth_service.dart:88:8 - prefer_initializing_formals
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:229:13 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:321:13 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:376:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:392:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:411:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:417:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:428:9 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:443:9 - curly_braces_in_flow_control_structures
+warning - Unnecessary cast. Try removing the cast - lib\services\desktop_auth_service.dart:468:13 - unnecessary_cast
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:523:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:525:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:542:7 - curly_braces_in_flow_control_structures
+warning - Unnecessary cast. Try removing the cast - lib\services\desktop_auth_service.dart:603:12 - unnecessary_cast
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:616:7 - curly_braces_in_flow_control_structures
+warning - Unnecessary cast. Try removing the cast - lib\services\desktop_auth_service.dart:617:12 - unnecessary_cast
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:625:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\services\desktop_auth_service.dart:633:7 - curly_braces_in_flow_control_structures
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - test\desktop_auth_service_test.dart:389:15 - curly_braces_in_flow_control_structures
+
+21 issues found. (ran in 213.5s)

@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:data_local/data_local.dart';
@@ -9,6 +8,9 @@ import 'package:path_provider/path_provider.dart';
 import 'app.dart';
 import 'services/catalog_sync_service.dart';
 import 'services/desktop_sync_service.dart';
+import 'services/desktop_auth_service.dart';
+import 'services/desktop_remote_access.dart';
+import 'services/desktop_sync_runner.dart';
 import 'services/rpc_invoker.dart';
 import 'services/session_store.dart';
 import 'services/supabase_config.dart';
@@ -32,20 +34,78 @@ Future<void> main() async {
     '${dataDirectory.path}${Platform.pathSeparator}amalfi_pos.sqlite3',
   );
 
-  final sessionStore = await _openSessionStore(database);
-  final syncRuntime = await _openSyncService(
-    database,
-    dataDirectory,
-    sessionStore,
-  );
-  if (syncRuntime != null) {
-    if (syncRuntime.syncService.restoreWarning != null) {
-      debugPrint(syncRuntime.syncService.restoreWarning);
+  SupabaseConfig? config;
+  String? configurationError;
+  try {
+    config = SupabaseConfig.fromEnvironment();
+    const url = String.fromEnvironment('SUPABASE_URL');
+    const key = String.fromEnvironment('SUPABASE_ANON_KEY');
+    const environment = String.fromEnvironment('SUPABASE_ENVIRONMENT');
+    if (config == null &&
+        (url.isNotEmpty || key.isNotEmpty || environment.isNotEmpty)) {
+      configurationError = 'Configuración Supabase incompleta. No se permite acceso remoto ni modo local implícito.';
     }
-    _startSync(syncRuntime, sessionStore!);
+  } on ArgumentError {
+    configurationError = 'Configuración Supabase inválida. Revisa el entorno, host permitido y clave pública.';
   }
 
-  runApp(AmalfiDesktopApp(database: database));
+  final legacyStore = await _openSessionStore(database);
+  DesktopAuthService? auth;
+  DesktopSyncRunner? runner;
+  SupabaseRpcInvoker? invoker;
+  if (config != null && legacyStore != null) {
+    auth = DesktopAuthService(
+      config: config,
+      store: SecureSessionStore(
+        vault: WindowsCredentialVault(),
+        vaultKey: DesktopAuthService.vaultKey(config),
+      ),
+      legacyStore: legacyStore,
+    );
+    final activeAuth = auth;
+    invoker = SupabaseRpcInvoker.fromConfig(
+      config: config,
+      accessTokenProvider: () async {
+        final token = await activeAuth.accessToken();
+        return remoteRuntimeAllowed(database, activeAuth) ? token : null;
+      },
+    );
+    try {
+      final runtime = await _openSyncService(database, dataDirectory, invoker);
+      runner = DesktopSyncRunner(
+        canRun: () => remoteRuntimeAllowed(database, activeAuth),
+        runSync: () async {
+          if (activeAuth.authorization?.permissions.contains('sales.create') ==
+              true) {
+            await runtime.syncService.synchronize();
+          }
+        },
+        pullCatalog: () async {
+          if (activeAuth.authorization?.permissions.contains('catalog.read') ==
+              true) {
+            await runtime.catalogService.pull();
+          }
+        },
+      );
+    } catch (_) {
+      configurationError = 'No se pudo preparar la sincronización local. El acceso remoto está bloqueado.';
+    }
+  } else if (config != null) {
+    configurationError = 'El almacén seguro de Windows no está disponible. El acceso remoto está bloqueado.';
+  }
+  runApp(
+    AmalfiDesktopApp(
+      database: database,
+      auth: auth,
+      remoteConfigurationError: configurationError,
+      onRemoteReady: runner?.start,
+      onRemoteStopped: runner?.stop,
+      onRemoteDispose: () {
+        runner?.dispose();
+        invoker?.close();
+      },
+    ),
+  );
 }
 
 /// Prepares secure session storage and, if needed, migrates the legacy
@@ -118,44 +178,17 @@ Future<SecureSessionStore?> _openSessionStore(LocalDatabase database) async {
 }
 
 class _SyncRuntime {
-  const _SyncRuntime({
-    required this.syncService,
-    required this.catalogService,
-  });
+  const _SyncRuntime({required this.syncService, required this.catalogService});
 
   final DesktopSyncService syncService;
   final CatalogSyncService catalogService;
 }
 
-Future<_SyncRuntime?> _openSyncService(
+Future<_SyncRuntime> _openSyncService(
   LocalDatabase database,
   Directory dataDirectory,
-  SecureSessionStore? sessionStore,
+  RpcInvoker invoker,
 ) async {
-  if (sessionStore == null) return null;
-
-  final SupabaseConfig config;
-  try {
-    final configured = SupabaseConfig.fromEnvironment();
-    if (configured == null) return null;
-    config = configured;
-  } on ArgumentError catch (error) {
-    debugPrint('Configuración Supabase inválida: ${error.message}');
-    return null;
-  }
-
-  final invoker = SupabaseRpcInvoker.fromConfig(
-    config: config,
-    accessTokenProvider: () async {
-      try {
-        return (await sessionStore.load())?.accessToken;
-      } on SessionStorageException catch (error) {
-        // Returning null blocks the call instead of using an insecure token.
-        debugPrint('Lectura de sesión segura falló (${error.kind.name}).');
-        return null;
-      }
-    },
-  );
   final syncService = await DesktopSyncService.open(
     database: database,
     transport: SupabaseSyncTransport(invoker: invoker),
@@ -166,44 +199,4 @@ Future<_SyncRuntime?> _openSyncService(
     syncService: syncService,
     catalogService: CatalogSyncService(database: database, invoker: invoker),
   );
-}
-
-void _startSync(_SyncRuntime runtime, SecureSessionStore sessionStore) {
-  final service = runtime.syncService;
-  final catalog = runtime.catalogService;
-  Future<void> run() async {
-    final SupabaseSession? session;
-    try {
-      session = await sessionStore.load();
-    } on SessionStorageException catch (error) {
-      debugPrint('Lectura de sesión segura falló (${error.kind.name}).');
-      return;
-    }
-    if (session == null || session.isEmpty) return;
-    if (session.isExpired(DateTime.now())) {
-      debugPrint(
-        'La sesión de Supabase está expirada localmente; '
-        'se omite la sincronización.',
-      );
-      return;
-    }
-    try {
-      final summary = await service.synchronize();
-      if (summary.warning != null) debugPrint(summary.warning);
-    } catch (error) {
-      // Only the type: a caught error must never print token material.
-      debugPrint('Sincronización no disponible (${error.runtimeType}).');
-    }
-    try {
-      final catalogSummary = await catalog.pull();
-      if (!catalogSummary.isEmpty) {
-        debugPrint('Catálogo actualizado: $catalogSummary');
-      }
-    } catch (error) {
-      debugPrint('Descarga de catálogo no disponible (${error.runtimeType}).');
-    }
-  }
-
-  unawaited(run());
-  Timer.periodic(const Duration(seconds: 45), (_) => unawaited(run()));
 }

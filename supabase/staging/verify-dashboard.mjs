@@ -7,8 +7,9 @@
 // - Sucursal: filtro opcional por branch_id.
 // - Paginación: limit/offset con orden estable.
 import { assertStagingTarget, requireEnv } from './lib/staging-env.mjs';
+import { dashboardSalesQueries } from './lib/dashboard-period.mjs';
 
-const target = assertStagingTarget();
+const target = assertStagingTarget({ requireDatabase: false });
 requireEnv('SUPABASE_ANON_KEY', 'STAGING_USER_PASSWORD');
 const URL = target.apiUrl.replace(/\/$/, '');
 const ANON = process.env.SUPABASE_ANON_KEY;
@@ -23,6 +24,7 @@ function check(name, ok, detail) {
 
 const auth = await fetch(URL + '/auth/v1/token?grant_type=password', {
   method: 'POST',
+  redirect: 'error',
   headers: { apikey: ANON, 'Content-Type': 'application/json' },
   body: JSON.stringify({ email: 'gerente.lectura@amalfi.demo', password: PASSWORD }),
 });
@@ -33,6 +35,7 @@ const token = session.access_token;
 async function get(path, params = {}) {
   const qs = new URLSearchParams(params).toString();
   const res = await fetch(URL + '/rest/v1/' + path + (qs ? '?' + qs : ''), {
+    redirect: 'error',
     headers: { apikey: ANON, Authorization: 'Bearer ' + token },
   });
   const body = await res.text();
@@ -42,20 +45,10 @@ async function get(path, params = {}) {
 }
 
 // Periodo del día en UTC: [00:00, 24:00)
-const now = new Date();
-const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-const end = new Date(start.getTime() + 24 * 60 * 60 * 1000);
-const period = { created_at: 'gte.' + start.toISOString() };
-const periodEnd = { created_at: 'lt.' + end.toISOString() };
+const queries = dashboardSalesQueries(new Date(), BRANCH_A1);
 
 // 1) Ventas del día agrupadas por moneda
-const sales = await get('sales', {
-  select: 'id,total_minor,total_currency,status,created_at,branch_id',
-  ...period,
-  ...periodEnd,
-  order: 'created_at.asc',
-  limit: '100',
-});
+const sales = await get('sales', queries.sales);
 const paid = sales.rows.filter((s) => s.status === 'paid');
 const byCurrency = {};
 for (const sale of paid) {
@@ -70,19 +63,14 @@ check('Dashboard: ventas del día por moneda', sales.status === 200 && onlyUsd &
 check('Dashboard: venta anulada excluida del total', sales.rows.some((s) => s.status === 'voided') && !paid.some((s) => s.status === 'voided'), 'filas=' + sales.rows.length);
 
 // 2) Filtro por sucursal (A1: 3 pagadas, 1700 USD)
-const branchSales = await get('sales', {
-  select: 'id,total_minor,total_currency,status',
-  branch_id: 'eq.' + BRANCH_A1,
-  ...period,
-  ...periodEnd,
-});
+const branchSales = await get('sales', queries.branchSales);
 const branchPaid = branchSales.rows.filter((s) => s.status === 'paid');
 const branchTotal = branchPaid.reduce((a, s) => a + Number(s.total_minor), 0);
 check('Dashboard: filtro por sucursal A1', branchSales.status === 200 && branchPaid.length === 3 && branchTotal === 1700, 'paid=' + branchPaid.length + ' total=' + branchTotal);
 
 // 3) Paginación estable (2 + 2)
-const page1 = await get('sales', { select: 'id', ...period, ...periodEnd, order: 'id.asc', limit: '2', offset: '0' });
-const page2 = await get('sales', { select: 'id', ...period, ...periodEnd, order: 'id.asc', limit: '2', offset: '2' });
+const page1 = await get('sales', queries.page1);
+const page2 = await get('sales', queries.page2);
 const pageIds = new Set([...(page1.rows || []), ...(page2.rows || [])].map((r) => r.id));
 const pagesOk = page1.status === 200 && page2.status === 200 && page1.rows.length === 2 && page2.rows.length === 2 && pageIds.size === 4;
 check('Dashboard: paginación limit/offset', pagesOk, 'ids=' + pageIds.size);

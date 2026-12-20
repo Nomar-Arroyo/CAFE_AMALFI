@@ -2,11 +2,11 @@
 // Uso (desde supabase/tests):
 //   node ../staging/verify-api.mjs
 //
-// Carga .env.supabase.test automáticamente y valida el destino de staging.
+// Usa entorno proporcionado o STAGING_ENV_FILE explícito y valida Staging.
 // No imprime tokens ni claves.
 import { assertStagingTarget, requireEnv } from './lib/staging-env.mjs';
 
-const target = assertStagingTarget();
+const target = assertStagingTarget({ requireDatabase: false });
 requireEnv('SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY', 'STAGING_USER_PASSWORD');
 const URL = target.apiUrl.replace(/\/$/, '');
 const ANON = process.env.SUPABASE_ANON_KEY;
@@ -22,6 +22,7 @@ function check(name, ok, detail) {
 async function login(email, password) {
   const res = await fetch(URL + '/auth/v1/token?grant_type=password', {
     method: 'POST',
+    redirect: 'error',
     headers: { apikey: ANON, 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password }),
   });
@@ -37,6 +38,7 @@ async function login(email, password) {
 
 async function authUser(access) {
   const res = await fetch(URL + '/auth/v1/user', {
+    redirect: 'error',
     headers: { apikey: ANON, Authorization: 'Bearer ' + access },
   });
   return { status: res.status, body: await res.json().catch(() => ({})) };
@@ -45,6 +47,7 @@ async function authUser(access) {
 async function refreshSession(refreshToken) {
   const res = await fetch(URL + '/auth/v1/token?grant_type=refresh_token', {
     method: 'POST',
+    redirect: 'error',
     headers: { apikey: ANON, 'Content-Type': 'application/json' },
     body: JSON.stringify({ refresh_token: refreshToken }),
   });
@@ -55,6 +58,7 @@ async function refreshSession(refreshToken) {
 async function logout(access) {
   const res = await fetch(URL + '/auth/v1/logout', {
     method: 'POST',
+    redirect: 'error',
     headers: { apikey: ANON, Authorization: 'Bearer ' + access },
   });
   return res.status;
@@ -65,6 +69,7 @@ async function rest(path, token, init = {}) {
   const apikey = token === SERVICE ? SERVICE : ANON;
   const res = await fetch(URL + '/rest/v1/' + path, {
     ...init,
+    redirect: 'error',
     headers: {
       apikey,
       Authorization: 'Bearer ' + token,
@@ -199,6 +204,7 @@ check(
 );
 
 const anonRead = await fetch(URL + '/rest/v1/sales?select=id', {
+  redirect: 'error',
   headers: { apikey: ANON, Authorization: 'Bearer ' + ANON },
 });
 check('Anon NO lee ventas', [401, 403].includes(anonRead.status), 'status=' + anonRead.status);

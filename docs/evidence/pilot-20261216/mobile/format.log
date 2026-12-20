@@ -1,0 +1,8 @@
+Formatted lib\core\session\flutter_secure_store.dart
+Formatted lib\core\session\secure_session_storage.dart
+Formatted lib\main.dart
+Formatted test\mobile_config_test.dart
+Formatted test\secure_session_storage_test.dart
+Formatted test\staging_backend_integration_test.dart
+Formatted test\supabase_initialization_test.dart
+Formatted 14 files (7 changed) in 0.32 seconds.

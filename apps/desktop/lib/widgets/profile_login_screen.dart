@@ -7,13 +7,15 @@ import 'package:provider/provider.dart';
 class ProfileLoginScreen extends StatefulWidget {
   const ProfileLoginScreen({
     required this.onAuthenticated,
-    required this.onOpenDemo,
+    this.onOpenDemo,
+    this.requiredProfileId,
     this.errorMessage,
     super.key,
   });
 
   final ValueChanged<String> onAuthenticated;
-  final VoidCallback onOpenDemo;
+  final VoidCallback? onOpenDemo;
+  final String? requiredProfileId;
   final String? errorMessage;
 
   @override
@@ -42,7 +44,15 @@ class _ProfileLoginScreenState extends State<ProfileLoginScreen> {
   }
 
   void _reloadProfiles() {
-    final profiles = context.read<LocalDatabase>().getLocalProfiles();
+    final profiles = context
+        .read<LocalDatabase>()
+        .getLocalProfiles()
+        .where(
+          (profile) =>
+              widget.requiredProfileId == null ||
+              profile.id == widget.requiredProfileId,
+        )
+        .toList();
     setState(() {
       _profiles = profiles;
       _selectedProfileId ??= profiles.isEmpty ? null : profiles.first.id;
@@ -197,15 +207,18 @@ class _ProfileLoginScreenState extends State<ProfileLoginScreen> {
                         : const Text('Entrar'),
                   ),
                   const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    onPressed: _busy ? null : widget.onOpenDemo,
-                    icon: const Icon(Icons.science_outlined),
-                    label: const Text('Abrir entorno demo aislado'),
-                  ),
+                  if (widget.onOpenDemo != null)
+                    OutlinedButton.icon(
+                      onPressed: _busy ? null : widget.onOpenDemo,
+                      icon: const Icon(Icons.science_outlined),
+                      label: const Text('Abrir entorno demo aislado'),
+                    ),
                   const SizedBox(height: 12),
                   Text(
-                    'La autenticación es local y no requiere Supabase. '
-                    'El PIN se almacena como hash con salt; no es una cuenta remota.',
+                    widget.requiredProfileId == null
+                        ? 'La autenticación es local y no requiere Supabase. '
+                              'El PIN se almacena como hash con salt; no es una cuenta remota.'
+                        : 'Cuenta remota ya verificada. Este PIN solo desbloquea el perfil local coincidente; no concede permisos remotos.',
                     style: Theme.of(context).textTheme.bodySmall,
                     textAlign: TextAlign.center,
                   ),

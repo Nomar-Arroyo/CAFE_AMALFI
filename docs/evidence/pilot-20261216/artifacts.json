@@ -1,0 +1,28 @@
+{
+  "auditedHead": "18ca6ae",
+  "newBuilds": false,
+  "provenance": "Historical artifacts preserved; no manifest binds them to the audited revision or current uncommitted corrections.",
+  "artifacts": [
+    {
+      "path": "apps/desktop/build/windows/x64/runner/Release/amalfi_pos_desktop.exe",
+      "bytes": 61952,
+      "modifiedAt": "2026-12-08T22:58:42.849Z",
+      "sha256": "b75bfe6016f57c3d2a308157d2766b87b1c1e05883e739cc457069df71c68fef",
+      "note": "Runner executable only; data and DLLs also required. Not a Flutter installer."
+    },
+    {
+      "path": "apps/mobile/build/app/outputs/flutter-apk/app-debug.apk",
+      "bytes": 195406772,
+      "modifiedAt": "2026-12-08T23:02:03.257Z",
+      "sha256": "f4977b4a7a0dd70bf9012a92c594eb83807a5a5b1b69767bdc75fc0793634b6e",
+      "note": "Historical debug APK; configuration and physical installation not established."
+    },
+    {
+      "path": "apps/beta/src-tauri/target/release/bundle/msi/POS Nativo Beta_1.0.0_x64_en-US.msi",
+      "bytes": 2461696,
+      "modifiedAt": "2026-11-20T22:40:43.796Z",
+      "sha256": "1e4dc4b31d0e5851e9563bb8008f48f50ef46b19b7919dbad87dc0b1e10766a8",
+      "note": "React/Tauri Beta, not the Flutter Desktop application; not modified."
+    }
+  ]
+}

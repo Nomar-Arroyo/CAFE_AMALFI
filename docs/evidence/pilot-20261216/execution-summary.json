@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-16",
+  "auditedHead": "18ca6ae",
+  "branch": "main",
+  "changesCommitted": false,
+  "verdict": "NO PREPARADO",
+  "localResults": {
+    "desktop": {
+      "pass": 162,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "analysis": "No issues found",
+      "evidence": "desktop-auth/verified-after-review.log",
+      "scope": "Mock HTTP, fake vault, loopback transport and local widget tests; not real Supabase or native installation verification"
+    },
+    "mobile": {
+      "pass": 82,
+      "fail": 0,
+      "skipped": 2,
+      "exitCode": 0,
+      "analysis": "No issues found",
+      "evidence": "mobile/full_resolved.log",
+      "dependencyResolution": "flutter pub get --offline",
+      "scope": "Local tests only; two Staging tests omitted, native secure storage and device installation unverified"
+    },
+    "dataLocal": {
+      "pass": 47,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidence": "catalog/data_local_verified.log"
+    },
+    "stagingGuard": {
+      "pass": 22,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "runtime": "Node 24.22.1 via Qoder executable with ELECTRON_RUN_AS_NODE=1",
+      "evidence": "staging_guard_verified.log",
+      "scope": "Hermetic target, environment and TLS guard tests; no network or database connection"
+    },
+    "dashboardPeriod": {
+      "pass": 24,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "evidence": "dashboard/02-regression-after-fix.log",
+      "provenance": "dashboard/execution.json",
+      "scope": "Query construction and serialization only; not real PostgREST"
+    },
+    "localValidationParser": {
+      "pass": 17,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "runtime": "Node 24.22.1 with explicit TAP reporter",
+      "evidence": "local-validate-parser.log",
+      "scope": "Strict TAP summary unit tests only; not runtime initialization, Windows credential ACL verification or migration replay"
+    },
+    "privilegeAudit": {
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "runtime": "Node 24.22.1 and PostgreSQL 16.16",
+      "database": "amalfi_priv_audit_1797465795401",
+      "evidence": "privilege-audit-local-final.log",
+      "scope": "Real local SQL with transactional synthetic fixtures, exact function signatures, effective inherited/PUBLIC/column grants and implicit default ACLs; not a new Staging audit"
+    },
+    "inventoryConflictGuard": {
+      "baselinePass": 7,
+      "baselineFail": 39,
+      "candidatePass": 46,
+      "candidateFail": 0,
+      "candidateSkipped": 0,
+      "exitCode": 0,
+      "runtime": "Node 24.22.1 and PostgreSQL 16.16",
+      "database": "amalfi_priv_audit_1797465795401",
+      "evidence": [
+        "inventory-guard-recheck-before.log",
+        "inventory-guard-recheck-after.log"
+      ],
+      "candidate": "../supabase/staging/inventory-conflict-guard.sql",
+      "scope": "Synthetic authorization/internal fixtures and insert-time key-collision triggers; no migrations applied, no Staging/Production execution"
+    },
+    "subsetsNotAddedToTotals": {
+      "desktopCatalogAndUnsupportedOutbox": 23,
+      "catalogSnapshot": 24,
+      "intermediateCombinedNodeRun": 44
+    },
+    "staticChecks": {
+      "exitCode": 0,
+      "evidence": "final-static-check.log",
+      "scope": "Modified JavaScript syntax and git diff whitespace checks; no migration, workflow or Beta changes"
+    }
+  },
+  "reusedSqlEvidence": {
+    "path": "../local-validation-20261216125700/summary.json",
+    "postgresVersion": "16.16",
+    "officialPass": 29,
+    "additionalPass": 8,
+    "fail": 0,
+    "skipped": 0,
+    "repeatedDuringThisClosure": false,
+    "scope": "Existing disposable-local PostgreSQL validation; not comprehensive security or Auth/API evidence"
+  },
+  "remoteExecutionsDuringClosure": 0,
+  "productionAccessDuringClosure": false,
+  "legacyEnvironmentOrZipReadDuringClosure": false,
+  "newBuilds": false,
+  "artifacts": "artifacts.json",
+  "browserOrNativeUiVerified": false,
+  "uiEvidence": ["ui/mobile_web_server.log", "ui/mobile_web_server_v2.log"],
+  "preservedFailures": [
+    "dashboard/01-regression-before-fix.log",
+    "catalog/data_local_test.log",
+    "catalog/data_local_final.log",
+    "mobile/analyze.log",
+    "mobile/test.log",
+    "privilege-audit-local.log"
+  ],
+  "criticalDependencies": [
+    "Owner evidence of exposed credential rotation",
+    "Authorized review and regression of inventory conflict SQL ordering",
+    "Secure Staging configuration and synthetic accounts",
+    "Canonical Desktop workspace provisioning",
+    "Commercial Outbox contract and cash-sale cycle reconciliation",
+    "Current configured builds and Windows/Android installation acceptance"
+  ]
+}

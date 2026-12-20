@@ -1,0 +1,87 @@
+00:00 +0: loading C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart
+00:00 +0: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: compiled configuration has no implicit environment default
+00:00 +1: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects missing or unknown environment []
+00:00 +2: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects missing or unknown environment [unknown]
+00:00 +3: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects missing or unknown environment [Staging]
+00:00 +4: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects missing or unknown environment [ staging]
+00:00 +5: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects missing or unknown environment [staging ]
+00:00 +6: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: empty configuration is invalid
+00:00 +7: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: development remains unconfigured for qkvwvaykkblpgzabvtkx.supabase.co
+00:00 +8: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: development remains unconfigured for sqgjtcfjkoolpcoyyqph.supabase.co
+00:00 +9: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: development remains unconfigured for localhost
+00:00 +10: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: accepts only the selected approved project
+00:00 +11: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects host outside allowlist: unknown.supabase.co
+00:00 +12: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects host outside allowlist: qkvwvaykkblpgzabvtkx.supabase.co.evil.example
+00:00 +13: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects host outside allowlist: evil.qkvwvaykkblpgzabvtkx.supabase.co
+00:00 +14: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects host outside allowlist: qkvwvaykkblpgzabvtkx.supabase.co.
+00:00 +15: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects host outside allowlist: localhost
+00:00 +16: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects host outside allowlist: 127.0.0.1
+00:00 +17: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects host outside allowlist: staging.supabase.co
+00:00 +18: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: accepts origin-only HTTPS form []
+00:00 +19: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: accepts origin-only HTTPS form [/]
+00:00 +20: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: accepts origin-only HTTPS form [:443]
+00:00 +21: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: accepts origin-only HTTPS form [:443/]
+00:00 +22: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL ""
+00:00 +23: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "http://qkvwvaykkblpgzabvtkx.supabase.co"
+00:00 +24: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co:80"
+00:00 +25: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co:444"
+00:00 +26: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co:"
+00:00 +27: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co:/"
+00:00 +28: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://user:password@qkvwvaykkblpgzabvtkx.supabase.co"
+00:00 +29: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://@qkvwvaykkblpgzabvtkx.supabase.co"
+00:00 +30: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co/auth/v1"
+00:00 +31: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co//"
+00:00 +32: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co/../"
+00:00 +33: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co/%2e"
+00:00 +34: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co?"
+00:00 +35: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co?key=value"
+00:00 +36: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co#"
+00:00 +37: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co#fragment"
+00:00 +38: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL " https://qkvwvaykkblpgzabvtkx.supabase.co"
+00:00 +39: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co "
+00:00 +40: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co\n"
+00:00 +41: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.\tsupabase.co"
+00:00 +42: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://%71kvwvaykkblpgzabvtkx.supabase.co"
+00:00 +43: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects non-origin or malformed URL "https://qkvwvaykkblpgzabvtkx.supabase.co\\"
+00:00 +44: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: accepts structurally valid legacy anon JWT
+00:00 +45: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects privileged, unknown and missing JWT role [service_role]
+00:00 +46: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects privileged, unknown and missing JWT role [authenticated]
+00:00 +47: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects privileged, unknown and missing JWT role [admin]
+00:00 +48: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects privileged, unknown and missing JWT role []
+00:00 +49: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects privileged, unknown and missing JWT role [null]
+00:00 +50: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects legacy anon JWT for a different project
+00:00 +51: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 1
+00:01 +52: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 184544590
+00:01 +53: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 55041691
+00:01 +54: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 734077854
+00:01 +55: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 970106013
+00:01 +56: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 778670108
+00:01 +57: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 816159343
+00:01 +58: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 968371308
+00:01 +59: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 578102877
+00:01 +60: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 211987521
+00:01 +61: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 320375470
+00:01 +62: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 606454339
+00:01 +63: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 317203374
+00:01 +64: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 878660878
+00:01 +65: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 403562892
+00:01 +66: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 271352441
+00:01 +67: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/mobile_config_test.dart: rejects malformed or non-public key case 583907340
+00:01 +68: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: empty secure storage starts without a session
+00:02 +69: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: persists full session and restores through a fresh adapter
+00:02 +70: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: refreshed session replaces the previous secure value
+00:02 +71: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: logout removes only the selected project session
+00:02 +72: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: production never restores staging session
+00:02 +73: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: PKCE verifier uses secure storage separately from session
+00:02 +74: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: empty stored value is not an authenticated session
+00:02 +75: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: unauthorized config cannot create a session adapter
+00:02 +76: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/secure_session_storage_test.dart: secure storage failure never falls back or exposes raw errors
+00:06 +77: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/supabase_initialization_test.dart: Supabase initializes with empty secure auth storage offline
+00:08 +77: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/staging_backend_integration_test.dart: manager authenticates, reads profile and permissions, refreshes and logs out
+  Skip: Set STAGING_SUPABASE_URL, STAGING_SUPABASE_PUBLISHABLE_KEY and STAGING_USER_PASSWORD to run this test.
+00:08 +77 ~1: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/supabase_initialization_test.dart: Supabase initializes with empty secure auth storage offline
+00:08 +77 ~1: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/staging_backend_integration_test.dart: restricted user is denied the manager profile and permission view
+  Skip: Set STAGING_SUPABASE_URL, STAGING_SUPABASE_PUBLISHABLE_KEY and STAGING_USER_PASSWORD to run this test.
+00:08 +77 ~2: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/supabase_initialization_test.dart: Supabase initializes with empty secure auth storage offline
+00:09 +78 ~2: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/mobile/test/supabase_initialization_test.dart: SDK restores synthetic session and persists mocked logout
+00:09 +79 ~2: All tests passed!

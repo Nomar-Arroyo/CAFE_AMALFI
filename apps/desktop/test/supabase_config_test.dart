@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:amalfi_pos_desktop/services/supabase_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -9,7 +11,7 @@ void main() {
     test('accepts the staging host and normalises the origin', () {
       final config = SupabaseConfig(
         url: 'https://$_stagingHost:443/',
-        anonKey: 'public-anon-key',
+        anonKey: 'sb_publishable_synthetic',
         environment: SupabaseEnvironment.staging,
       );
 
@@ -20,7 +22,7 @@ void main() {
     test('accepts uppercase hosts and normalises them', () {
       final config = SupabaseConfig(
         url: 'https://QKVWVAYKKBLPGZABVTKX.SUPABASE.CO',
-        anonKey: 'public-anon-key',
+        anonKey: 'sb_publishable_synthetic',
         environment: SupabaseEnvironment.staging,
       );
 
@@ -31,7 +33,7 @@ void main() {
       expect(
         () => SupabaseConfig(
           url: 'http://$_stagingHost',
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.staging,
         ),
         throwsArgumentError,
@@ -42,7 +44,7 @@ void main() {
       expect(
         () => SupabaseConfig(
           url: 'https://example.supabase.co',
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.staging,
         ),
         throwsArgumentError,
@@ -54,7 +56,7 @@ void main() {
         expect(
           () => SupabaseConfig(
             url: 'https://$_stagingHost:$port',
-            anonKey: 'public-anon-key',
+            anonKey: 'sb_publishable_synthetic',
             environment: SupabaseEnvironment.staging,
           ),
           throwsArgumentError,
@@ -76,7 +78,7 @@ void main() {
         expect(
           () => SupabaseConfig(
             url: url,
-            anonKey: 'public-anon-key',
+            anonKey: 'sb_publishable_synthetic',
             environment: SupabaseEnvironment.staging,
           ),
           throwsArgumentError,
@@ -89,7 +91,7 @@ void main() {
       expect(
         () => SupabaseConfig(
           url: 'https://user:password@$_stagingHost',
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.staging,
         ),
         throwsArgumentError,
@@ -101,7 +103,7 @@ void main() {
         expect(
           () => SupabaseConfig(
             url: 'https://$_stagingHost$suffix',
-            anonKey: 'public-anon-key',
+            anonKey: 'sb_publishable_synthetic',
             environment: SupabaseEnvironment.staging,
           ),
           throwsArgumentError,
@@ -114,7 +116,7 @@ void main() {
       expect(
         () => SupabaseConfig(
           url: ' https://$_stagingHost',
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.staging,
         ),
         throwsArgumentError,
@@ -122,7 +124,7 @@ void main() {
       expect(
         () => SupabaseConfig(
           url: 'https://$_stagingHost ',
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.staging,
         ),
         throwsArgumentError,
@@ -141,7 +143,7 @@ void main() {
       expect(
         () => SupabaseConfig(
           url: 'https://$_productionHost',
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.staging,
         ),
         throwsArgumentError,
@@ -149,14 +151,14 @@ void main() {
       expect(
         () => SupabaseConfig(
           url: 'https://$_stagingHost',
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.production,
         ),
         throwsArgumentError,
       );
       final production = SupabaseConfig(
         url: 'https://$_productionHost',
-        anonKey: 'public-anon-key',
+        anonKey: 'sb_publishable_synthetic',
         environment: SupabaseEnvironment.production,
       );
       expect(production.baseUrl.host, _productionHost);
@@ -167,13 +169,62 @@ void main() {
     });
   });
 
+  group('Public key validation', () {
+    String jwt(String role, {String ref = 'qkvwvaykkblpgzabvtkx'}) {
+      String part(Object value) =>
+          base64Url.encode(utf8.encode(jsonEncode(value))).replaceAll('=', '');
+      return '${part({'alg': 'HS256', 'typ': 'JWT'})}.'
+          '${part({'role': role, 'ref': ref})}.'
+          '${base64Url.encode(List<int>.filled(32, 0)).replaceAll('=', '')}';
+    }
+
+    test('accepts structurally valid legacy anon JWT', () {
+      expect(
+        SupabaseConfig(
+          url: 'https://$_stagingHost',
+          anonKey: jwt('anon'),
+          environment: SupabaseEnvironment.staging,
+        ).anonKey,
+        jwt('anon'),
+      );
+    });
+
+    test('rejects privileged, unknown, malformed and wrong-project keys', () {
+      for (final key in [
+        'sb_secret_synthetic',
+        'sb_publishable_',
+        'unknown-key',
+        'sb_publishable_synthetic\n',
+        jwt('service_role'),
+        jwt('authenticated'),
+        jwt('anon', ref: 'sqgjtcfjkoolpcoyyqph'),
+        '${jwt('anon')}.extra',
+      ]) {
+        expect(
+          () => SupabaseConfig(
+            url: 'https://$_stagingHost',
+            anonKey: key,
+            environment: SupabaseEnvironment.staging,
+          ),
+          throwsA(
+            isA<ArgumentError>().having(
+              (error) => error.invalidValue,
+              'invalidValue',
+              isNull,
+            ),
+          ),
+        );
+      }
+    });
+  });
+
   group('Configuration error hygiene', () {
     test('never retains a URL with embedded credentials', () {
       const sensitiveUrl = 'https://user:password@$_stagingHost';
       try {
         SupabaseConfig(
           url: sensitiveUrl,
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.staging,
         );
         fail('expected an ArgumentError');
@@ -189,7 +240,7 @@ void main() {
       try {
         SupabaseConfig(
           url: 'https://evil.example',
-          anonKey: 'public-anon-key',
+          anonKey: 'sb_publishable_synthetic',
           environment: SupabaseEnvironment.staging,
         );
         fail('expected an ArgumentError');

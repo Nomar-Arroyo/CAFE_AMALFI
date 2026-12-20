@@ -1,0 +1,849 @@
+v24.22.1
+TAP version 13
+# Subtest: pasado/sales: query conserva ambos límites, sucursal y paginación
+not ok 1 - pasado/sales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 23.2039
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-15T00:00:00.000Z,created_at.lt.2026-12-16T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-15T00:00:00.000Z,created_at.lt.2026-12-16T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: pasado/sales: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 2 - pasado/sales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 2.9092
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: pasado/branchSales: query conserva ambos límites, sucursal y paginación
+not ok 3 - pasado/branchSales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 1.2002
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-15T00:00:00.000Z,created_at.lt.2026-12-16T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-15T00:00:00.000Z,created_at.lt.2026-12-16T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: pasado/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 4 - pasado/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 51.379
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: pasado/page1: query conserva ambos límites, sucursal y paginación
+not ok 5 - pasado/page1: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 1.6693
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-15T00:00:00.000Z,created_at.lt.2026-12-16T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-15T00:00:00.000Z,created_at.lt.2026-12-16T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: pasado/page1: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 6 - pasado/page1: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.8109
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: pasado/page2: query conserva ambos límites, sucursal y paginación
+not ok 7 - pasado/page2: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.5565
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-15T00:00:00.000Z,created_at.lt.2026-12-16T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-15T00:00:00.000Z,created_at.lt.2026-12-16T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: pasado/page2: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 8 - pasado/page2: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.8348
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: presente/sales: query conserva ambos límites, sucursal y paginación
+not ok 9 - presente/sales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.8472
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-16T00:00:00.000Z,created_at.lt.2026-12-17T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-16T00:00:00.000Z,created_at.lt.2026-12-17T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: presente/sales: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 10 - presente/sales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.8147
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: presente/branchSales: query conserva ambos límites, sucursal y paginación
+not ok 11 - presente/branchSales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.7229
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-16T00:00:00.000Z,created_at.lt.2026-12-17T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-16T00:00:00.000Z,created_at.lt.2026-12-17T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: presente/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 12 - presente/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.6131
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: presente/page1: query conserva ambos límites, sucursal y paginación
+not ok 13 - presente/page1: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.5243
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-16T00:00:00.000Z,created_at.lt.2026-12-17T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-16T00:00:00.000Z,created_at.lt.2026-12-17T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: presente/page1: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 14 - presente/page1: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.674
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: presente/page2: query conserva ambos límites, sucursal y paginación
+not ok 15 - presente/page2: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 1.0704
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-16T00:00:00.000Z,created_at.lt.2026-12-17T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-16T00:00:00.000Z,created_at.lt.2026-12-17T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: presente/page2: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 16 - presente/page2: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.5624
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: futuro/sales: query conserva ambos límites, sucursal y paginación
+not ok 17 - futuro/sales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 67.2512
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-17T00:00:00.000Z,created_at.lt.2026-12-18T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-17T00:00:00.000Z,created_at.lt.2026-12-18T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: futuro/sales: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 18 - futuro/sales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.8414
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: futuro/branchSales: query conserva ambos límites, sucursal y paginación
+not ok 19 - futuro/branchSales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.4926
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-17T00:00:00.000Z,created_at.lt.2026-12-18T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-17T00:00:00.000Z,created_at.lt.2026-12-18T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: futuro/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 20 - futuro/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.6205
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: futuro/page1: query conserva ambos límites, sucursal y paginación
+not ok 21 - futuro/page1: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.4337
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-17T00:00:00.000Z,created_at.lt.2026-12-18T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-17T00:00:00.000Z,created_at.lt.2026-12-18T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: futuro/page1: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 22 - futuro/page1: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.5461
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: futuro/page2: query conserva ambos límites, sucursal y paginación
+not ok 23 - futuro/page2: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.5112
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:69:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   '(created_at.gte.2026-12-17T00:00:00.000Z,created_at.lt.2026-12-18T00:00:00.000Z)'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '(created_at.gte.2026-12-17T00:00:00.000Z,created_at.lt.2026-12-18T00:00:00.000Z)'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:74:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: futuro/page2: inicio incluido, fin excluido y filas fuera rechazadas
+not ok 24 - futuro/page2: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.5489
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\dashboard_period.test.mjs:79:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'antes',
+        'inicio',
+        'interior',
+        'ultimo-ms'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'inicio'
+    1: 'interior'
+    2: 'ultimo-ms'
+  actual:
+    0: 'antes'
+    1: 'inicio'
+    2: 'interior'
+    3: 'ultimo-ms'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/dashboard_period.test.mjs:93:14)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 0
+# fail 24
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11684.2738

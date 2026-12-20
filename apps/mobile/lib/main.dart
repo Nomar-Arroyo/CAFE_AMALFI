@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/config/mobile_config.dart';
+import 'core/session/flutter_secure_store.dart';
 import 'core/session/manager_backend.dart';
+import 'core/session/secure_session_storage.dart';
 import 'core/session/supabase_manager_backend.dart';
 import 'features/authentication/presentation/login_screen.dart';
 import 'features/manager/profile/manager_home_screen.dart';
@@ -18,11 +20,31 @@ Future<void> main() async {
     return;
   }
 
-  await Supabase.initialize(
-    url: config.supabaseUrl,
-    publishableKey: config.publishableKey,
-    debug: false,
+  final sessionStorage = SecureSessionStorage(
+    config: config,
+    store: FlutterSecureStore(),
   );
+  try {
+    await Supabase.initialize(
+      url: config.supabaseUrl,
+      publishableKey: config.publishableKey,
+      authOptions: FlutterAuthClientOptions(
+        localStorage: sessionStorage,
+        pkceAsyncStorage: sessionStorage,
+      ),
+      debug: false,
+    );
+  } catch (_) {
+    // Never expose platform/SDK errors that might contain session data.
+    runApp(
+      const ConfigurationRequiredApp(
+        message:
+            'No se pudo iniciar la sesión de forma segura. '
+            'El acceso permanece bloqueado.',
+      ),
+    );
+    return;
+  }
   runApp(
     AmalfiMobileApp(backend: SupabaseManagerBackend(Supabase.instance.client)),
   );

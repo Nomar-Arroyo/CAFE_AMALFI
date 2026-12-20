@@ -1,0 +1,158 @@
+00:00 +0: loading C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart
+00:00 +0: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: pulls catalog without cursor first and stores the returned cursor
+00:02 +1: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: sends the stored cursor on the next pull
+00:04 +2: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: password login verifies user and RLS authorization before saving
+00:05 +3: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: does not advance the cursor when applying the snapshot fails
+00:05 +4: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: does not advance the cursor when applying the snapshot fails
+00:05 +5: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: does not advance the cursor when applying the snapshot fails
+00:06 +6: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: does not advance the cursor when applying the snapshot fails
+00:06 +7: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for roles
+00:06 +8: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +9: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +10: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +11: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +12: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +13: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +14: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +15: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +16: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +17: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +18: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +19: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +20: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +21: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +22: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +23: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +24: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:06 +25: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +26: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +27: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +28: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +29: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +30: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +31: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +32: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +33: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +34: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:07 +35: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:09 +36: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: workspace mismatch and excessive local grants remain blocked without mutation
+00:09 +37: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: invalid cursor null does not apply a snapshot
+00:09 +38: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: invalid cursor null does not apply a snapshot
+00:09 +39: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: invalid cursor null does not apply a snapshot
+00:11 +40: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: verified matching workspace permits only granted modules and requires local PIN
+00:13 +41: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: verified matching workspace permits only granted modules and requires local PIN
+00:16 +42: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: verified matching workspace permits only granted modules and requires local PIN
+00:18 +43: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: verified matching workspace permits only granted modules and requires local PIN
+00:20 +44: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: verified matching workspace permits only granted modules and requires local PIN
+00:20 +45: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: verified matching workspace permits only granted modules and requires local PIN
+00:22 +46: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: configured clean install uses remote login then honest bootstrap block, with logout
+00:22 +47: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: offline restore is visible and never falls back to local PIN or demo
+00:24 +48: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:26 +49: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: marks SYNCED only with a correlated receipt and persists the engine
+00:26 +50: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: marks SYNCED only with a correlated receipt and persists the engine
+00:28 +51: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:28 +52: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:28 +53: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +54: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +55: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +56: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +57: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +58: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +59: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +60: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +61: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +62: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +63: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:29 +64: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: retains commercial conflicts without retrying them
+00:30 +65: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: schedules retryable transport failures
+00:32 +66: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: keeps unsupported operations untouched and terminal
+00:34 +67: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: reuses a persisted receipt after a restart without resending
+00:35 +68: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/production_order_output_test.dart: prints disabled station orders sequentially without losing failures
+00:37 +69: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_service_test.dart: quarantines a corrupt snapshot instead of deleting it
+00:38 +70: loading C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart
+00:41 +70: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore saves and reads a complete session
+00:41 +71: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore updates an existing session
+00:41 +72: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore clears the session and treats a missing entry as success
+00:41 +73: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore maps write failures to a typed error
+00:41 +74: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore propagates an oversized blob error without truncating the value
+00:41 +75: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore maps read failures to a typed error
+00:41 +76: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore maps delete failures to a typed error
+00:41 +77: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore rejects corrupt stored data
+00:41 +78: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore rejects an empty access token programmatically
+00:41 +79: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: SecureSessionStore reports expiry from the stored timestamp
+00:41 +80: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Vault availability is available on an empty vault without writing or deleting
+00:41 +81: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Vault availability is available with an existing session and leaves it untouched
+00:41 +82: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Vault availability is unavailable when the vault read fails, without writing
+00:41 +83: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Vault availability a read-only probe is repeated safely
+00:41 +84: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration migrates and only then deletes the legacy token
+00:41 +85: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration keeps the legacy token when the secure write fails
+00:41 +86: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration keeps the legacy token when the read-back copy does not match
+00:41 +87: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration keeps the verified secure copy when legacy deletion fails
+00:41 +88: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration does nothing when there is no legacy session
+00:42 +89: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration does not overwrite a different secure session
+00:42 +90: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration treats peripheral whitespace as the same token
+00:42 +91: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration trims the legacy token for the secure copy but not SQLite
+00:42 +92: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration still reports a real conflict when padded tokens differ
+00:42 +93: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration keeps the legacy token when the vault rejects an oversized blob
+00:42 +94: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration is idempotent across restarts
+00:42 +95: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Legacy migration reports a legacy read failure without touching secure storage
+00:42 +96: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Log hygiene storage errors never include the cause or token
+00:42 +97: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Log hygiene keeps a Win32-style numeric cause as a safe code
+00:42 +98: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Log hygiene never prints a String cause, even if it contains a token
+00:42 +99: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Log hygiene nests a storage cause by kind only
+00:42 +100: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/secure_session_store_test.dart: Log hygiene describes an absent cause without placeholders
+00:43 +101: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation accepts the staging host and normalises the origin
+00:43 +102: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation accepts uppercase hosts and normalises them
+00:43 +103: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation rejects plain HTTP
+00:43 +104: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation rejects unknown hosts
+00:44 +105: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation rejects non-standard ports
+00:44 +106: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation rejects malformed URLs
+00:44 +107: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation rejects embedded credentials
+00:44 +108: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation rejects paths, queries and fragments
+00:44 +109: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation rejects whitespace in the URL or key
+00:44 +110: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation keeps staging and production isolated
+00:44 +111: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: SupabaseConfig HTTPS and host validation no production default is configured at compile time
+00:44 +112: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: Configuration error hygiene never retains a URL with embedded credentials
+00:44 +113: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: Configuration error hygiene never retains an unknown host in invalidValue
+00:44 +114: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_config_test.dart: Configuration error hygiene never retains the rejected key value
+00:45 +115: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_connection_probe_test.dart: SupabaseConnectionProbe reports missing configuration without making a request
+00:45 +116: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_connection_probe_test.dart: SupabaseConnectionProbe checks the REST root with a public key using GET
+00:45 +117: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_connection_probe_test.dart: SupabaseConnectionProbe rejects secret keys before making a request
+00:45 +118: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_connection_probe_test.dart: SupabaseConnectionProbe rejects legacy service-role JWTs
+00:45 +119: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_connection_probe_test.dart: SupabaseConnectionProbe reports rejected public API credentials
+00:45 +120: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/supabase_connection_probe_test.dart: SupabaseConnectionProbe does not send credentials to a non-HTTPS project URL
+00:47 +121: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseConfig normalises trailing slashes and the default HTTPS port
+00:47 +122: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseConfig rejects non https URLs and empty keys
+00:47 +123: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseConfig returns null when compile-time values are absent
+00:48 +124: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker posts the wrapped payload with auth headers
+00:48 +125: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker maps an expired token to a retryable auth error
+00:48 +126: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker keeps server errors retryable and client errors terminal
+00:48 +127: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker refuses to call without an access token
+00:48 +128: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker rejects an invalid RPC name before any network call
+00:48 +129: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker RPC error bodies and receipts never retain echoed credentials
+00:48 +130: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker RPC redirects are refused without forwarding credentials
+00:48 +131: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker production transport is built from a validated config
+00:48 +132: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker test-only constructor refuses non-loopback hosts
+00:48 +133: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseRpcInvoker test-only constructor refuses non-http schemes
+00:48 +134: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport maps confirm_sale and builds a correlated receipt
+00:48 +135: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport turns a commercial rejection into a retained conflict
+00:48 +136: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport maps terminal conflict codes to specific conflict types
+00:48 +137: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport does not send operations without a published RPC contract
+00:48 +138: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport adapts close_cash_session payload to the cash.v1 RPC contract
+00:48 +139: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport rejects close_cash_session payloads with mismatched session or amount
+00:48 +140: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport rejects a receipt without operation or entity
+00:48 +141: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport rejects a payload whose key or sale does not match the outbox
+00:48 +142: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/sync_transport_test.dart: SupabaseSyncTransport propagates RPC errors with their retry decision
+00:49 +143: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: Desktop app renders database unavailable state
+00:52 +144: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: first run requests real local workspace details
+00:54 +145: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: first run can open and exit the isolated demo
+00:57 +146: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: first run can open and exit the isolated demo
+00:57 +147: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: first run can open and exit the isolated demo
+00:58 +148: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: first run can open and exit the isolated demo
+00:59 +149: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: first run can open and exit the isolated demo
+00:59 +150: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: first run can open and exit the isolated demo
+00:59 +151: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: payment dialog accepts exact split payments in USD
+01:00 +152: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: desktop exposes table and kitchen/bar modules
+01:05 +153: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: screens follow the Amalfi beta modules and demo catalog is marked
+01:24 +154: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/widget_test.dart: Desktop navigation changes module
+01:25 +155: All tests passed!

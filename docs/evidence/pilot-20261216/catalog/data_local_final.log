@@ -1,0 +1,64 @@
+Formatted test/catalog_snapshot_test.dart
+Formatted 1 file (1 changed) in 0.05 seconds.
+Analyzing data_local...
+No issues found!
+00:00 +0: loading test\catalog_snapshot_test.dart
+00:00 +0: test\catalog_snapshot_test.dart: catalog snapshot applies categories, products, variants, modifiers, tables and rates
+00:00 +1: test\catalog_snapshot_test.dart: catalog snapshot applies categories, products, variants, modifiers, tables and rates
+00:00 +2: test\catalog_snapshot_test.dart: catalog snapshot applies categories, products, variants, modifiers, tables and rates
+00:02 +3: test\local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:06 +4: test\local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:08 +4 -1: test\local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:09 +4 -1: test\catalog_snapshot_test.dart: catalog snapshot keeps only tables belonging to the selected terminal branch [E]
+  type '_Map<String, dynamic>' is not a subtype of type 'Map<String, Object>' of 'value'
+  dart:core                               List.add
+  test\catalog_snapshot_test.dart 232:36  main.<fn>.<fn>
+  
+00:12 +5 -1: test\local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:16 +6 -1: test\local_database_test.dart: local profiles and demo isolation hashes PINs and enforces a cashier role
+00:17 +7 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects an orphan modifiers reference and rolls back all rows
+00:19 +8 -1: test\local_database_test.dart: local profiles and demo isolation allows simulated sales only in the isolated demo database
+00:22 +9 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects missing list without changing catalog or cursor
+00:23 +10 -1: test\local_database_test.dart: local workspace and operations loads clearly marked demo products without making them syncable
+00:27 +11 -1: test\local_database_test.dart: local workspace and operations loads clearly marked demo products without making them syncable
+00:28 +12 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects missing row id without changing catalog or cursor
+00:29 +13 -1: test\local_database_test.dart: local workspace and operations stock adjustment is audited and cannot consume reserved inventory
+00:33 +14 -1: test\local_database_test.dart: local workspace and operations stock adjustment is audited and cannot consume reserved inventory
+00:34 +15 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects missing organization without changing catalog or cursor
+00:35 +16 -1: test\local_database_test.dart: local workspace and operations configures workspace, creates inventory and records a cash sale
+00:39 +17 -1: test\local_database_test.dart: local workspace and operations configures workspace, creates inventory and records a cash sale
+00:42 +18 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects missing price without changing catalog or cursor
+00:42 +19 -1: test\local_database_test.dart: local workspace and operations keeps products excluded from offline sale out of POS catalog
+00:45 +20 -1: test\local_database_test.dart: local workspace and operations keeps products excluded from offline sale out of POS catalog
+00:47 +21 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects invalid price without changing catalog or cursor
+00:47 +22 -1: test\local_database_test.dart: confirmed local sale writes sale, items, payment, inventory and outbox together
+00:50 +23 -1: test\local_database_test.dart: confirmed local sale writes sale, items, payment, inventory and outbox together
+00:52 +24 -1: test\local_database_test.dart: confirmed local sale writes sale, items, payment, inventory and outbox together
+00:53 +25 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects invalid date without changing catalog or cursor
+00:57 +26 -1: test\local_database_test.dart: confirmed local sale rolls back every effect when stock is insufficient
+01:00 +27 -1: test\local_database_test.dart: confirmed local sale rolls back every effect when stock is insufficient
+01:00 +28 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects zero denominator without changing catalog or cursor
+01:04 +29 -1: test\local_database_test.dart: confirmed local sale same idempotency key returns existing sale without duplicate
+01:08 +30 -1: test\local_database_test.dart: confirmed local sale same idempotency key returns existing sale without duplicate
+01:08 +31 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects duplicate id without changing catalog or cursor
+01:11 +32 -1: test\local_database_test.dart: confirmed local sale does not confuse distinct sales with equal total
+01:14 +33 -1: test\local_database_test.dart: confirmed local sale does not confuse distinct sales with equal total
+01:14 +34 -1: test\catalog_snapshot_test.dart: catalog snapshot rejects snapshots from another organization
+01:16 +35 -1: test\local_database_test.dart: outbox and cursors persists pending state, sync receipt and cursor
+01:19 +36 -1: test\local_database_test.dart: outbox and cursors retains conflicts and stops retrying them
+01:27 +37 -1: test\local_database_test.dart: local dining, production and checkout reserves stock, routes station tickets and atomically pays table
+01:33 +38 -1: test\local_database_test.dart: local dining, production and checkout rejects invalid production transitions and releases removed stock
+01:38 +39 -1: test\local_database_test.dart: fail-closed authorization rejects operations when no local session is active
+01:41 +40 -1: test\local_database_test.dart: fail-closed authorization rejects operations after the session is revoked
+01:47 +41 -1: test\local_database_test.dart: fail-closed authorization rejects operations after the session expires
+01:52 +42 -1: test\local_database_test.dart: fail-closed authorization rejects sales for another terminal or without a cash session
+01:58 +43 -1: test\local_database_test.dart: sale outbox payload queues the complete sale.v1 contract
+02:03 +44 -1: test\local_database_test.dart: local preferences removes a stored preference without touching the others
+02:04 +45 -1: test\local_database_test.dart: local preferences removing a missing preference is a no-op
+02:04 +46 -1: Some tests failed.
+
+Failing tests:
+  test\catalog_snapshot_test.dart: catalog snapshot keeps only tables belonging to the selected terminal branch
+
+Consider enabling the flag chain-stack-traces to receive more detailed exceptions.
+For example, 'dart test --chain-stack-traces'.

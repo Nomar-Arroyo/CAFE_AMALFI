@@ -38,8 +38,8 @@ flutter pub get
 flutter run -d windows
 ```
 
-Sincronización opcional (sin estas variables la app funciona offline y no
-intenta llamar al backend):
+Acceso remoto opcional (sin estas variables el inicio/PIN/demo son
+explícitamente locales, sin login Supabase ni sincronización):
 
 ```powershell
 flutter run -d windows `
@@ -52,6 +52,9 @@ flutter run -d windows `
 `production` y solo admite el host explícito de cada entorno (allowlist). Se
 rechazan HTTP, hosts desconocidos, credenciales incrustadas, puertos distintos de
 443, rutas, consultas y fragmentos. No existe un valor por defecto de producción.
+La clave debe ser `sb_publishable_...` o un JWT anon estructuralmente válido;
+se rechazan claves secretas, service_role y referencias JWT de otro proyecto.
+La verificación criptográfica y pertenencia de la clave pública corresponde al servidor.
 El botón de prueba de conexión de Configuración lee la misma URL desde
 `SUPABASE_URL` y la clave desde `SUPABASE_PUBLISHABLE_KEY`.
 
@@ -60,7 +63,39 @@ Credential Manager mediante `SecureSessionStore`; si el almacenamiento seguro no
 está disponible o falla, la sincronización queda deshabilitada y la app no
 reutiliza ningún token inseguro. Un token legacy en la preferencia
 `supabase.access_token` se migra una sola vez y solo se borra tras verificar la
-copia segura.
+copia segura. La migración legacy se conserva; un access token legacy solo
+puede adoptarse si también tiene refresh token, tras comprobar issuer/exp y
+verificar `/auth/v1/user`. Sin refresh token no se autoriza: exige login real y
+se conserva la copia legacy segura sin reenviarla.
+
+Con configuración completa, el inicio requiere correo/contraseña Supabase,
+verificación de usuario y lecturas RLS de perfil activo, organización activa,
+roles/permisos, sucursales y recursos activos (terminal/almacén/caja). El almacén de sesión nuevo se aísla por entorno y
+host. Las peticiones Auth no siguen redirects; refresh es serializado y logout
+bloquea inmediatamente el acceso local incluso si falla la revocación remota.
+Si falla el borrado del vault, se informa y login/restore quedan bloqueados en
+ese proceso hasta reintentar el cierre; no se declara borrada una credencial
+que el sistema operativo no permitió borrar.
+Una falla de red conserva la sesión recuperable en el vault, pero suspende el
+acceso y la sincronización; no habilita un fallback local. Configuración parcial
+o inválida y vault no disponible se muestran como bloqueos explícitos.
+
+**Límite pendiente de integración:** una instalación limpia NO está provisionada
+para operar remotamente. El asistente local genera UUIDs y grants de administrador
+sin relación con Supabase. Después del login se muestra un bloqueo, sin modificar
+el workspace, crear permisos ni sincronizar contra otra empresa/sucursal. Para
+abrir el escritorio se requiere un workspace ya provisionado con los mismos IDs
+de empresa/sucursal/perfil y recursos de terminal/almacén/caja activos y visibles
+por RLS en la misma sucursal, un perfil/PIN local existente y permisos locales que
+no excedan los permisos remotos. Los módulos se permiten por intersección
+explícita de permisos backend/locales; el runner requiere además una sesión local
+activa. La creación/provisión de terminal/almacén/caja y la reconciliación de
+IDs/catálogos siguen pendientes y no se sustituyen por grants locales. Las RLS actuales exigen
+`settings.read` para leer roles, role_permissions y branches: una cuenta sin esas
+lecturas queda bloqueada; no se cambia el backend para eludirlo.
+
+La validación de auth usa HTTP mock y un vault falso, nunca una conexión real.
+No prueba integración staging/producción, ni instalación/provisión real.
 
 ## Validación
 

@@ -1,0 +1,431 @@
+LOCAL disposable database: amalfi_priv_audit_1797465795401
+TAP version 13
+# Subtest: strict signature whitelist passes with no warnings
+not ok 1 - strict signature whitelist passes with no warnings
+  ---
+  duration_ms: 322.273
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:69:18)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: allowed authenticated SELECT on public tables is preserved
+not ok 2 - allowed authenticated SELECT on public tables is preserved
+  ---
+  duration_ms: 114.1992
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: '"audit_fixture" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:75:18)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: same-name overload is not allowed
+not ok 3 - same-name overload is not allowed
+  ---
+  duration_ms: 69.7103
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:78:1'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:80:18)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: missing expected signature fails instead of approving an empty whitelist
+not ok 4 - missing expected signature fails instead of approving an empty whitelist
+  ---
+  duration_ms: 67.6882
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:86:18)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: unexpected executable procedure is rejected
+not ok 5 - unexpected executable procedure is rejected
+  ---
+  duration_ms: 64.6981
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:90:1'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:92:11)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: implicit PUBLIC EXECUTE on a newly created function is rejected
+not ok 6 - implicit PUBLIC EXECUTE on a newly created function is rejected
+  ---
+  duration_ms: 71.1781
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:94:1'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:96:11)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects effective PUBLIC table grant
+not ok 7 - rejects effective PUBLIC table grant
+  ---
+  duration_ms: 71.7387
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:107:3'
+  failureType: 'testCodeFailure'
+  error: '"audit_fixture" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:109:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects effective column-only write
+not ok 8 - rejects effective column-only write
+  ---
+  duration_ms: 71.46
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:107:3'
+  failureType: 'testCodeFailure'
+  error: '"audit_fixture" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:109:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects effective REFERENCES privilege
+not ok 9 - rejects effective REFERENCES privilege
+  ---
+  duration_ms: 68.8354
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:107:3'
+  failureType: 'testCodeFailure'
+  error: '"audit_fixture" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:109:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects effective TRIGGER privilege
+not ok 10 - rejects effective TRIGGER privilege
+  ---
+  duration_ms: 69.1802
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:107:3'
+  failureType: 'testCodeFailure'
+  error: '"audit_fixture" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:109:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects effective PUBLIC sequence grant
+not ok 11 - rejects effective PUBLIC sequence grant
+  ---
+  duration_ms: 77.3061
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:107:3'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:109:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects effective app table SELECT
+not ok 12 - rejects effective app table SELECT
+  ---
+  duration_ms: 73.8366
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:107:3'
+  failureType: 'testCodeFailure'
+  error: '"audit_fixture" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:109:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects inherited table privilege
+not ok 13 - rejects inherited table privilege
+  ---
+  duration_ms: 119.4955
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:117:3'
+  failureType: 'testCodeFailure'
+  error: '"audit_fixture" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:119:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects inherited sequence privilege
+not ok 14 - rejects inherited sequence privilege
+  ---
+  duration_ms: 72.8901
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:117:3'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:119:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: absent global default ACL uses PostgreSQL implicit PUBLIC EXECUTE
+not ok 15 - absent global default ACL uses PostgreSQL implicit PUBLIC EXECUTE
+  ---
+  duration_ms: 70.5336
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:123:1'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:127:11)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects forbidden default schema additive EXECUTE
+not ok 16 - rejects forbidden default schema additive EXECUTE
+  ---
+  duration_ms: 67.754
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:136:3'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:138:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects forbidden default authenticated table REFERENCES
+not ok 17 - rejects forbidden default authenticated table REFERENCES
+  ---
+  duration_ms: 62.247
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:136:3'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:138:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects forbidden default anon sequence USAGE
+not ok 18 - rejects forbidden default anon sequence USAGE
+  ---
+  duration_ms: 68.8817
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:136:3'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:138:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects forbidden default app table SELECT
+not ok 19 - rejects forbidden default app table SELECT
+  ---
+  duration_ms: 64.2348
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:136:3'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:138:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: rejects forbidden default inherited future EXECUTE
+not ok 20 - rejects forbidden default inherited future EXECUTE
+  ---
+  duration_ms: 64.0637
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:136:3'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:138:13)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: supabase_admin with only implicit defaults is a warning, not absent
+not ok 21 - supabase_admin with only implicit defaults is a warning, not absent
+  ---
+  duration_ms: 64.6341
+  type: 'test'
+  location: 'C:\\Users\\USUARIO\\Downloads\\Cafe Amalfi\\CAFE_AMALFI_DEV\\supabase\\tests\\privilege_audit.test.mjs:141:1'
+  failureType: 'testCodeFailure'
+  error: '"pg_statistic" is not a sequence'
+  code: '42809'
+  name: 'error'
+  stack: |-
+    C:\Users\USUARIO\Downloads\Cafe Amalfi\CAFE_AMALFI_DEV\supabase\tests\node_modules\pg\lib\client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async scalar (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:131:15)
+    async auditPrivileges (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/staging/audit-privileges.mjs:251:5)
+    async audit (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:60:18)
+    async TestContext.<anonymous> (file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/supabase/tests/privilege_audit.test.mjs:143:18)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 0
+# fail 21
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3561.5161

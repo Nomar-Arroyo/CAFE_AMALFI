@@ -1,0 +1,38 @@
+This application is not configured to build on the web.
+To add web support to a project, run `flutter create .`.
+Launching lib\main.dart on Web Server in debug mode...
+Waiting for connection from debug service on Web Server...      
+Error: Couldn't resolve the package 'flutter_secure_storage' in 'package:flutter_secure_storage/flutter_secure_storage.dart'.
+lib/core/session/flutter_secure_store.dart:2:8: Error: Not found: 'package:flutter_secure_storage/flutter_secure_storage.dart'
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+       ^
+lib/core/session/flutter_secure_store.dart:10:9: Error: Type 'FlutterSecureStorage' not found.
+  final FlutterSecureStorage storage;
+        ^^^^^^^^^^^^^^^^^^^^
+lib/core/session/flutter_secure_store.dart:8:44: Error: Couldn't find constructor 'FlutterSecureStorage'.
+  FlutterSecureStore({this.storage = const FlutterSecureStorage()});
+                                           ^^^^^^^^^^^^^^^^^^^^
+lib/core/session/flutter_secure_store.dart:10:9: Error: 'FlutterSecureStorage' isn't a type.
+  final FlutterSecureStorage storage;
+        ^^^^^^^^^^^^^^^^^^^^
+Unhandled exception:
+Unsupported operation: Unsupported invalid type InvalidType(<invalid>) (InvalidType). Encountered while compiling file:///C:/Users/USUARIO/Downloads/Cafe%20Amalfi/CAFE_AMALFI_DEV/apps/mobile/lib/core/session/flutter_secure_store.dart, which contains the type: FunctionType(FlutterSecureStore Function({storage: <invalid>})).
+#0      LibraryCompiler._typeCompilationError (package:dev_compiler/src/kernel/compiler_new.dart:4494)
+#1      LibraryCompiler._emitType (package:dev_compiler/src/kernel/compiler_new.dart:4459)
+#2      LibraryCompiler._emitFunctionTagged (package:dev_compiler/src/kernel/compiler_new.dart:4306)
+#3      LibraryCompiler._emitClassDeclaration (package:dev_compiler/src/kernel/compiler_new.dart:1509)
+#4      LibraryCompiler._emitClass (package:dev_compiler/src/kernel/compiler_new.dart:1428)
+#5      List.forEach (dart:core-patch/growable_array.dart:428)
+#6      LibraryCompiler._emitLibrary (package:dev_compiler/src/kernel/compiler_new.dart:1350)
+#7      LibraryCompiler.emitLibrary (package:dev_compiler/src/kernel/compiler_new.dart:964)
+#8      LibraryBundleCompiler.emitModule (package:dev_compiler/src/kernel/compiler_new.dart:166)
+#9      IncrementalJavaScriptBundler.compile (package:frontend_server/src/javascript_bundle.dart:366)
+#10     FrontendCompiler.writeJavaScriptBundle (package:frontend_server/frontend_server.dart:1127)
+<asynchronous suspension>
+#11     FrontendCompiler.compile (package:frontend_server/frontend_server.dart:904)
+<asynchronous suspension>
+#12     listenAndCompile.<anonymous closure> (package:frontend_server/frontend_server.dart:1702)
+<asynchronous suspension>
+The Dart compiler exited unexpectedly.
+Waiting for connection from debug service on Web Server...        204,0s
+Failed to compile application.

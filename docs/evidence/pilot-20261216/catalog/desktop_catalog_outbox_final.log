@@ -1,0 +1,26 @@
+Formatted 1 file (0 changed) in 0.05 seconds.
+00:00 +0: loading C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart
+00:00 +0: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: configure_local_workspace never becomes a fabricated remote success
+00:00 +1: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: create_local_product never becomes a fabricated remote success
+00:00 +2: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: record_cash_movement never becomes a fabricated remote success
+00:00 +3: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: open_cash_session never becomes a fabricated remote success
+00:00 +4: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: adjust_inventory never becomes a fabricated remote success
+00:00 +5: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: upsert_dining_table never becomes a fabricated remote success
+00:00 +6: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: open_dining_session never becomes a fabricated remote success
+00:00 +7: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: add_dining_session_item never becomes a fabricated remote success
+00:00 +8: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: remove_dining_session_item never becomes a fabricated remote success
+00:00 +9: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: generate_local_precuenta never becomes a fabricated remote success
+00:00 +10: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: close_empty_dining_session never becomes a fabricated remote success
+00:00 +11: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/outbox_contract_matrix_test.dart: send_production_order never becomes a fabricated remote success
+00:00 +12: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: pulls catalog without cursor first and stores the returned cursor
+00:00 +13: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: pulls catalog without cursor first and stores the returned cursor
+00:02 +14: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: sends the stored cursor on the next pull
+00:04 +15: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: does not advance the cursor when applying the snapshot fails
+00:06 +16: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: concurrent pulls share the request and can retry after failure
+00:08 +17: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: invalid cursor null does not apply a snapshot
+00:09 +18: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: invalid cursor  does not apply a snapshot
+00:11 +19: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: invalid cursor   does not apply a snapshot
+00:12 +20: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: invalid cursor 123 does not apply a snapshot
+00:14 +21: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: malformed rows preserve the previous cursor and data
+00:15 +22: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart: returns empty summary when no workspace is configured
+00:15 +23: All tests passed!

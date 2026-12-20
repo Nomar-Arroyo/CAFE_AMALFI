@@ -1,5 +1,9 @@
 # Informe de ejecución en Staging — Café Amalfi POS
 
+Evidencia histórica de una ejecución autorizada distinta del cierre de piloto.
+No implica autorización nueva ni validación API/Auth o de dispositivos. El
+estado vigente está en [../PILOTO_CIERRE_TECNICO.md](../PILOTO_CIERRE_TECNICO.md).
+
 Fecha: 16 de diciembre de 2026
 Autorización: expresa del propietario («ejecuta el plan de staging»).
 Destino: `cafe-amalfi-staging` (`qkvwvaykkblpgzabvtkx`), vía pooler

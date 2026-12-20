@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// Compile-time Supabase connection settings.
 ///
 /// Only the public project URL and the public publishable/anon key are
@@ -8,19 +10,13 @@
 /// host allowlist. HTTP, unknown hosts, embedded credentials, non-standard
 /// ports, paths, queries and fragments are rejected.
 enum SupabaseEnvironment {
-  staging(
-    label: 'staging',
-    allowedHosts: {'qkvwvaykkblpgzabvtkx.supabase.co'},
-  ),
+  staging(label: 'staging', allowedHosts: {'qkvwvaykkblpgzabvtkx.supabase.co'}),
   production(
     label: 'production',
     allowedHosts: {'sqgjtcfjkoolpcoyyqph.supabase.co'},
   );
 
-  const SupabaseEnvironment({
-    required this.label,
-    required this.allowedHosts,
-  });
+  const SupabaseEnvironment({required this.label, required this.allowedHosts});
 
   final String label;
   final Set<String> allowedHosts;
@@ -43,11 +39,10 @@ class SupabaseConfig {
   }) : baseUrl = _validate(url, environment) {
     // Messages never carry the value: a rejected URL or key must not be
     // retained in `ArgumentError.invalidValue`.
-    if (anonKey.trim().isEmpty) {
-      throw ArgumentError('anonKey must not be empty');
-    }
-    if (anonKey.trim() != anonKey) {
-      throw ArgumentError('anonKey must not contain surrounding whitespace');
+    if (!_isPublicKey(anonKey, baseUrl.host.split('.').first)) {
+      throw ArgumentError(
+        'anonKey must be a public publishable key or anon JWT',
+      );
     }
     if (timeout <= Duration.zero) {
       throw ArgumentError('timeout must be positive');
@@ -77,11 +72,7 @@ class SupabaseConfig {
     if (environment == null) {
       throw ArgumentError('SUPABASE_ENVIRONMENT must be staging or production');
     }
-    return SupabaseConfig(
-      url: url,
-      anonKey: anonKey,
-      environment: environment,
-    );
+    return SupabaseConfig(url: url, anonKey: anonKey, environment: environment);
   }
 
   /// Validates [value] and returns the normalized origin.
@@ -114,8 +105,9 @@ class SupabaseConfig {
     final authorityStart = value.indexOf('://') + 3;
     final rest = value.substring(authorityStart);
     final authorityEnd = rest.indexOf(RegExp(r'[/?#]'));
-    final rawAuthority =
-        authorityEnd == -1 ? rest : rest.substring(0, authorityEnd);
+    final rawAuthority = authorityEnd == -1
+        ? rest
+        : rest.substring(0, authorityEnd);
     if (rawAuthority.endsWith(':')) {
       throw ArgumentError('url must not declare an empty port');
     }
@@ -133,9 +125,7 @@ class SupabaseConfig {
 
     final host = uri.host.toLowerCase();
     if (!environment.allowedHosts.contains(host)) {
-      throw ArgumentError(
-        'host is not allowed for ${environment.label}',
-      );
+      throw ArgumentError('host is not allowed for ${environment.label}');
     }
 
     // Normalised origin: always https, lowercase host, no default port, no
@@ -143,6 +133,39 @@ class SupabaseConfig {
     return Uri(scheme: 'https', host: host);
   }
 
+  static bool _isPublicKey(String key, String projectRef) {
+    if (RegExp(r'^sb_publishable_[A-Za-z0-9_-]+$').hasMatch(key) &&
+        !RegExp(r'\s').hasMatch(key)) {
+      return true;
+    }
+    final parts = key.split('.');
+    if (parts.length != 3 ||
+        parts.any((part) => !RegExp(r'^[A-Za-z0-9_-]+$').hasMatch(part))) {
+      return false;
+    }
+    try {
+      final decoded = parts.map((part) {
+        final bytes = base64Url.decode(base64Url.normalize(part));
+        if (base64Url.encode(bytes).replaceAll('=', '') != part) {
+          throw const FormatException('Noncanonical JWT');
+        }
+        return bytes;
+      }).toList();
+      final header = jsonDecode(utf8.decode(decoded[0]));
+      final payload = jsonDecode(utf8.decode(decoded[1]));
+      return header is Map &&
+          header['alg'] == 'HS256' &&
+          header['typ'] == 'JWT' &&
+          decoded[2].length == 32 &&
+          payload is Map &&
+          payload['role'] == 'anon' &&
+          (!payload.containsKey('ref') || payload['ref'] == projectRef);
+    } on FormatException {
+      return false;
+    }
+  }
+
   @override
-  String toString() => 'SupabaseConfig(${baseUrl.toString()}, ${environment.label})';
+  String toString() =>
+      'SupabaseConfig(${baseUrl.toString()}, ${environment.label})';
 }

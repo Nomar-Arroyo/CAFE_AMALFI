@@ -1,0 +1,12 @@
+00:00 +0: loading C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/catalog_sync_service_test.dart
+00:00 +0: pulls catalog without cursor first and stores the returned cursor
+00:02 +1: sends the stored cursor on the next pull
+00:03 +2: does not advance the cursor when applying the snapshot fails
+00:05 +3: concurrent pulls share the request and can retry after failure
+00:09 +4: invalid cursor null does not apply a snapshot
+00:10 +5: invalid cursor  does not apply a snapshot
+00:12 +6: invalid cursor   does not apply a snapshot
+00:13 +7: invalid cursor 123 does not apply a snapshot
+00:15 +8: malformed rows preserve the previous cursor and data
+00:17 +9: returns empty summary when no workspace is configured
+00:17 +10: All tests passed!

@@ -1,0 +1,28 @@
+Formatted test/catalog_snapshot_test.dart
+Formatted 1 file (1 changed) in 0.02 seconds.
+00:00 +0: loading test/catalog_snapshot_test.dart
+00:00 +0: catalog snapshot applies categories, products, variants, modifiers, tables and rates
+00:02 +1: catalog snapshot is idempotent, updates changed rows and preserves table status
+00:05 +2: catalog snapshot keeps only tables belonging to the selected terminal branch
+00:08 +3: catalog snapshot nulls optional category references missing from an incremental delta
+00:11 +4: catalog snapshot rejects an orphan variants reference and rolls back all rows
+00:13 +5: catalog snapshot rejects an orphan modifiers reference and rolls back all rows
+00:16 +6: catalog snapshot rejects missing list without changing catalog or cursor
+00:21 +7: catalog snapshot rejects non-object row without changing catalog or cursor
+00:28 +8: catalog snapshot rejects missing row id without changing catalog or cursor
+00:33 +9: catalog snapshot rejects blank row id without changing catalog or cursor
+00:38 +10: catalog snapshot rejects missing organization without changing catalog or cursor
+00:45 +11: catalog snapshot rejects missing name without changing catalog or cursor
+00:50 +12: catalog snapshot rejects missing price without changing catalog or cursor
+00:56 +13: catalog snapshot rejects fractional price without changing catalog or cursor
+01:00 +14: catalog snapshot rejects invalid price without changing catalog or cursor
+01:06 +15: catalog snapshot rejects negative cost without changing catalog or cursor
+01:11 +16: catalog snapshot rejects missing currency without changing catalog or cursor
+01:15 +17: catalog snapshot rejects invalid date without changing catalog or cursor
+01:20 +18: catalog snapshot rejects invalid boolean without changing catalog or cursor
+01:24 +19: catalog snapshot rejects zero denominator without changing catalog or cursor
+01:28 +20: catalog snapshot rejects missing table branch without changing catalog or cursor
+01:33 +21: catalog snapshot rejects duplicate id without changing catalog or cursor
+01:38 +22: catalog snapshot cursor persistence failure rolls back catalog rows
+01:42 +23: catalog snapshot rejects snapshots from another organization
+01:46 +24: All tests passed!

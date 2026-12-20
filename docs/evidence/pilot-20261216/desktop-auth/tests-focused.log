@@ -1,0 +1,35 @@
+00:00 +0: loading C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart
+00:00 +0: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: password login verifies user and RLS authorization before saving
+00:00 +1: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: bad credentials are sanitized and never persisted
+00:00 +2: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for profile
+00:00 +3: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for org
+00:00 +4: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for roles
+00:00 +5: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for grants
+00:00 +6: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for mismatch
+00:00 +7: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for branches
+00:00 +8: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for membership
+00:00 +9: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: fails closed for org-permission
+00:00 +10: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: refresh is serialized and rotates session before verification
+00:00 +11: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: valid stored token still requires user and permission verification
+00:00 +12: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: expired legacy access-only session requires real login, not a fake refresh
+00:01 +13: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: invalid session at /auth/v1/token clears the vault
+00:01 +14: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: invalid session at /auth/v1/user clears the vault
+00:01 +15: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +16: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +17: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +18: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +19: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +20: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +21: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +22: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +23: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +24: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +25: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +26: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +27: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:01 +28: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_sync_runner_test.dart: periodic ticks cannot overlap and stop prevents late catalog work
+00:02 +29: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: workspace mismatch and excessive local grants remain blocked without mutation
+00:02 +30: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: workspace mismatch and excessive local grants remain blocked without mutation
+00:03 +31: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: configured clean install uses remote login then honest bootstrap block, with logout
+00:09 +32: C:/Users/USUARIO/Downloads/Cafe Amalfi/CAFE_AMALFI_DEV/apps/desktop/test/desktop_auth_service_test.dart: offline restore is visible and never falls back to local PIN or demo
+00:09 +33: All tests passed!

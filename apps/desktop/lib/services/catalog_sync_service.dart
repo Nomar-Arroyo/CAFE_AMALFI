@@ -15,13 +15,13 @@ class CatalogPullSummary {
   });
 
   const CatalogPullSummary.empty()
-      : categories = 0,
-        products = 0,
-        variants = 0,
-        modifiers = 0,
-        tables = 0,
-        exchangeRates = 0,
-        cursor = null;
+    : categories = 0,
+      products = 0,
+      variants = 0,
+      modifiers = 0,
+      tables = 0,
+      exchangeRates = 0,
+      cursor = null;
 
   final int categories;
   final int products;
@@ -39,12 +39,8 @@ class CatalogPullSummary {
       tables == 0 &&
       exchangeRates == 0;
 
-  int get total => categories +
-      products +
-      variants +
-      modifiers +
-      tables +
-      exchangeRates;
+  int get total =>
+      categories + products + variants + modifiers + tables + exchangeRates;
 
   @override
   String toString() =>
@@ -66,7 +62,17 @@ class CatalogSyncService {
   final LocalDatabase database;
   final RpcInvoker invoker;
 
-  Future<CatalogPullSummary> pull() async {
+  Future<CatalogPullSummary>? _activePull;
+
+  Future<CatalogPullSummary> pull() {
+    final active = _activePull;
+    if (active != null) return active;
+    final pull = _pull().whenComplete(() => _activePull = null);
+    _activePull = pull;
+    return pull;
+  }
+
+  Future<CatalogPullSummary> _pull() async {
     final workspace = database.localWorkspace;
     if (workspace == null) {
       return const CatalogPullSummary.empty();
@@ -78,19 +84,14 @@ class CatalogSyncService {
     final response = await invoker.invoke('rpc_pull_catalog', {
       if (since != null && since.isNotEmpty) 'since': since,
     });
-    final counts = database.applyCatalogSnapshot(response);
-    final rawCursor = response['cursor'];
-    final cursor = rawCursor is String && rawCursor.isNotEmpty
-        ? rawCursor
-        : null;
-    if (cursor != null) {
-      database.outbox.setCursor(
-        organizationId: workspace.organizationId,
-        terminalId: workspace.terminalId,
-        stream: cursorStream,
-        cursor: cursor,
-      );
+    final cursor = response['cursor'];
+    if (cursor is! String || cursor.trim().isEmpty) {
+      throw const FormatException('Catalog cursor is required');
     }
+    final counts = database.applyCatalogSnapshot(
+      response,
+      cursorStream: cursorStream,
+    );
     return CatalogPullSummary(
       categories: counts['categories'] ?? 0,
       products: counts['products'] ?? 0,

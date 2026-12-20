@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: pasado/sales: query conserva ambos límites, sucursal y paginación
+ok 1 - pasado/sales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 7.5871
+  type: 'test'
+  ...
+# Subtest: pasado/sales: inicio incluido, fin excluido y filas fuera rechazadas
+ok 2 - pasado/sales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 1.3661
+  type: 'test'
+  ...
+# Subtest: pasado/branchSales: query conserva ambos límites, sucursal y paginación
+ok 3 - pasado/branchSales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.4935
+  type: 'test'
+  ...
+# Subtest: pasado/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+ok 4 - pasado/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.5627
+  type: 'test'
+  ...
+# Subtest: pasado/page1: query conserva ambos límites, sucursal y paginación
+ok 5 - pasado/page1: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.8206
+  type: 'test'
+  ...
+# Subtest: pasado/page1: inicio incluido, fin excluido y filas fuera rechazadas
+ok 6 - pasado/page1: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.4816
+  type: 'test'
+  ...
+# Subtest: pasado/page2: query conserva ambos límites, sucursal y paginación
+ok 7 - pasado/page2: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.4635
+  type: 'test'
+  ...
+# Subtest: pasado/page2: inicio incluido, fin excluido y filas fuera rechazadas
+ok 8 - pasado/page2: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.3814
+  type: 'test'
+  ...
+# Subtest: presente/sales: query conserva ambos límites, sucursal y paginación
+ok 9 - presente/sales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.7268
+  type: 'test'
+  ...
+# Subtest: presente/sales: inicio incluido, fin excluido y filas fuera rechazadas
+ok 10 - presente/sales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.9707
+  type: 'test'
+  ...
+# Subtest: presente/branchSales: query conserva ambos límites, sucursal y paginación
+ok 11 - presente/branchSales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.4533
+  type: 'test'
+  ...
+# Subtest: presente/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+ok 12 - presente/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.7108
+  type: 'test'
+  ...
+# Subtest: presente/page1: query conserva ambos límites, sucursal y paginación
+ok 13 - presente/page1: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 1.1094
+  type: 'test'
+  ...
+# Subtest: presente/page1: inicio incluido, fin excluido y filas fuera rechazadas
+ok 14 - presente/page1: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.5824
+  type: 'test'
+  ...
+# Subtest: presente/page2: query conserva ambos límites, sucursal y paginación
+ok 15 - presente/page2: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.3365
+  type: 'test'
+  ...
+# Subtest: presente/page2: inicio incluido, fin excluido y filas fuera rechazadas
+ok 16 - presente/page2: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.2885
+  type: 'test'
+  ...
+# Subtest: futuro/sales: query conserva ambos límites, sucursal y paginación
+ok 17 - futuro/sales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.3018
+  type: 'test'
+  ...
+# Subtest: futuro/sales: inicio incluido, fin excluido y filas fuera rechazadas
+ok 18 - futuro/sales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.3543
+  type: 'test'
+  ...
+# Subtest: futuro/branchSales: query conserva ambos límites, sucursal y paginación
+ok 19 - futuro/branchSales: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.2849
+  type: 'test'
+  ...
+# Subtest: futuro/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+ok 20 - futuro/branchSales: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 1.925
+  type: 'test'
+  ...
+# Subtest: futuro/page1: query conserva ambos límites, sucursal y paginación
+ok 21 - futuro/page1: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.2422
+  type: 'test'
+  ...
+# Subtest: futuro/page1: inicio incluido, fin excluido y filas fuera rechazadas
+ok 22 - futuro/page1: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.2811
+  type: 'test'
+  ...
+# Subtest: futuro/page2: query conserva ambos límites, sucursal y paginación
+ok 23 - futuro/page2: query conserva ambos límites, sucursal y paginación
+  ---
+  duration_ms: 0.2067
+  type: 'test'
+  ...
+# Subtest: futuro/page2: inicio incluido, fin excluido y filas fuera rechazadas
+ok 24 - futuro/page2: inicio incluido, fin excluido y filas fuera rechazadas
+  ---
+  duration_ms: 0.2207
+  type: 'test'
+  ...
+# Subtest: accepts only the authorized API and pooler using supplied environment
+ok 25 - accepts only the authorized API and pooler using supplied environment
+  ---
+  duration_ms: 7.6035
+  type: 'test'
+  ...
+# Subtest: does not implicitly load a repository environment file
+ok 26 - does not implicitly load a repository environment file
+  ---
+  duration_ms: 3.393
+  type: 'test'
+  ...
+# Subtest: fails when an explicitly authorized file is unavailable
+ok 27 - fails when an explicitly authorized file is unavailable
+  ---
+  duration_ms: 2.0335
+  type: 'test'
+  ...
+# Subtest: API-only verification does not require database credentials
+ok 28 - API-only verification does not require database credentials
+  ---
+  duration_ms: 1.0959
+  type: 'test'
+  ...
+# Subtest: rejects production API before any connection
+ok 29 - rejects production API before any connection
+  ---
+  duration_ms: 1.2936
+  type: 'test'
+  ...
+# Subtest: rejects unknown API before any connection
+ok 30 - rejects unknown API before any connection
+  ---
+  duration_ms: 0.8338
+  type: 'test'
+  ...
+# Subtest: rejects HTTP API before any connection
+ok 31 - rejects HTTP API before any connection
+  ---
+  duration_ms: 0.8637
+  type: 'test'
+  ...
+# Subtest: rejects API credentials before any connection
+ok 32 - rejects API credentials before any connection
+  ---
+  duration_ms: 0.7396
+  type: 'test'
+  ...
+# Subtest: rejects API path before any connection
+ok 33 - rejects API path before any connection
+  ---
+  duration_ms: 0.7223
+  type: 'test'
+  ...
+# Subtest: rejects API query before any connection
+ok 34 - rejects API query before any connection
+  ---
+  duration_ms: 0.845
+  type: 'test'
+  ...
+# Subtest: rejects API fragment before any connection
+ok 35 - rejects API fragment before any connection
+  ---
+  duration_ms: 0.7181
+  type: 'test'
+  ...
+# Subtest: rejects API port before any connection
+ok 36 - rejects API port before any connection
+  ---
+  duration_ms: 66.172
+  type: 'test'
+  ...
+# Subtest: rejects API whitespace before any connection
+ok 37 - rejects API whitespace before any connection
+  ---
+  duration_ms: 3.4609
+  type: 'test'
+  ...
+# Subtest: rejects production pooler user before any connection
+ok 38 - rejects production pooler user before any connection
+  ---
+  duration_ms: 3.2132
+  type: 'test'
+  ...
+# Subtest: rejects foreign pooler host before any connection
+ok 39 - rejects foreign pooler host before any connection
+  ---
+  duration_ms: 1.9567
+  type: 'test'
+  ...
+# Subtest: rejects pooler host suffix before any connection
+ok 40 - rejects pooler host suffix before any connection
+  ---
+  duration_ms: 1.2494
+  type: 'test'
+  ...
+# Subtest: rejects pooler port before any connection
+ok 41 - rejects pooler port before any connection
+  ---
+  duration_ms: 0.6696
+  type: 'test'
+  ...
+# Subtest: rejects database name before any connection
+ok 42 - rejects database name before any connection
+  ---
+  duration_ms: 1.0694
+  type: 'test'
+  ...
+# Subtest: rejects a mismatching declared project
+ok 43 - rejects a mismatching declared project
+  ---
+  duration_ms: 16.9302
+  type: 'test'
+  ...
+# Subtest: TLS cannot be downgraded when the CA is missing
+ok 44 - TLS cannot be downgraded when the CA is missing
+  ---
+  duration_ms: 1.4848
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16327.4111

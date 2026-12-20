@@ -1,21 +1,20 @@
-// Utilidades compartidas por los scripts de staging.
-// Carga .env.supabase.test, valida que el destino sea EXCLUSIVAMENTE el
-// proyecto de staging y expone una configuración TLS estricta.
+// El archivo de entorno solo se lee mediante STAGING_ENV_FILE explícito.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const EXPECTED_REF = 'qkvwvaykkblpgzabvtkx';
 export const PRODUCTION_REF = 'sqgjtcfjkoolpcoyyqph';
 
-const ENV_FILE = fileURLToPath(new URL('../../../.env.supabase.test', import.meta.url));
+const EXPECTED_POOLER_HOST = 'aws-2-us-east-1.pooler.supabase.com';
 const CA_FILE = fileURLToPath(new URL('../certs/supabase-pooler-ca.pem', import.meta.url));
 
-/** Carga el archivo local de staging sin sobrescribir variables ya definidas. */
 export function loadStagingEnv() {
-  if (!existsSync(ENV_FILE)) {
-    throw new Error('No existe .env.supabase.test en la raíz del worktree de staging.');
+  const envFile = process.env.STAGING_ENV_FILE;
+  if (!envFile) return;
+  if (!existsSync(envFile)) {
+    throw new Error('No existe el archivo de Staging autorizado.');
   }
-  for (const raw of readFileSync(ENV_FILE, 'utf8').split(/\r?\n/)) {
+  for (const raw of readFileSync(envFile, 'utf8').split(/\r?\n/)) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
     const eq = line.indexOf('=');
@@ -38,7 +37,10 @@ function refFromApiUrl(apiUrl) {
   } catch {
     throw new Error('SUPABASE_URL no es una URL válida.');
   }
-  if (url.protocol !== 'https:') throw new Error('SUPABASE_URL debe usar https.');
+  if (url.protocol !== 'https:' || /\s/.test(apiUrl) || url.username || url.password ||
+      url.port || (url.pathname !== '/' && url.pathname !== '') || url.search || url.hash) {
+    throw new Error('SUPABASE_URL debe ser un origen HTTPS sin credenciales ni rutas.');
+  }
   const match = url.hostname.match(/^([a-z0-9]+)\.supabase\.co$/);
   if (!match) throw new Error('SUPABASE_URL no parece un proyecto Supabase: ' + url.hostname);
   return match[1];
@@ -53,6 +55,11 @@ function refFromDatabaseUrl(databaseUrl) {
   }
   if (!/^postgres(ql)?:$/.test(url.protocol)) {
     throw new Error('DATABASE_URL debe ser postgres:// o postgresql://');
+  }
+  if (url.hostname !== EXPECTED_POOLER_HOST ||
+      (url.port && url.port !== '5432' && url.port !== '6543') ||
+      url.pathname !== '/postgres' || url.search || url.hash || /\s/.test(databaseUrl)) {
+    throw new Error('DATABASE_URL no apunta al pooler autorizado de Staging.');
   }
   const user = decodeURIComponent(url.username);
   const match = user.match(/^postgres\.([a-z0-9]+)$/);
@@ -72,7 +79,7 @@ export function assertStagingTarget({ requireDatabase = true } = {}) {
   if (requireDatabase) requireEnv('DATABASE_URL');
 
   const apiRef = refFromApiUrl(process.env.SUPABASE_URL);
-  const dbRef = requireDatabase ? refFromDatabaseUrl(process.env.DATABASE_URL) : apiRef;
+  const dbRef = process.env.DATABASE_URL ? refFromDatabaseUrl(process.env.DATABASE_URL) : apiRef;
   const declared = process.env.SUPABASE_PROJECT_REF || '';
 
   const refs = { apiRef, dbRef, declared };
@@ -94,10 +101,6 @@ export function strictTlsConfig() {
   const caPath = process.env.SUPABASE_DB_CA_PATH || CA_FILE;
   if (existsSync(caPath)) {
     return { ca: readFileSync(caPath, 'utf8'), rejectUnauthorized: true };
-  }
-  if (process.env.STAGING_ALLOW_INSECURE_TLS === '1') {
-    console.warn('ADVERTENCIA: TLS sin verificación (STAGING_ALLOW_INSECURE_TLS=1).');
-    return { rejectUnauthorized: false };
   }
   throw new Error(
     'No se encontró el CA TLS. Descarga prod-ca-2021.crt desde el dashboard ' +

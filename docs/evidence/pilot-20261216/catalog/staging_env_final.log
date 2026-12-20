@@ -1,0 +1,28 @@
+✔ accepts only the authorized API and pooler using supplied environment (18.6445ms)
+✔ does not implicitly load a repository environment file (21.6703ms)
+✔ fails when an explicitly authorized file is unavailable (8.2095ms)
+✔ API-only verification does not require database credentials (1.3806ms)
+✔ rejects production API before any connection (1.5792ms)
+✔ rejects unknown API before any connection (0.9269ms)
+✔ rejects HTTP API before any connection (23.2243ms)
+✔ rejects API credentials before any connection (6.1715ms)
+✔ rejects API path before any connection (1.3494ms)
+✔ rejects API query before any connection (1.3527ms)
+✔ rejects API fragment before any connection (1.4064ms)
+✔ rejects API port before any connection (4.188ms)
+✔ rejects API whitespace before any connection (8.5588ms)
+✔ rejects production pooler user before any connection (2.6049ms)
+✔ rejects foreign pooler host before any connection (0.8887ms)
+✔ rejects pooler host suffix before any connection (1.5575ms)
+✔ rejects pooler port before any connection (1.2878ms)
+✔ rejects database name before any connection (7.7554ms)
+✔ rejects a mismatching declared project (2.1999ms)
+✔ TLS cannot be downgraded when the CA is missing (1.0277ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1809.3702

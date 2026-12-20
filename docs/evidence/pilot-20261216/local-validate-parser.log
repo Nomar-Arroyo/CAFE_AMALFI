@@ -1,0 +1,113 @@
+Node v24.22.1; TAP parser unit tests, no DB/bootstrap/runtime initialization
+TAP version 13
+# Subtest: reads complete TAP with LF
+ok 1 - reads complete TAP with LF
+  ---
+  duration_ms: 5.1198
+  type: 'test'
+  ...
+# Subtest: reads complete TAP with CRLF
+ok 2 - reads complete TAP with CRLF
+  ---
+  duration_ms: 0.3937
+  type: 'test'
+  ...
+# Subtest: reads additional suite counts independently
+ok 3 - reads additional suite counts independently
+  ---
+  duration_ms: 0.4412
+  type: 'test'
+  ...
+# Subtest: retains subprocess failure
+ok 4 - retains subprocess failure
+  ---
+  duration_ms: 0.3889
+  type: 'test'
+  ...
+# Subtest: retains absent subprocess status
+ok 5 - retains absent subprocess status
+  ---
+  duration_ms: 0.3279
+  type: 'test'
+  ...
+# Subtest: retains failure and omission counts
+ok 6 - retains failure and omission counts
+  ---
+  duration_ms: 0.3522
+  type: 'test'
+  ...
+# Subtest: non-TAP reporter is not interpreted as zero failures
+ok 7 - non-TAP reporter is not interpreted as zero failures
+  ---
+  duration_ms: 0.3976
+  type: 'test'
+  ...
+# Subtest: can read complete TAP from stderr
+ok 8 - can read complete TAP from stderr
+  ---
+  duration_ms: 1.5626
+  type: 'test'
+  ...
+# Subtest: missing tests is unknown, not an inferred zero
+ok 9 - missing tests is unknown, not an inferred zero
+  ---
+  duration_ms: 0.7625
+  type: 'test'
+  ...
+# Subtest: duplicate tests is ambiguous
+ok 10 - duplicate tests is ambiguous
+  ---
+  duration_ms: 0.9032
+  type: 'test'
+  ...
+# Subtest: missing pass is unknown, not an inferred zero
+ok 11 - missing pass is unknown, not an inferred zero
+  ---
+  duration_ms: 16.2248
+  type: 'test'
+  ...
+# Subtest: duplicate pass is ambiguous
+ok 12 - duplicate pass is ambiguous
+  ---
+  duration_ms: 1.6938
+  type: 'test'
+  ...
+# Subtest: missing fail is unknown, not an inferred zero
+ok 13 - missing fail is unknown, not an inferred zero
+  ---
+  duration_ms: 0.2491
+  type: 'test'
+  ...
+# Subtest: duplicate fail is ambiguous
+ok 14 - duplicate fail is ambiguous
+  ---
+  duration_ms: 0.1351
+  type: 'test'
+  ...
+# Subtest: missing skipped is unknown, not an inferred zero
+ok 15 - missing skipped is unknown, not an inferred zero
+  ---
+  duration_ms: 0.1762
+  type: 'test'
+  ...
+# Subtest: duplicate skipped is ambiguous
+ok 16 - duplicate skipped is ambiguous
+  ---
+  duration_ms: 0.1348
+  type: 'test'
+  ...
+# Subtest: malformed or embedded counters are not accepted
+ok 17 - malformed or embedded counters are not accepted
+  ---
+  duration_ms: 0.3115
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1208.2071
