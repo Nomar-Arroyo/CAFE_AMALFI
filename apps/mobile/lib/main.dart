@@ -1,19 +1,35 @@
-import 'dart:async';
+﻿import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/config/mobile_config.dart';
+import 'core/config/ui_preview_config.dart';
 import 'core/session/flutter_secure_store.dart';
 import 'core/session/manager_backend.dart';
 import 'core/session/secure_session_storage.dart';
 import 'core/session/supabase_manager_backend.dart';
+import 'core/theme/amalfi_theme.dart';
 import 'features/authentication/presentation/login_screen.dart';
-import 'features/manager/profile/manager_home_screen.dart';
+import 'features/manager/manager_app_shell.dart';
 import 'features/manager/profile/manager_profile.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  if (UiPreviewConfig.isRejectedInRelease) {
+    runApp(
+      const ConfigurationRequiredApp(
+        message: 'UI Preview no está permitido en compilaciones Release.',
+      ),
+    );
+    return;
+  }
+  if (UiPreviewConfig.isEnabled) {
+    runApp(const AmalfiMobileApp.preview());
+    return;
+  }
+
   const config = MobileConfig.fromEnvironment;
   if (!config.isValid) {
     runApp(ConfigurationRequiredApp(message: config.configurationError!));
@@ -50,29 +66,53 @@ Future<void> main() async {
   );
 }
 
-class AmalfiMobileApp extends StatelessWidget {
+class AmalfiMobileApp extends StatefulWidget {
   const AmalfiMobileApp({required this.backend, super.key});
+  const AmalfiMobileApp.preview({super.key}) : backend = null;
 
-  final ManagerBackend backend;
+  final ManagerBackend? backend;
+  bool get isPreview => backend == null;
+
+  @override
+  State<AmalfiMobileApp> createState() => _AmalfiMobileAppState();
+}
+
+class _AmalfiMobileAppState extends State<AmalfiMobileApp> {
+  ThemeMode _themeMode = ThemeMode.light;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Café Amalfi',
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF079F9F),
-        brightness: Brightness.light,
-      ),
-      useMaterial3: true,
-    ),
-    home: _SessionGate(backend: backend),
+    debugShowCheckedModeBanner: false,
+    theme: AmalfiTheme.light(),
+    darkTheme: AmalfiTheme.dark(),
+    themeMode: _themeMode,
+    home: widget.isPreview
+        ? ManagerAppShell(
+            profile: null,
+            themeMode: _themeMode,
+            onThemeModeChanged: (mode) => setState(() => _themeMode = mode),
+            onSignOut: () async {},
+            isPreview: true,
+          )
+        : _SessionGate(
+            backend: widget.backend!,
+            themeMode: _themeMode,
+            onThemeModeChanged: (mode) => setState(() => _themeMode = mode),
+          ),
   );
 }
 
 class _SessionGate extends StatefulWidget {
-  const _SessionGate({required this.backend});
+  const _SessionGate({
+    required this.backend,
+    required this.themeMode,
+    required this.onThemeModeChanged,
+  });
 
   final ManagerBackend backend;
+  final ThemeMode themeMode;
+  final ValueChanged<ThemeMode> onThemeModeChanged;
 
   @override
   State<_SessionGate> createState() => _SessionGateState();
@@ -148,9 +188,12 @@ class _SessionGateState extends State<_SessionGate> {
 
         final result = snapshot.data;
         if (result is _ProfileLoaded && result.profile.canAccessManagerHome) {
-          return ManagerHomeScreen(
+          return ManagerAppShell(
             profile: result.profile,
+            themeMode: widget.themeMode,
+            onThemeModeChanged: widget.onThemeModeChanged,
             onSignOut: widget.backend.signOut,
+            isPreview: false,
           );
         }
 
