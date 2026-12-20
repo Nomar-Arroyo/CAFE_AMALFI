@@ -25,6 +25,16 @@ está implementado y probado localmente; aún no se ha desplegado a Supabase.
 - [amalfi_brand_assets](packages/amalfi_brand_assets/README.md): recursos de
   marca compartidos.
 
+## Estado actual (corte 2026-12-20)
+
+- **Veredicto: NO PREPARADO** para piloto/producción.
+- B1–B2 cerrados con evidencia en Staging (`qkvwvaykkblpgzabvtkx`): migración `0012_inventory_conflict_guard` aplicada, `verify-api` 31/31, `verify-dashboard` 8/8, `audit-privileges` 11/11 OK (WARN informativo `supabase_admin`).
+- B3 parcial: contrato `inventory.v1` alineado (local/outbox/transporte) y pruebas locales verdes; falta smoke RPC autenticado de `adjust_inventory` en Staging.
+- B4 bloqueado: 13 tipos Outbox; solo `confirm_sale`, `close_cash_session` y `adjust_inventory` correlacionados de forma segura. 10 operaciones quedan `OPERATION_UNSUPPORTED`.
+- Pendientes bloqueantes: B5 (aprovisionamiento/vinculación terminal), B6 (rotación formal de credenciales), B7 (pruebas físicas Windows/Android, sin impresora), B8 (CI remoto, builds nuevos, manifiesto, documentación final).
+
+Informe detallado: [docs/INFORME_ESTADO_CAFE_AMALFI_20261220.pdf](docs/INFORME_ESTADO_CAFE_AMALFI_20261220.pdf) (fuente [HTML](docs/INFORME_ESTADO_CAFE_AMALFI_20261220.html)).
+
 ## Documentación
 
 - [Plan de trabajo compartido](docs/PLAN_TRABAJO.md)
@@ -39,6 +49,7 @@ está implementado y probado localmente; aún no se ha desplegado a Supabase.
 - [Protocolo de sincronización](docs/SYNC_PROTOCOL.md)
 - [Despliegue del backend](docs/BACKEND_DEPLOYMENT.md)
 - [App móvil](docs/MOBILE_APP.md)
+- [Informe de estado 2026-12-20 (PDF)](docs/INFORME_ESTADO_CAFE_AMALFI_20261220.pdf)
 - [Documentación de referencia](docs/reference/)
 
 ## Comandos principales

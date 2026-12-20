@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe de Estado — Café Amalfi POS — 2026-12-20</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1d2430; margin: 0; }
+  h1 { font-size: 20pt; color: #0d3b66; margin: 0 0 4pt 0; }
+  h2 { font-size: 13pt; color: #0d3b66; margin: 16pt 0 6pt 0; border-bottom: 2px solid #0d3b66; padding-bottom: 3pt; page-break-after: avoid; }
+  h3 { font-size: 10.6pt; color: #123c69; margin: 10pt 0 4pt 0; page-break-after: avoid; }
+  p { margin: 3pt 0 6pt 0; }
+  .sub { color: #566270; font-size: 9pt; }
+  .verdict { background: #8b1a1a; color: #fff; padding: 10pt 12pt; margin: 10pt 0 12pt 0; border-radius: 4pt; }
+  .verdict strong { font-size: 14pt; letter-spacing: .4pt; }
+  .box { border: 1px solid #c9d2dd; border-radius: 4pt; padding: 7pt 10pt; margin: 6pt 0; background: #f7f9fc; }
+  .warn { border-left: 4pt solid #c07a00; background: #fff8e8; }
+  .crit { border-left: 4pt solid #8b1a1a; background: #fdeeee; }
+  .ok { border-left: 4pt solid #1d7a3d; background: #eef8f1; }
+  table { width: 100%; border-collapse: collapse; margin: 5pt 0 8pt 0; font-size: 8.6pt; }
+  th { background: #0d3b66; color: #fff; text-align: left; padding: 4pt 5pt; }
+  td { border-bottom: 1px solid #dde3ea; padding: 3.5pt 5pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #f5f7fa; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.1pt; background: #eef1f5; padding: 0 2pt; border-radius: 2pt; }
+  .tag { display: inline-block; padding: 1pt 5pt; border-radius: 3pt; font-size: 7.8pt; font-weight: bold; color: #fff; }
+  .t-ok { background: #1d7a3d; } .t-block { background: #8b1a1a; } .t-part { background: #c07a00; } .t-info { background: #39577a; }
+  ul { margin: 3pt 0 6pt 0; padding-left: 16pt; } li { margin: 2pt 0; }
+  .page-break { page-break-before: always; }
+  .small { font-size: 8.2pt; color: #4c5866; }
+  .foot { margin-top: 12pt; border-top: 1px solid #c9d2dd; padding-top: 5pt; font-size: 8pt; color: #6b7684; }
+</style>
+</head>
+<body>
+
+<h1>Informe de Estado del Proyecto</h1>
+<p class="sub">Café Amalfi POS &middot; cierre de bloques B1–B8 &middot; fecha: 20 de diciembre de 2026 &middot; entorno: worktree local <code>53b784/lucky-planet</code> (HEAD <code>18ca6ae</code>, detached)</p>
+
+<div class="verdict">
+<strong>VEREDICTO: NO PREPARADO</strong><br>
+Existe evidencia sólida y verificable para B1–B4 en entornos de prueba, pero persisten bloqueos estructurales en B4 y no hay evidencia formal para B5, B6, B7 ni B8. No se autorizó ningún cambio en Producción.
+</div>
+
+<h2>1. Resumen ejecutivo</h2>
+<table>
+<tr><th>Bloque</th><th>Estado</th><th>Resultado verificable</th></tr>
+<tr><td>B1 — Guarda anti-concurrencia de inventario</td><td><span class="tag t-ok">CERRADO</span></td><td>Migración <code>0012_inventory_conflict_guard</code> creada y aplicada en Staging; post-check confirmó la guarda en <code>public.rpc_adjust_inventory(p_payload jsonb)</code>.</td></tr>
+<tr><td>B2 — Hardening API / Auth / RLS / privilegios</td><td><span class="tag t-ok">CERRADO</span></td><td><code>verify-api.mjs</code> 31/31 PASS; <code>verify-dashboard.mjs</code> 8/8 PASS; <code>audit-privileges.mjs</code> 11/11 OK (WARN informativo de <code>supabase_admin</code>).</td></tr>
+<tr><td>B3 — Contrato de sincronía <code>inventory.v1</code></td><td><span class="tag t-part">PARCIAL</span></td><td>Contrato alineado en local, outbox y transporte. Falta smoke RPC real autenticado en Staging con datos sintéticos trazables.</td></tr>
+<tr><td>B4 — Matriz Outbox y resolución de IDs</td><td><span class="tag t-block">BLOQUEADO</span></td><td>13 tipos documentados; 3 correlacionados de forma segura. 10 operaciones permanecen <code>OPERATION_UNSUPPORTED</code>. Solución estructural diseñada, no implementada.</td></tr>
+<tr><td>B5 — Aprovisionamiento Desktop/Mobile y vinculación de terminal</td><td><span class="tag t-block">PENDIENTE</span></td><td>Faltan IDs reales o autorización explícita de un conjunto sintético y el flujo de vinculación de terminal.</td></tr>
+<tr><td>B6 — Rotación formal de credenciales</td><td><span class="tag t-block">PENDIENTE</span></td><td>No hay evidencia formal. Producción solo puede certificarla el propietario.</td></tr>
+<tr><td>B7 — Pruebas físicas Windows / Android</td><td><span class="tag t-block">PENDIENTE</span></td><td>Sin pruebas físicas; sin impresora disponible para validación de impresión.</td></tr>
+<tr><td>B8 — CI remoto, builds, manifiesto y documentación final</td><td><span class="tag t-block">PENDIENTE</span></td><td>Faltan CI remoto, builds nuevos, manifiesto de entrega y documentación final.</td></tr>
+</table>
+
+<h2>2. Alcance y restricciones cumplidas</h2>
+<div class="box ok">
+<ul>
+<li><strong>Producción intacta:</strong> no se conectó, consultó, modificó ni probó el proyecto <code>sqgjtcfjkoolpcoyyqph</code>.</li>
+<li><strong>Tercer proyecto intacto:</strong> no se conectó, consultó, modificó ni probó <code>bnyaniyfbwiyyycxnhuj</code>.</li>
+<li><strong>Staging verificado como destino seguro:</strong> <code>qkvwvaykkblpgzabvtkx</code> (<code>qkvwvaykkblpgzabvtkx.supabase.co</code>), DB por pooler <code>:6543</code>; <code>:5432</code> dio timeout.</li>
+<li><strong>Sin secretos en salida:</strong> <code>.env.supabase.test</code> se usó de forma temporal y se eliminó del worktree. No se imprimieron ni guardaron credenciales.</li>
+<li><strong>Sin operaciones Git destructivas:</strong> no hubo commits, push, merge, rebase, <code>git reset --hard</code> ni <code>git clean</code>.</li>
+<li><strong>Sin cambios en Beta React/Tauri</strong> y sin reemplazo de APK/MSI/ejecutables.</li>
+<li><strong>Datos sintéticos confinados</strong> a entornos de prueba claramente separados; ningún registro se marcó <code>SYNCED</code> sin recibo real del backend.</li>
+</ul>
+</div>
+
+<h2>3. Evidencia completada (B1–B4)</h2>
+
+<h3>3.1 B1 — Migración 0012</h3>
+<p>Archivo nuevo sin comprometer: <code>supabase/migrations/20261216090500_0012_inventory_conflict_guard.sql</code>. Aplicada en Staging y registrada como <code>20261216090500 / 0012_inventory_conflict_guard</code>. El post-check confirmó la presencia de la guarda anti-TOCTOU en <code>public.rpc_adjust_inventory(p_payload jsonb)</code>. No se ejecutaron pruebas de carrera TOCTOU dedicadas: no hay PostgreSQL local, Docker ni <code>psql</code> disponibles para una base desechable de concurrencia.</p>
+
+<h3>3.2 B2 — Verificación de API, dashboard y privilegios</h3>
+<table>
+<tr><th>Verificador</th><th>Resultado</th><th>Detalle</th></tr>
+<tr><td><code>supabase/staging/verify-api.mjs</code></td><td>31/31 PASS</td><td>API, Auth y RLS.</td></tr>
+<tr><td><code>supabase/staging/verify-dashboard.mjs</code></td><td>8/8 PASS</td><td>Dashboard y superficie operativa.</td></tr>
+<tr><td><code>supabase/staging/audit-privileges.mjs</code></td><td>11/11 OK</td><td>WARN informativo por <code>supabase_admin</code>; sin hallazgos críticos.</td></tr>
+</table>
+
+<h3>3.3 B3 — Contrato <code>inventory.v1</code></h3>
+<p>Campos alineados entre base local, outbox y transporte: <code>schema_version</code>, <code>idempotency_key</code>, <code>warehouse_id</code>, <code>variant_id</code>, <code>quantity_delta_minor</code>, <code>reason</code> y <code>terminal_id</code>. Se ajustó <code>entity_id</code> local para <code>adjust_inventory</code> al <code>inventory_balance.id</code>, porque el recibo del backend devuelve el balance y no el ID de movimiento.</p>
+<div class="box warn"><strong>Pendiente B3:</strong> smoke RPC real y autenticado de <code>adjust_inventory</code> en Staging, usando IDs y usuario sintéticos trazables. Los datos demo detectados (org <code>11111111-…</code>, almacén <code>aaaaaaaa-…01</code>, variantes <code>44444444-…441</code> en adelante, usuarios <code>admin@amalfi.demo</code> y <code>cajero@amalfi.demo</code>) no se utilizaron: requieren autorización trazable.</div>
+
+<h3>3.4 B4 — Matriz Outbox y correlación</h3>
+<p>Matriz completa de 13 tipos de Outbox documentada. Correlacionados de forma segura: <code>confirm_sale</code>, <code>close_cash_session</code> y <code>adjust_inventory</code>. La reconciliación prioriza idempotency/recibo y <strong>no asume igualdad entre IDs locales y remotos</strong>.</p>
+<div class="box crit"><strong>10 operaciones siguen <code>OPERATION_UNSUPPORTED</code>:</strong><br>
+<code>open_cash_session</code>, <code>configure_local_workspace</code>, <code>upsert_dining_table</code>, <code>open_dining_session</code>, <code>add_dining_session_item</code>, <code>remove_dining_session_item</code>, <code>generate_local_precuenta</code>, <code>close_empty_dining_session</code>, <code>send_production_order</code>, <code>update_production_order</code>.</div>
+<p>Se diseñó una migración <code>0013</code> retrocompatible para aceptar IDs de cliente en RPCs con ID de servidor, pero <strong>no se aplicó</strong>: el borrador se eliminó para evitar un cambio de contrato en vuelo. Ninguna de estas operaciones se marca <code>SYNCED</code> sin recibo real.</p>
+
+<h3>3.5 Pruebas locales</h3>
+<table>
+<tr><th>Suite</th><th>Resultado</th></tr>
+<tr><td><code>packages/core_sync</code></td><td>14/14 PASS</td></tr>
+<tr><td><code>packages/data_local</code></td><td>27/27 PASS</td></tr>
+<tr><td><code>apps/desktop/test/sync_transport_test.dart</code></td><td>22/22 PASS (+2 pruebas de inventario)</td></tr>
+<tr><td><code>apps/desktop/test/desktop_sync_service_test.dart</code></td><td>6/6 PASS</td></tr>
+<tr><td>Suite completa <code>apps/desktop</code></td><td>96/96 PASS</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<h2>4. Lo que falta para terminar B5, B6, B7 y B8</h2>
+
+<h3>4.1 B5 — Aprovisionamiento y vinculación de terminal <span class="tag t-block">BLOQUEANTE</span></h3>
+<ul>
+<li>Definir y autorizar el conjunto de IDs reales (organización, sucursal, almacén, terminales, Variantes) para Desktop y Mobile.</li>
+<li>Ejecutar el flujo de vinculación de terminal con esos IDs y dejar evidencia del recibo emitido por el backend.</li>
+<li>Si se decide usar datos sintéticos, debe existir autorización trazable y separación explícita de entornos.</li>
+<li>Verificar que el usuario operativo tiene los permisos de sucursal correctos (<code>app.operation_branch</code> / <code>app.receipt_branch_allowed</code>).</li>
+</ul>
+
+<h3>4.2 B6 — Rotación de credenciales <span class="tag t-block">BLOQUEANTE</span></h3>
+<ul>
+<li>Evidencia formal de rotación de credenciales afectadas por el trabajo de staging y transferencia.</li>
+<li>Confirmación del propietario: <strong>Producción solo puede certificarla el propietario</strong>; este informe no la certifica.</li>
+<li>Registro de fecha, alcance y responsable de la rotación, sin incluir los valores de las credenciales.</li>
+</ul>
+
+<h3>4.3 B7 — Pruebas físicas <span class="tag t-block">BLOQUEANTE</span></h3>
+<ul>
+<li>Pruebas físicas en Windows (Desktop) y Android (Mobile) con el build final.</li>
+<li>Validación de impresión: actualmente <strong>no hay impresora</strong> disponible, por lo que no existe evidencia de este flujo.</li>
+<li>Registrar resultados de operación comercial real simulada (apertura, venta, cierre) en entorno de prueba.</li>
+</ul>
+
+<h3>4.4 B8 — Entrega final <span class="tag t-block">BLOQUEANTE</span></h3>
+<ul>
+<li>CI remoto ejecutando analyze + suites de packages, Desktop y Mobile.</li>
+<li>Builds nuevos generados después de los últimos cambios (0012, contrato <code>inventory.v1</code>, adaptadores).</li>
+<li>Manifiesto de entrega con versiones, hashes y procedencia de artefactos.</li>
+<li>Documentación final actualizada: <code>ESTADO_MAESTRO_PROYECTO.md</code> y <code>docs/SYNC_PROTOCOL.md</code> deben reflejar la matriz B4 y el veredicto.</li>
+</ul>
+
+<h2>5. Estado del árbol de trabajo</h2>
+<p>HEAD <code>18ca6ae</code> en estado <em>detached</em>. Sin commits ni push. Cambios locales:</p>
+<table>
+<tr><th>Archivo</th><th>Estado</th></tr>
+<tr><td><code>apps/desktop/lib/services/supabase_sync_transport.dart</code></td><td>Modificado — mapeo/adaptación <code>adjust_inventory</code></td></tr>
+<tr><td><code>apps/desktop/test/sync_transport_test.dart</code></td><td>Modificado — +2 pruebas de inventario</td></tr>
+<tr><td><code>packages/data_local/lib/src/local_database.dart</code></td><td>Modificado — outbox <code>adjust_inventory</code> usa <code>inventory.v1</code></td></tr>
+<tr><td><code>supabase/migrations/20261216090500_0012_inventory_conflict_guard.sql</code></td><td>Sin seguimiento — aplicada en Staging</td></tr>
+</table>
+<p class="small">Nota: <code>ESTADO_MAESTRO_PROYECTO.md</code> aún no refleja definitivamente toda la evidencia B1–B4; varios intentos de edición fallaron por codificación/texto exacto. No se forzó la edición.</p>
+
+<h2>6. Auditoría de estructura y limpieza de <code>Downloads\Cafe Amalfi</code></h2>
+
+<h3>6.1 Repositorio worktree</h3>
+<p>Se analizaron 100 archivos <code>.md</code> (excluyendo <code>.git</code>). <strong>No hay duplicados por hash SHA-256</strong>. Los archivos <code>.md</code> repetidos por nombre son propios de la estructura (skills, README de plugins, etc.), no copias.</p>
+
+<h3>6.2 Inventario de <code>C:\Users\USUARIO\Downloads\Cafe Amalfi</code> (excluyendo <code>CAFE_AMALFI_DEV</code>)</h3>
+<table>
+<tr><th>Elemento</th><th>Tamaño</th><th>Evaluación</th></tr>
+<tr><td><code>CAFE_AMALFI_MOBILE</code></td><td>2.399,1 MB</td><td><strong>CONSERVAR FUENTE.</strong> Rama <code>feature/mobile-manager</code> en commit <code>321c91c</code>. Contiene código único <strong>sin seguimiento</strong>: <code>ui_preview_config.dart</code>, <code>secure_supabase_auth_storage.dart</code>, <code>amalfi_theme.dart</code>, <code>amalfi_empty_state.dart</code>, <code>preview_banner.dart</code>, <code>manager_app_shell.dart</code>, pruebas y <code>.env.staging.json</code>. Ninguno existe en <code>CAFE_AMALFI_DEV</code>.</td></tr>
+<tr><td>&nbsp;&nbsp;↳ <code>apps\mobile\build</code></td><td>2.216,3 MB</td><td>Resultado de compilación regenerable (intermediates, APKs). Candidato a liberación, sujeto a autorización por ser artefacto.</td></tr>
+<tr><td>&nbsp;&nbsp;↳ <code>apps\mobile\.dart_tool</code></td><td>170,1 MB</td><td>Caché regenerable de Dart/Flutter. Candidato a liberación, sujeto a autorización.</td></tr>
+<tr><td><code>CAFE_AMALFI_DEV_20261216.zip</code></td><td>485,6 MB</td><td><strong>CONSERVAR.</strong> Respaldo fechado de <code>CAFE_AMALFI_DEV</code> (8.004 entradas). Los respaldos no se eliminan sin autorización.</td></tr>
+<tr><td><code>CAFE_AMALFI_STAGING_PREP</code></td><td>8,3 MB</td><td><strong>CONSERVAR.</strong> Contiene <code>.env.supabase.test</code> con marcadores de staging y service role; es credencial operativa de prueba.</td></tr>
+<tr><td><code>.env.supabase.test</code> (raíz)</td><td>270 B</td><td>Sin marcadores de secreto reconocidos. Impacto de espacio despreciable; se propone conservar hasta confirmar su procedencia.</td></tr>
+<tr><td><code>package-lock.json</code> (raíz)</td><td>91 B</td><td>Archivo trivial; impacto despreciable.</td></tr>
+</table>
+
+<div class="box ok">
+<strong>Decisión final de limpieza: NO ELIMINAR NADA.</strong> Tras la auditoría se consultó al propietario y se decidió conservar íntegramente la carpeta. El espacio potencialmente liberable era de ~2.386 MB (<code>build</code> + <code>.dart_tool</code> dentro de <code>CAFE_AMALFI_MOBILE</code>), pero son artefactos regenerables cubiertos por la restricción de no borrar respaldos/artefactos, y la carpeta contiene código fuente único sin seguimiento que debe preservarse. No se eliminó, modificó ni reemplazó ningún archivo en <code>Downloads\Cafe Amalfi</code>.
+</div>
+
+<h2>7. Recomendación final</h2>
+<ol>
+<li>No promover a Piloto ni a Producción mientras el veredicto sea <code>NO PREPARADO</code>.</li>
+<li>Resolver B4 con la migración <code>0013</code> retrocompatible y adaptadores, con pruebas de correlación de IDsCliente ↔ IDServidor, sin marcar <code>SYNCED</code> sin recibo.</li>
+<li>Ejecutar el smoke autenticado de <code>adjust_inventory</code> (B3) con autorización trazable de datos sintéticos.</li>
+<li>Obtener los insumos de B5–B8 (IDs, rotación, pruebas físicas, CI/builds/manifiesto) y actualizar <code>ESTADO_MAESTRO_PROYECTO.md</code> y <code>docs/SYNC_PROTOCOL.md</code>.</li>
+<li>Se decidió no liberar <code>build</code> ni <code>.dart_tool</code>: conservar la carpeta completa y, si en el futuro se requiere el espacio, resguardar primero el código fuente sin seguimiento de <code>CAFE_AMALFI_MOBILE</code>.</li>
+</ol>
+
+<div class="foot">Informe generado el 2026-12-20 a partir del estado real del worktree y de la auditoría de archivos. No incluye credenciales ni datos de Producción. Veredicto: NO PREPARADO.</div>
+
+</body>
+</html>

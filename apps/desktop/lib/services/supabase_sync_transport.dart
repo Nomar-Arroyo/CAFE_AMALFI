@@ -5,22 +5,22 @@ import 'package:core_sync/core_sync.dart';
 
 import 'rpc_invoker.dart';
 
-/// Maps local outbox operations to the backend RPC contracts whose receipt
-/// returns the same `entity_id` that the outbox stores.
+/// Maps local outbox operations to backend RPC contracts.
 ///
-/// Mapped today:
-/// - `confirm_sale` → `rpc_confirm_sale` (the local payload already matches
-///   the `sale.v1` contract and carries `idempotency_key`).
-/// - `close_cash_session` → `rpc_close_cash_session` (the local payload is
-///   adapted to `cash.v1`: `schema_version`, `idempotency_key` and
-///   `closing_minor.usd_minor`; the server receipt returns the local
-///   `cash_session_id`).
+/// Mapped (idempotency/receipt correlatable, safe to mark SYNCED):
+/// - `confirm_sale` -> `rpc_confirm_sale` (sale.v1, local payload matches).
+/// - `close_cash_session` -> `rpc_close_cash_session` (cash.v1 adapted; receipt.entity_id == local cash_session_id).
+/// - `adjust_inventory` -> `rpc_adjust_inventory` (inventory.v1 adapted; outbox entity_id == inventory_balance id == receipt.entity_id).
 ///
-/// `open_cash_session`, `adjust_inventory`, dining and production operations
-/// are not mapped yet: their backend RPC generates a server-side entity id or
-/// expects a different payload that cannot be correlated with the local
-/// outbox entity. They keep their local state and produce a non-retryable
-/// `OPERATION_UNSUPPORTED` error so they are never reported as `SYNCED`.
+/// Explicitly NOT mapped (never marked SYNCED; OPERATION_UNSUPPORTED):
+/// - `open_cash_session`: RPC exists (cash.v1) but backend generates server cash_session id;
+///   local outbox entity is local session id => receipt/entity correlation mismatch risk.
+/// - `configure_local_workspace`: local-only operation, no remote RPC.
+/// - `upsert_dining_table`, `remove_dining_session_item`, `generate_local_precuenta`,
+///   `close_empty_dining_session`: no 1:1 published RPC contract in current migrations.
+/// - `open_dining_session`, `add_dining_session_item`, `send_production_order`,
+///   `update_production_order`: RPC exists but IDs/payload are not 1:1 correlatable
+///   (server-generated IDs / shape differences). Requires adapter + remote-id reconciliation.
 class SupabaseSyncTransport implements SyncTransport {
   SupabaseSyncTransport({
     required this.invoker,
@@ -35,6 +35,10 @@ class SupabaseSyncTransport implements SyncTransport {
   static const defaultFunctionByOperation = {
     'confirm_sale': 'rpc_confirm_sale',
     'close_cash_session': 'rpc_close_cash_session',
+    // adjust_inventory: payload adapted to inventory.v1. Local outbox entity is
+    // the inventory_balance id because rpc_adjust_inventory receipt.entity_id is
+    // the balance (server-generated movement ids are not correlatable locally).
+    'adjust_inventory': 'rpc_adjust_inventory',
   };
 
   @override
@@ -109,6 +113,9 @@ class SupabaseSyncTransport implements SyncTransport {
     if (envelope.operationType == 'close_cash_session') {
       return _closeCashSessionPayload(envelope, decoded);
     }
+    if (envelope.operationType == 'adjust_inventory') {
+      return _adjustInventoryPayload(envelope, decoded);
+    }
     if (decoded['idempotency_key'] != envelope.idempotencyKey) {
       return SyncError(
         code: 'PAYLOAD_MISMATCH',
@@ -127,6 +134,49 @@ class SupabaseSyncTransport implements SyncTransport {
       }
     }
     return decoded;
+  }
+
+  /// Adapts the local `adjust_inventory` outbox payload to the published
+  /// `rpc_adjust_inventory` contract (`inventory.v1`).
+  /// Receipt entity is the inventory balance (not the local movement id).
+  Object _adjustInventoryPayload(
+    SyncEnvelope envelope,
+    Map<String, dynamic> decoded,
+  ) {
+    final idempotencyKey = decoded['idempotency_key'];
+    if (idempotencyKey is! String || idempotencyKey != envelope.idempotencyKey) {
+      return SyncError(
+        code: 'PAYLOAD_MISMATCH',
+        message: 'La clave idempotente del ajuste no coincide con la outbox',
+        retryable: false,
+      );
+    }
+    final warehouseId = decoded['warehouse_id'];
+    final variantId = decoded['variant_id'];
+    final terminalId = decoded['terminal_id'];
+    final reason = decoded['reason'];
+    final qty = decoded['quantity_delta_minor'] ?? decoded['quantity_delta'];
+    if (warehouseId is! String || warehouseId.isEmpty || variantId is! String || variantId.isEmpty) {
+      return SyncError(code: 'PAYLOAD_INVALID', message: 'El ajuste de inventario no incluye almacén/variante válidos', retryable: false);
+    }
+    if (qty is! String || int.tryParse(qty) == null || qty == '0') {
+      return SyncError(code: 'PAYLOAD_INVALID', message: 'quantity_delta_minor debe ser entero no cero en unidades menores', retryable: false);
+    }
+    if (reason is! String || reason.trim().isEmpty) {
+      return SyncError(code: 'PAYLOAD_INVALID', message: 'El ajuste de inventario requiere motivo', retryable: false);
+    }
+    if (terminalId != null && terminalId is! String) {
+      return SyncError(code: 'PAYLOAD_INVALID', message: 'terminal_id inválido en ajuste de inventario', retryable: false);
+    }
+    return <String, dynamic>{
+      'schema_version': 'inventory.v1',
+      'idempotency_key': envelope.idempotencyKey,
+      'warehouse_id': warehouseId,
+      'variant_id': variantId,
+      'quantity_delta_minor': qty,
+      'reason': reason.trim(),
+      if (terminalId is String && terminalId.isNotEmpty) 'terminal_id': terminalId,
+    };
   }
 
   /// Adapts the local `close_cash_session` outbox payload (which has no

@@ -2436,13 +2436,19 @@ class LocalDatabase {
           const Uuid().v4(),
           workspace.organizationId,
           'adjust_inventory',
-          movementId,
+          balance['id'] as String,
           idempotencyKey,
           nextVersion,
           jsonEncode({
+            'schema_version': 'inventory.v1',
+            'idempotency_key': idempotencyKey,
             'movement_id': movementId,
             'warehouse_id': workspace.warehouseId,
             'variant_id': variantId,
+            'terminal_id': workspace.terminalId,
+            // Backend inventory contract uses quantity_delta_minor (BIGINT minor units).
+            // Local inventory already stores minor units as integer strings.
+            'quantity_delta_minor': delta.toString(),
             'quantity_delta': delta.toString(),
             'reason': trimmedReason,
           }),

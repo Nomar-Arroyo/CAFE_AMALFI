@@ -368,6 +368,81 @@ void main() {
       expect(result.error!.retryable, isFalse);
     });
 
+    test('adapts adjust_inventory payload to inventory.v1 and keeps balance entity', () async {
+      final invoker = _FakeInvoker((function, payload) async {
+        expect(function, 'rpc_adjust_inventory');
+        expect(payload, {
+          'schema_version': 'inventory.v1',
+          'idempotency_key': 'inventory-adjust:movement-1',
+          'warehouse_id': 'wh-1',
+          'variant_id': 'var-1',
+          'quantity_delta_minor': '-2',
+          'reason': 'Rotura',
+          'terminal_id': 'terminal-1',
+        });
+        return {
+          'accepted': true,
+          'duplicate': false,
+          'operation_id': 'op-inv',
+          'operation_type': 'adjust_inventory',
+          'entity_id': 'balance-1',
+          'idempotency_key': 'inventory-adjust:movement-1',
+          'remote_version': 4,
+        };
+      });
+      final transport = SupabaseSyncTransport(invoker: invoker);
+      final envelope = SyncEnvelope(
+        operationId: 'outbox-inv',
+        idempotencyKey: 'inventory-adjust:movement-1',
+        operationType: 'adjust_inventory',
+        entityId: 'balance-1',
+        organizationId: 'org-1',
+        terminalId: 'terminal-1',
+        baseVersion: 3,
+        payloadJson: jsonEncode({
+          'schema_version': 'inventory.v1',
+          'idempotency_key': 'inventory-adjust:movement-1',
+          'movement_id': 'movement-1',
+          'warehouse_id': 'wh-1',
+          'variant_id': 'var-1',
+          'terminal_id': 'terminal-1',
+          'quantity_delta_minor': '-2',
+          'quantity_delta': '-2',
+          'reason': 'Rotura',
+        }),
+      );
+
+      final result = await transport.send(envelope);
+
+      expect(result.receipt, isNotNull);
+      expect(result.receipt!.operationType, 'adjust_inventory');
+      expect(result.receipt!.entityId, 'balance-1');
+      expect(result.receipt!.remoteVersion, 4);
+      expect(invoker.calls, hasLength(1));
+    });
+
+    test('rejects invalid adjust_inventory payload before RPC call', () async {
+      final invoker = _FakeInvoker((function, payload) async => throw StateError('must not be called'));
+      final transport = SupabaseSyncTransport(invoker: invoker);
+      final result = await transport.send(SyncEnvelope(
+        operationId: 'outbox-inv-bad',
+        idempotencyKey: 'inventory-adjust:movement-2',
+        operationType: 'adjust_inventory',
+        entityId: 'balance-1',
+        organizationId: 'org-1',
+        terminalId: 'terminal-1',
+        baseVersion: 1,
+        payloadJson: jsonEncode({
+          'idempotency_key': 'inventory-adjust:movement-2',
+          'warehouse_id': 'wh-1',
+          'variant_id': 'var-1',
+          'quantity_delta_minor': '0',
+          'reason': 'x',
+        }),
+      ));
+      expect(result.error!.code, 'PAYLOAD_INVALID');
+      expect(invoker.calls, isEmpty);
+    });
     test('adapts close_cash_session payload to the cash.v1 RPC contract',
         () async {
       final invoker = _FakeInvoker((function, payload) async {
