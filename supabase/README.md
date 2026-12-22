@@ -16,11 +16,14 @@ migrations/
   20261213090200_0009_rpc_branch_checks.sql
   20261213090300_0010_internal_helpers.sql
   20261213090400_0011_privileges.sql
+  20261216090500_0012_inventory_conflict_guard.sql
+  20261221090000_0013_privilege_defaults.sql
+  20261221091000_0014_client_ids_correlation.sql
 sql_editor_all_migrations.sql  # script unificado para Supabase Dashboard
 rollback/                     # scripts .down.sql de 0007–0011 (último recurso)
 seed/demo.sql                 # datos sintéticos idempotentes para desarrollo
 tests/bootstrap.sql           # simula auth/esquemas para PostgreSQL local
-tests/backend.test.mjs        # 29 pruebas de integración y seguridad (oficial)
+tests/backend.test.mjs        # 30 pruebas de integración y seguridad (oficial)
 tests/backend.additional.test.mjs # 8 pruebas adicionales H1-H8 / autorización / integridad
 tests/package.json
 scripts/local-validate.mjs    # PostgreSQL 16 portable: init/start/stop/status/validate
@@ -28,12 +31,12 @@ staging/                      # herramientas de Staging (no ejecutadas en esta e
 functions/                    # reservado; el transporte usa RPC, no Edge Functions
 ```
 
-Para pegar las once migraciones de una vez en **Supabase Dashboard → SQL
-Editor**, abre [`sql_editor_all_migrations.sql`](sql_editor_all_migrations.sql)
-y copia su contenido completo. Úsalo solo una vez en un proyecto nuevo/vacío.
-Para una base ya migrada, aplica únicamente las versiones pendientes con Supabase
-CLI; el SQL Editor no registra versiones en el historial de migraciones de la
-CLI.
+El archivo histórico [`sql_editor_all_migrations.sql`](sql_editor_all_migrations.sql)
+reúne solo las migraciones 0001–0011. Para un proyecto nuevo con el esquema
+actual (0001–0014), aplica en orden los archivos de `migrations/` o usa
+`supabase/staging/apply-migration.mjs` en Staging autorizado. Para una base ya
+migrada, aplica únicamente las versiones pendientes con Supabase CLI; el SQL
+Editor no registra versiones en el historial de migraciones de la CLI.
 
 ## Verificación local
 
@@ -52,6 +55,9 @@ psql "$DATABASE_URL" -f migrations/20261213090100_0008_authz_helpers.sql
 psql "$DATABASE_URL" -f migrations/20261213090200_0009_rpc_branch_checks.sql
 psql "$DATABASE_URL" -f migrations/20261213090300_0010_internal_helpers.sql
 psql "$DATABASE_URL" -f migrations/20261213090400_0011_privileges.sql
+psql "$DATABASE_URL" -f migrations/20261216090500_0012_inventory_conflict_guard.sql
+psql "$DATABASE_URL" -f migrations/20261221090000_0013_privilege_defaults.sql
+psql "$DATABASE_URL" -f migrations/20261221091000_0014_client_ids_correlation.sql
 psql "$DATABASE_URL" -f seed/demo.sql
 
 cd tests && npm ci && DATABASE_URL="$DATABASE_URL" npm test

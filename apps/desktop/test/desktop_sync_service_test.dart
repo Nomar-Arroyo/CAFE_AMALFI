@@ -13,7 +13,8 @@ class _FakeInvoker implements RpcInvoker {
   final Future<Map<String, dynamic>> Function(
     String function,
     Map<String, dynamic> payload,
-  ) _handler;
+  )
+  _handler;
   int calls = 0;
 
   @override
@@ -29,17 +30,16 @@ class _FakeInvoker implements RpcInvoker {
 Map<String, dynamic> _receipt({
   String idempotencyKey = 'sale-key',
   String entityId = 'sale-1',
-}) =>
-    {
-      'accepted': true,
-      'duplicate': false,
-      'operation_id': 'op-1',
-      'operation_type': 'confirm_sale',
-      'entity_id': entityId,
-      'idempotency_key': idempotencyKey,
-      'remote_version': 1,
-      'applied_at': '2026-11-27T00:00:00Z',
-    };
+}) => {
+  'accepted': true,
+  'duplicate': false,
+  'operation_id': 'op-1',
+  'operation_type': 'confirm_sale',
+  'entity_id': entityId,
+  'idempotency_key': idempotencyKey,
+  'remote_version': 1,
+  'applied_at': '2026-11-27T00:00:00Z',
+};
 
 void main() {
   late Directory tempDir;
@@ -95,12 +95,11 @@ void main() {
     );
   }
 
-  Map<String, Object?> outboxRow(String id) =>
-      database.database.select(
-        'SELECT sync_status, next_attempt_at, last_error_code, '
-        'last_error_message FROM sync_outbox WHERE id = ?',
-        [id],
-      ).single;
+  Map<String, Object?> outboxRow(String id) => database.database.select(
+    'SELECT sync_status, next_attempt_at, last_error_code, '
+    'last_error_message FROM sync_outbox WHERE id = ?',
+    [id],
+  ).single;
 
   Future<DesktopSyncService> openService(RpcInvoker invoker) =>
       DesktopSyncService.open(
@@ -109,33 +108,80 @@ void main() {
         snapshotPath: snapshotPath,
       );
 
-  test('marks SYNCED only with a correlated receipt and persists the engine',
-      () async {
-    insertOutbox();
-    final invoker = _FakeInvoker((function, payload) async => _receipt());
-    final service = await openService(invoker);
+  test(
+    'marks SYNCED only with a correlated receipt and persists the engine',
+    () async {
+      insertOutbox();
+      final invoker = _FakeInvoker((function, payload) async => _receipt());
+      final service = await openService(invoker);
 
-    final summary = await service.synchronize();
+      final summary = await service.synchronize();
 
-    expect(summary.synced, 1);
-    expect(summary.errors, 0);
-    expect(summary.conflicts, 0);
-    expect(outboxRow('outbox-1')['sync_status'], 'SYNCED');
-    final receipt = database.database.select(
-      'SELECT operation_type, entity_id, remote_version, result_status '
-      'FROM sync_receipts WHERE idempotency_key = ?',
-      ['sale-key'],
-    ).single;
-    expect(receipt['operation_type'], 'confirm_sale');
-    expect(receipt['entity_id'], 'sale-1');
-    expect(receipt['remote_version'], 1);
-    expect(receipt['result_status'], 'accepted');
-    final snapshot =
-        jsonDecode(await File(snapshotPath).readAsString()) as Map;
-    expect(snapshot['version'], 1);
-    expect((snapshot['receipts'] as List), hasLength(1));
-    expect(invoker.calls, 1);
-  });
+      expect(summary.synced, 1);
+      expect(summary.errors, 0);
+      expect(summary.conflicts, 0);
+      expect(outboxRow('outbox-1')['sync_status'], 'SYNCED');
+      final receipt = database.database.select(
+        'SELECT operation_type, entity_id, remote_version, result_status '
+        'FROM sync_receipts WHERE idempotency_key = ?',
+        ['sale-key'],
+      ).single;
+      expect(receipt['operation_type'], 'confirm_sale');
+      expect(receipt['entity_id'], 'sale-1');
+      expect(receipt['remote_version'], 1);
+      expect(receipt['result_status'], 'accepted');
+      final snapshot =
+          jsonDecode(await File(snapshotPath).readAsString()) as Map;
+      expect(snapshot['version'], 1);
+      expect((snapshot['receipts'] as List), hasLength(1));
+      expect(invoker.calls, 1);
+    },
+  );
+
+  test(
+    'marks a client-id operation SYNCED only after a correlated receipt',
+    () async {
+      insertOutbox(
+        operationType: 'open_cash_session',
+        entityId: 'cash-1',
+        idempotencyKey: 'open-cash:cash-1',
+        payload: {
+          'cash_session_id': 'cash-1',
+          'cash_register_id': 'register-1',
+          'opening_usd_minor': '10000',
+        },
+      );
+      final invoker = _FakeInvoker((function, payload) async {
+        expect(function, 'rpc_open_cash_session');
+        expect(payload['cash_session_id'], 'cash-1');
+        expect(payload['opening_minor'], {'usd_minor': '10000'});
+        return {
+          'accepted': true,
+          'duplicate': false,
+          'operation_id': 'op-cash',
+          'operation_type': 'open_cash_session',
+          'entity_id': 'cash-1',
+          'idempotency_key': 'open-cash:cash-1',
+          'remote_version': 1,
+        };
+      });
+      final service = await openService(invoker);
+
+      final summary = await service.synchronize();
+
+      expect(summary.synced, 1);
+      expect(summary.errors, 0);
+      expect(outboxRow('outbox-1')['sync_status'], 'SYNCED');
+      final receipt = database.database.select(
+        'SELECT operation_type, entity_id FROM sync_receipts '
+        'WHERE idempotency_key = ?',
+        ['open-cash:cash-1'],
+      ).single;
+      expect(receipt['operation_type'], 'open_cash_session');
+      expect(receipt['entity_id'], 'cash-1');
+      expect(invoker.calls, 1);
+    },
+  );
 
   test('retains commercial conflicts without retrying them', () async {
     insertOutbox();
@@ -193,10 +239,10 @@ void main() {
 
   test('keeps unsupported operations untouched and terminal', () async {
     insertOutbox(
-      operationType: 'open_cash_session',
-      entityId: 'cash-1',
-      idempotencyKey: 'cash-key',
-      payload: {'cash_session_id': 'cash-1'},
+      operationType: 'configure_local_workspace',
+      entityId: 'terminal-1',
+      idempotencyKey: 'workspace-key',
+      payload: {'terminal_id': 'terminal-1'},
     );
     final invoker = _FakeInvoker(
       (function, payload) async => throw StateError('must not be sent'),
@@ -216,25 +262,27 @@ void main() {
     expect(second.processed, 0);
   });
 
-  test('reuses a persisted receipt after a restart without resending',
-      () async {
-    insertOutbox();
-    final invoker = _FakeInvoker((function, payload) async => _receipt());
-    final first = await openService(invoker);
-    expect((await first.synchronize()).synced, 1);
-    expect(invoker.calls, 1);
+  test(
+    'reuses a persisted receipt after a restart without resending',
+    () async {
+      insertOutbox();
+      final invoker = _FakeInvoker((function, payload) async => _receipt());
+      final first = await openService(invoker);
+      expect((await first.synchronize()).synced, 1);
+      expect(invoker.calls, 1);
 
-    database.database.execute(
-      "UPDATE sync_outbox SET sync_status = 'PENDING' WHERE id = 'outbox-1'",
-    );
+      database.database.execute(
+        "UPDATE sync_outbox SET sync_status = 'PENDING' WHERE id = 'outbox-1'",
+      );
 
-    final restarted = await openService(invoker);
-    final summary = await restarted.synchronize();
+      final restarted = await openService(invoker);
+      final summary = await restarted.synchronize();
 
-    expect(summary.synced, 1);
-    expect(invoker.calls, 1);
-    expect(outboxRow('outbox-1')['sync_status'], 'SYNCED');
-  });
+      expect(summary.synced, 1);
+      expect(invoker.calls, 1);
+      expect(outboxRow('outbox-1')['sync_status'], 'SYNCED');
+    },
+  );
 
   test('quarantines a corrupt snapshot instead of deleting it', () async {
     await File(snapshotPath).writeAsString('{not-json');

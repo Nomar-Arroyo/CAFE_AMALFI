@@ -1,5 +1,5 @@
 // Pruebas adicionales de regresión y seguridad (H1-H8 y defectos secundarios).
-// Requisitos: bootstrap.sql + migraciones 0001-0011 + seed/demo.sql aplicados.
+// Requisitos: bootstrap.sql + migraciones 0001-0014 + seed/demo.sql aplicados.
 // Cada prueba abre una transacción y hace rollback, igual que la suite oficial.
 
 import test from 'node:test';

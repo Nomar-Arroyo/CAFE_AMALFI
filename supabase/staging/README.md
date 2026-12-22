@@ -56,7 +56,7 @@ supabase db push --db-url $env:DATABASE_URL
 node ..\staging\apply-staging.mjs ../seed/demo.sql 01_roles_readonly.sql
 
 # 4. Pruebas de backend: requieren la base SIN datos transaccionales
-npm test                               # 29 pruebas oficiales (backend.test.mjs)
+npm test                               # 30 pruebas oficiales (backend.test.mjs)
 node --test backend.additional.test.mjs # 8 pruebas adicionales H1-H8
 node ..\staging\audit-privileges.mjs   # auditoría preventiva de privilegios (solo lectura)
 
@@ -69,9 +69,25 @@ node ..\staging\verify-dashboard.mjs   # contrato de dashboard
 `apply-staging.mjs` es idempotente: se puede volver a ejecutar sin duplicar
 datos ni usuarios.
 
+### Aplicar una migración nueva sin CLI
+
+Para una migración numerada pendiente (por ejemplo tras `0014`) que deba
+registrarse en `supabase_migrations.schema_migrations` dentro de la misma
+transacción, existe una alternativa solo-Staging:
+
+```powershell
+$env:STAGING_ENV_FILE = '<ruta al env de Staging>'
+node supabase/staging/apply-migration.mjs supabase/migrations/<version>_<nombre>.sql
+```
+
+La herramienta exige un archivo dentro de `supabase/migrations/`, una versión
+estrictamente posterior a la última registrada, rechaza reaplicar, valida el
+destino con las mismas guardas de `lib/staging-env.mjs` y usa TLS estricto. No
+modifica migraciones ya aplicadas ni imprime la cadena de conexión.
+
 ### Fases y reset
 
-Las 29 pruebas oficiales (y las 8 adicionales) asumen una base **sin** ventas,
+Las 30 pruebas oficiales (y las 8 adicionales) asumen una base **sin** ventas,
 caja, comandas ni movimientos sembrados (esperan conteos en 0). Por eso hay dos
 fases:
 
@@ -129,7 +145,7 @@ funcional; hoy el contrato es explícitamente UTC.
 
 ## Pruebas cubiertas
 
-- `supabase/tests/backend.test.mjs`: **29** pruebas SQL/RLS/RPC (suite oficial).
+- `supabase/tests/backend.test.mjs`: **30** pruebas SQL/RLS/RPC (suite oficial).
 - `supabase/tests/backend.additional.test.mjs`: **8** pruebas adicionales de
   autorización, RPC, seguridad, integridad y cierre de H1–H8.
 - `verify-api.mjs`: login, perfil, roles/permisos, lecturas RLS, aislamiento,
@@ -169,7 +185,7 @@ node supabase/scripts/local-validate.mjs validate
 ```
 
 El script exige PostgreSQL 16.16, el rol local `postgres` (H5), crea una base
-nueva, aplica `bootstrap.sql` + migraciones 0001–0011 + `seed/demo.sql`, ejecuta
+nueva, aplica `bootstrap.sql` + migraciones 0001–0014 + `seed/demo.sql`, ejecuta
 ambas suites y guarda hashes SHA-256, inspección de esquema y logs en
 `docs/evidence/local-validation-<timestamp>/`. No imprime contraseñas ni toca
 Supabase.

@@ -21,16 +21,10 @@ void main() {
     'configure_local_workspace',
     'create_local_product',
     'record_cash_movement',
-    'open_cash_session',
-    'adjust_inventory',
     'upsert_dining_table',
-    'open_dining_session',
-    'add_dining_session_item',
     'remove_dining_session_item',
     'generate_local_precuenta',
     'close_empty_dining_session',
-    'send_production_order',
-    'update_production_order',
   ];
   for (final operation in unsupported) {
     test('$operation never becomes a fabricated remote success', () async {

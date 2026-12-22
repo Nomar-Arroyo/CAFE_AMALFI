@@ -2,6 +2,15 @@
 
 Fecha: 16 de diciembre de 2026. Veredicto vigente: **NO PREPARADO**.
 
+> **Actualización 22 de diciembre de 2026:** esta auditoría base se conserva
+> como evidencia histórica del 16 de diciembre. El cierre técnico posterior
+> (migraciones 0013 y 0014 aplicadas en Staging, 30/30 oficiales + 8/8
+> adicionales, auditoría Staging 10 PASS / 1 WARN / 0 FAIL, 8 operaciones
+> Outbox correlacionadas y bloqueos B3/B5–B8) se detalla en
+> [ESTADO_MAESTRO_PROYECTO.md](ESTADO_MAESTRO_PROYECTO.md) §1.1–1.2 y
+> [SYNC_PROTOCOL.md](SYNC_PROTOCOL.md). El veredicto vigente sigue siendo
+> **NO PREPARADO**.
+
 Este informe distingue correcciones locales verificadas, evidencia histórica y pruebas reales pendientes. No habilita operación comercial ni declara preparación para Producción.
 
 ## A. Estado inicial

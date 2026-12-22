@@ -13,7 +13,8 @@ class _FakeInvoker implements RpcInvoker {
   final Future<Map<String, dynamic>> Function(
     String function,
     Map<String, dynamic> payload,
-  ) _handler;
+  )
+  _handler;
   final List<({String function, Map<String, dynamic> payload})> calls = [];
 
   @override
@@ -32,7 +33,8 @@ SyncEnvelope _saleEnvelope({
   String entityId = 'sale-1',
   Map<String, dynamic>? payload,
 }) {
-  final body = payload ??
+  final body =
+      payload ??
       {
         'schema_version': 'sale.v1',
         'idempotency_key': idempotencyKey,
@@ -53,24 +55,23 @@ SyncEnvelope _saleEnvelope({
 Map<String, dynamic> _acceptedReceipt({
   String idempotencyKey = 'sale-key',
   String entityId = 'sale-1',
-}) =>
-    {
-      'accepted': true,
-      'duplicate': false,
-      'operation_id': 'op-1',
-      'operation_type': 'confirm_sale',
-      'entity_id': entityId,
-      'idempotency_key': idempotencyKey,
-      'remote_version': 1,
-      'applied_at': '2026-11-27T00:00:00Z',
-    };
+}) => {
+  'accepted': true,
+  'duplicate': false,
+  'operation_id': 'op-1',
+  'operation_type': 'confirm_sale',
+  'entity_id': entityId,
+  'idempotency_key': idempotencyKey,
+  'remote_version': 1,
+  'applied_at': '2026-11-27T00:00:00Z',
+};
 
 void main() {
   group('SupabaseConfig', () {
     test('normalises trailing slashes and the default HTTPS port', () {
       final config = SupabaseConfig(
         url: 'https://qkvwvaykkblpgzabvtkx.supabase.co:443/',
-        anonKey: 'public-anon-key',
+        anonKey: 'sb_publishable_synthetic',
         environment: SupabaseEnvironment.staging,
       );
       expect(
@@ -134,10 +135,9 @@ void main() {
         await request.response.close();
       });
 
-      final response = await invoker.invoke(
-        'rpc_confirm_sale',
-        {'idempotency_key': 'sale-key'},
-      );
+      final response = await invoker.invoke('rpc_confirm_sale', {
+        'idempotency_key': 'sale-key',
+      });
 
       expect(response['accepted'], isTrue);
       expect(requests.single.method, 'POST');
@@ -234,7 +234,7 @@ void main() {
     test('production transport is built from a validated config', () {
       final config = SupabaseConfig(
         url: 'https://qkvwvaykkblpgzabvtkx.supabase.co',
-        anonKey: 'anon-key',
+        anonKey: 'sb_publishable_synthetic',
         environment: SupabaseEnvironment.staging,
       );
       final production = SupabaseRpcInvoker.fromConfig(
@@ -338,18 +338,12 @@ void main() {
         return result.conflict!.type;
       }
 
-      expect(
-        await typeFor('INSUFFICIENT_STOCK'),
-        ConflictType.stockMismatch,
-      );
+      expect(await typeFor('INSUFFICIENT_STOCK'), ConflictType.stockMismatch);
       expect(
         await typeFor('CASH_SESSION_INVALID'),
         ConflictType.closedCashSession,
       );
-      expect(
-        await typeFor('TERMINAL_INVALID'),
-        ConflictType.revokedTerminal,
-      );
+      expect(await typeFor('TERMINAL_INVALID'), ConflictType.revokedTerminal);
     });
 
     test('does not send operations without a published RPC contract', () async {
@@ -359,7 +353,7 @@ void main() {
       final transport = SupabaseSyncTransport(invoker: invoker);
 
       final result = await transport.send(
-        _saleEnvelope(operationType: 'open_cash_session'),
+        _saleEnvelope(operationType: 'configure_local_workspace'),
       );
 
       expect(invoker.calls, isEmpty);
@@ -422,104 +416,117 @@ void main() {
     });
 
     test('rejects invalid adjust_inventory payload before RPC call', () async {
-      final invoker = _FakeInvoker((function, payload) async => throw StateError('must not be called'));
-      final transport = SupabaseSyncTransport(invoker: invoker);
-      final result = await transport.send(SyncEnvelope(
-        operationId: 'outbox-inv-bad',
-        idempotencyKey: 'inventory-adjust:movement-2',
-        operationType: 'adjust_inventory',
-        entityId: 'balance-1',
-        organizationId: 'org-1',
-        terminalId: 'terminal-1',
-        baseVersion: 1,
-        payloadJson: jsonEncode({
-          'idempotency_key': 'inventory-adjust:movement-2',
-          'warehouse_id': 'wh-1',
-          'variant_id': 'var-1',
-          'quantity_delta_minor': '0',
-          'reason': 'x',
-        }),
-      ));
-      expect(result.error!.code, 'PAYLOAD_INVALID');
-      expect(invoker.calls, isEmpty);
-    });
-    test('adapts close_cash_session payload to the cash.v1 RPC contract',
-        () async {
-      final invoker = _FakeInvoker((function, payload) async {
-        expect(function, 'rpc_close_cash_session');
-        expect(payload, {
-          'schema_version': 'cash.v1',
-          'idempotency_key': 'close-cash:session-1',
-          'cash_session_id': 'session-1',
-          'closing_minor': {'usd_minor': '1200'},
-        });
-        return {
-          'accepted': true,
-          'duplicate': false,
-          'operation_id': 'op-close',
-          'operation_type': 'close_cash_session',
-          'entity_id': 'session-1',
-          'idempotency_key': 'close-cash:session-1',
-          'remote_version': 1,
-        };
-      });
-      final transport = SupabaseSyncTransport(invoker: invoker);
-      final envelope = SyncEnvelope(
-        operationId: 'outbox-close',
-        idempotencyKey: 'close-cash:session-1',
-        operationType: 'close_cash_session',
-        entityId: 'session-1',
-        organizationId: 'org-1',
-        terminalId: 'terminal-1',
-        baseVersion: 2,
-        payloadJson: jsonEncode({
-          'cash_session_id': 'session-1',
-          'expected_usd_minor': '1000',
-          'counted_usd_minor': '1200',
-          'difference_usd_minor': '200',
-        }),
-      );
-
-      final result = await transport.send(envelope);
-
-      expect(result.receipt, isNotNull);
-      expect(result.receipt!.entityId, 'session-1');
-      expect(result.receipt!.operationType, 'close_cash_session');
-      expect(result.receipt!.idempotencyKey, 'close-cash:session-1');
-      expect(result.receipt!.remoteVersion, 1);
-      expect(invoker.calls, hasLength(1));
-    });
-
-    test('rejects close_cash_session payloads with mismatched session or amount',
-        () async {
       final invoker = _FakeInvoker(
         (function, payload) async => throw StateError('must not be called'),
       );
       final transport = SupabaseSyncTransport(invoker: invoker);
-      SyncEnvelope closeEnvelope(Map<String, dynamic> payload) => SyncEnvelope(
-            operationId: 'outbox-close',
-            idempotencyKey: 'close-cash:session-1',
-            operationType: 'close_cash_session',
-            entityId: 'session-1',
-            organizationId: 'org-1',
-            terminalId: 'terminal-1',
-            baseVersion: 2,
-            payloadJson: jsonEncode(payload),
-          );
-
-      final wrongSession = await transport.send(closeEnvelope({
-        'cash_session_id': 'other-session',
-        'counted_usd_minor': '1200',
-      }));
-      expect(wrongSession.error!.code, 'PAYLOAD_MISMATCH');
-
-      final badAmount = await transport.send(closeEnvelope({
-        'cash_session_id': 'session-1',
-        'counted_usd_minor': 'not-a-number',
-      }));
-      expect(badAmount.error!.code, 'PAYLOAD_INVALID');
+      final result = await transport.send(
+        SyncEnvelope(
+          operationId: 'outbox-inv-bad',
+          idempotencyKey: 'inventory-adjust:movement-2',
+          operationType: 'adjust_inventory',
+          entityId: 'balance-1',
+          organizationId: 'org-1',
+          terminalId: 'terminal-1',
+          baseVersion: 1,
+          payloadJson: jsonEncode({
+            'idempotency_key': 'inventory-adjust:movement-2',
+            'warehouse_id': 'wh-1',
+            'variant_id': 'var-1',
+            'quantity_delta_minor': '0',
+            'reason': 'x',
+          }),
+        ),
+      );
+      expect(result.error!.code, 'PAYLOAD_INVALID');
       expect(invoker.calls, isEmpty);
     });
+    test(
+      'adapts close_cash_session payload to the cash.v1 RPC contract',
+      () async {
+        final invoker = _FakeInvoker((function, payload) async {
+          expect(function, 'rpc_close_cash_session');
+          expect(payload, {
+            'schema_version': 'cash.v1',
+            'idempotency_key': 'close-cash:session-1',
+            'cash_session_id': 'session-1',
+            'closing_minor': {'usd_minor': '1200'},
+          });
+          return {
+            'accepted': true,
+            'duplicate': false,
+            'operation_id': 'op-close',
+            'operation_type': 'close_cash_session',
+            'entity_id': 'session-1',
+            'idempotency_key': 'close-cash:session-1',
+            'remote_version': 1,
+          };
+        });
+        final transport = SupabaseSyncTransport(invoker: invoker);
+        final envelope = SyncEnvelope(
+          operationId: 'outbox-close',
+          idempotencyKey: 'close-cash:session-1',
+          operationType: 'close_cash_session',
+          entityId: 'session-1',
+          organizationId: 'org-1',
+          terminalId: 'terminal-1',
+          baseVersion: 2,
+          payloadJson: jsonEncode({
+            'cash_session_id': 'session-1',
+            'expected_usd_minor': '1000',
+            'counted_usd_minor': '1200',
+            'difference_usd_minor': '200',
+          }),
+        );
+
+        final result = await transport.send(envelope);
+
+        expect(result.receipt, isNotNull);
+        expect(result.receipt!.entityId, 'session-1');
+        expect(result.receipt!.operationType, 'close_cash_session');
+        expect(result.receipt!.idempotencyKey, 'close-cash:session-1');
+        expect(result.receipt!.remoteVersion, 1);
+        expect(invoker.calls, hasLength(1));
+      },
+    );
+
+    test(
+      'rejects close_cash_session payloads with mismatched session or amount',
+      () async {
+        final invoker = _FakeInvoker(
+          (function, payload) async => throw StateError('must not be called'),
+        );
+        final transport = SupabaseSyncTransport(invoker: invoker);
+        SyncEnvelope closeEnvelope(Map<String, dynamic> payload) =>
+            SyncEnvelope(
+              operationId: 'outbox-close',
+              idempotencyKey: 'close-cash:session-1',
+              operationType: 'close_cash_session',
+              entityId: 'session-1',
+              organizationId: 'org-1',
+              terminalId: 'terminal-1',
+              baseVersion: 2,
+              payloadJson: jsonEncode(payload),
+            );
+
+        final wrongSession = await transport.send(
+          closeEnvelope({
+            'cash_session_id': 'other-session',
+            'counted_usd_minor': '1200',
+          }),
+        );
+        expect(wrongSession.error!.code, 'PAYLOAD_MISMATCH');
+
+        final badAmount = await transport.send(
+          closeEnvelope({
+            'cash_session_id': 'session-1',
+            'counted_usd_minor': 'not-a-number',
+          }),
+        );
+        expect(badAmount.error!.code, 'PAYLOAD_INVALID');
+        expect(invoker.calls, isEmpty);
+      },
+    );
 
     test('rejects a receipt without operation or entity', () async {
       final invoker = _FakeInvoker(
@@ -539,34 +546,390 @@ void main() {
       expect(result.error!.retryable, isFalse);
     });
 
-    test('rejects a payload whose key or sale does not match the outbox',
-        () async {
-      final invoker = _FakeInvoker(
-        (function, payload) async => _acceptedReceipt(),
-      );
-      final transport = SupabaseSyncTransport(invoker: invoker);
+    test(
+      'rejects a payload whose key or sale does not match the outbox',
+      () async {
+        final invoker = _FakeInvoker(
+          (function, payload) async => _acceptedReceipt(),
+        );
+        final transport = SupabaseSyncTransport(invoker: invoker);
 
-      final wrongKey = await transport.send(
-        _saleEnvelope(
-          payload: {
-            'idempotency_key': 'another-key',
-            'sale': {'id': 'sale-1'},
-          },
-        ),
-      );
-      expect(wrongKey.error!.code, 'PAYLOAD_MISMATCH');
+        final wrongKey = await transport.send(
+          _saleEnvelope(
+            payload: {
+              'idempotency_key': 'another-key',
+              'sale': {'id': 'sale-1'},
+            },
+          ),
+        );
+        expect(wrongKey.error!.code, 'PAYLOAD_MISMATCH');
 
-      final wrongSale = await transport.send(
-        _saleEnvelope(
-          payload: {
-            'idempotency_key': 'sale-key',
-            'sale': {'id': 'another-sale'},
-          },
-        ),
-      );
-      expect(wrongSale.error!.code, 'PAYLOAD_MISMATCH');
-      expect(invoker.calls, isEmpty);
-    });
+        final wrongSale = await transport.send(
+          _saleEnvelope(
+            payload: {
+              'idempotency_key': 'sale-key',
+              'sale': {'id': 'another-sale'},
+            },
+          ),
+        );
+        expect(wrongSale.error!.code, 'PAYLOAD_MISMATCH');
+        expect(invoker.calls, isEmpty);
+      },
+    );
+
+    test(
+      'adapts open_cash_session to cash.v1 with the client session id',
+      () async {
+        final invoker = _FakeInvoker((function, payload) async {
+          expect(function, 'rpc_open_cash_session');
+          expect(payload, {
+            'schema_version': 'cash.v1',
+            'idempotency_key': 'open-cash:session-1',
+            'cash_session_id': 'session-1',
+            'cash_register_id': 'register-1',
+            'terminal_id': 'terminal-1',
+            'opening_minor': {'usd_minor': '10000'},
+          });
+          return {
+            'accepted': true,
+            'duplicate': false,
+            'operation_id': 'op-open-cash',
+            'operation_type': 'open_cash_session',
+            'entity_id': 'session-1',
+            'idempotency_key': 'open-cash:session-1',
+            'remote_version': 1,
+          };
+        });
+        final transport = SupabaseSyncTransport(invoker: invoker);
+        final result = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-open-cash',
+            idempotencyKey: 'open-cash:session-1',
+            operationType: 'open_cash_session',
+            entityId: 'session-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({
+              'cash_session_id': 'session-1',
+              'cash_register_id': 'register-1',
+              'opening_usd_minor': '10000',
+            }),
+          ),
+        );
+
+        expect(result.receipt, isNotNull);
+        expect(result.receipt!.entityId, 'session-1');
+        expect(result.receipt!.operationType, 'open_cash_session');
+        expect(invoker.calls, hasLength(1));
+      },
+    );
+
+    test(
+      'adapts open_dining_session to dining.v1 with the client session id',
+      () async {
+        final invoker = _FakeInvoker((function, payload) async {
+          expect(function, 'rpc_open_dining_session');
+          expect(payload, {
+            'schema_version': 'dining.v1',
+            'idempotency_key': 'dining-session:open:session-1',
+            'dining_session_id': 'session-1',
+            'dining_table_id': 'table-1',
+            'terminal_id': 'terminal-1',
+          });
+          return {
+            'accepted': true,
+            'duplicate': false,
+            'operation_id': 'op-open-dining',
+            'operation_type': 'open_dining_session',
+            'entity_id': 'session-1',
+            'idempotency_key': 'dining-session:open:session-1',
+            'remote_version': 1,
+          };
+        });
+        final transport = SupabaseSyncTransport(invoker: invoker);
+        final result = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-open-dining',
+            idempotencyKey: 'dining-session:open:session-1',
+            operationType: 'open_dining_session',
+            entityId: 'session-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({
+              'id': 'session-1',
+              'dining_table_id': 'table-1',
+            }),
+          ),
+        );
+
+        expect(result.receipt, isNotNull);
+        expect(result.receipt!.entityId, 'session-1');
+        expect(result.receipt!.operationType, 'open_dining_session');
+      },
+    );
+
+    test(
+      'adapts add_dining_session_item and normalizes the remote alias',
+      () async {
+        final invoker = _FakeInvoker((function, payload) async {
+          expect(function, 'rpc_add_dining_item');
+          expect(payload, {
+            'schema_version': 'dining.v1',
+            'idempotency_key': 'dining-item:add:item-1',
+            'dining_session_item_id': 'item-1',
+            'dining_session_id': 'dining-1',
+            'variant_id': 'variant-1',
+            'quantity': '2',
+          });
+          return {
+            'accepted': true,
+            'duplicate': false,
+            'operation_id': 'op-add-item',
+            'operation_type': 'add_dining_item',
+            'entity_id': 'item-1',
+            'idempotency_key': 'dining-item:add:item-1',
+            'remote_version': 1,
+          };
+        });
+        final transport = SupabaseSyncTransport(invoker: invoker);
+        final result = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-add-item',
+            idempotencyKey: 'dining-item:add:item-1',
+            operationType: 'add_dining_session_item',
+            entityId: 'item-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({
+              'id': 'item-1',
+              'dining_session_id': 'dining-1',
+              'variant_id': 'variant-1',
+              'quantity': '2',
+            }),
+          ),
+        );
+
+        expect(result.receipt, isNotNull);
+        expect(result.receipt!.entityId, 'item-1');
+        expect(result.receipt!.operationType, 'add_dining_session_item');
+      },
+    );
+
+    test(
+      'adapts send_production_order and normalizes the remote alias',
+      () async {
+        final invoker = _FakeInvoker((function, payload) async {
+          expect(function, 'rpc_send_production');
+          expect(payload, {
+            'schema_version': 'production.v1',
+            'idempotency_key': 'production-order:send:order-1',
+            'production_order_id': 'order-1',
+            'dining_session_id': 'dining-1',
+            'station': 'KITCHEN',
+          });
+          return {
+            'accepted': true,
+            'duplicate': false,
+            'operation_id': 'op-send',
+            'operation_type': 'send_production',
+            'entity_id': 'order-1',
+            'idempotency_key': 'production-order:send:order-1',
+            'remote_version': 1,
+          };
+        });
+        final transport = SupabaseSyncTransport(invoker: invoker);
+        final result = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-send',
+            idempotencyKey: 'production-order:send:order-1',
+            operationType: 'send_production_order',
+            entityId: 'order-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({
+              'id': 'order-1',
+              'dining_session_id': 'dining-1',
+              'station': 'KITCHEN',
+              'item_ids': ['item-1'],
+            }),
+          ),
+        );
+
+        expect(result.receipt, isNotNull);
+        expect(result.receipt!.entityId, 'order-1');
+        expect(result.receipt!.operationType, 'send_production_order');
+      },
+    );
+
+    test(
+      'adapts update_production_order and normalizes the remote alias',
+      () async {
+        final invoker = _FakeInvoker((function, payload) async {
+          expect(function, 'rpc_update_production_status');
+          expect(payload, {
+            'schema_version': 'production.v1',
+            'idempotency_key': 'production-order:status:order-1:PREPARING',
+            'production_order_id': 'order-1',
+            'status': 'PREPARING',
+          });
+          return {
+            'accepted': true,
+            'duplicate': false,
+            'operation_id': 'op-update-prod',
+            'operation_type': 'update_production_status',
+            'entity_id': 'order-1',
+            'idempotency_key': 'production-order:status:order-1:PREPARING',
+            'remote_version': 1,
+          };
+        });
+        final transport = SupabaseSyncTransport(invoker: invoker);
+        final result = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-update-prod',
+            idempotencyKey: 'production-order:status:order-1:PREPARING',
+            operationType: 'update_production_order',
+            entityId: 'order-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({'id': 'order-1', 'status': 'preparing'}),
+          ),
+        );
+
+        expect(result.receipt, isNotNull);
+        expect(result.receipt!.entityId, 'order-1');
+        expect(result.receipt!.operationType, 'update_production_order');
+      },
+    );
+
+    test(
+      'rejects client-id adapter mismatches and foreign receipt types',
+      () async {
+        final invoker = _FakeInvoker(
+          (function, payload) async => throw StateError('must not be called'),
+        );
+        final transport = SupabaseSyncTransport(invoker: invoker);
+
+        final wrongCash = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-open-cash',
+            idempotencyKey: 'open-cash:session-1',
+            operationType: 'open_cash_session',
+            entityId: 'session-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({
+              'cash_session_id': 'other-session',
+              'cash_register_id': 'register-1',
+              'opening_usd_minor': '10000',
+            }),
+          ),
+        );
+        expect(wrongCash.error!.code, 'PAYLOAD_MISMATCH');
+
+        final badDining = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-open-dining',
+            idempotencyKey: 'dining-session:open:session-1',
+            operationType: 'open_dining_session',
+            entityId: 'session-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({'id': 'session-1', 'dining_table_id': ''}),
+          ),
+        );
+        expect(badDining.error!.code, 'PAYLOAD_INVALID');
+
+        final badItem = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-add-item',
+            idempotencyKey: 'dining-item:add:item-1',
+            operationType: 'add_dining_session_item',
+            entityId: 'item-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({
+              'id': 'other-item',
+              'dining_session_id': 'dining-1',
+              'variant_id': 'variant-1',
+              'quantity': '2',
+            }),
+          ),
+        );
+        expect(badItem.error!.code, 'PAYLOAD_MISMATCH');
+
+        final badProduction = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-send',
+            idempotencyKey: 'production-order:send:order-1',
+            operationType: 'send_production_order',
+            entityId: 'order-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({
+              'id': 'order-1',
+              'dining_session_id': 'dining-1',
+              'station': 'UNKNOWN',
+            }),
+          ),
+        );
+        expect(badProduction.error!.code, 'PAYLOAD_INVALID');
+
+        final badStatus = await transport.send(
+          SyncEnvelope(
+            operationId: 'outbox-update-prod',
+            idempotencyKey: 'production-order:status:order-1:PREPARING',
+            operationType: 'update_production_order',
+            entityId: 'order-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({'id': 'order-1', 'status': 'UNKNOWN'}),
+          ),
+        );
+        expect(badStatus.error!.code, 'PAYLOAD_INVALID');
+
+        final foreignReceipt = SupabaseSyncTransport(
+          invoker: _FakeInvoker(
+            (function, payload) async => {
+              'accepted': true,
+              'operation_id': 'op-send',
+              'operation_type': 'confirm_sale',
+              'entity_id': 'order-1',
+              'idempotency_key': 'production-order:send:order-1',
+              'remote_version': 1,
+            },
+          ),
+        );
+        final foreignResult = await foreignReceipt.send(
+          SyncEnvelope(
+            operationId: 'outbox-send',
+            idempotencyKey: 'production-order:send:order-1',
+            operationType: 'send_production_order',
+            entityId: 'order-1',
+            organizationId: 'org-1',
+            terminalId: 'terminal-1',
+            baseVersion: 1,
+            payloadJson: jsonEncode({
+              'id': 'order-1',
+              'dining_session_id': 'dining-1',
+              'station': 'KITCHEN',
+            }),
+          ),
+        );
+        expect(foreignResult.receipt, isNull);
+        expect(foreignResult.error!.code, 'RECEIPT_INVALID');
+        expect(invoker.calls, isEmpty);
+      },
+    );
 
     test('propagates RPC errors with their retry decision', () async {
       final transport = SupabaseSyncTransport(

@@ -1,5 +1,5 @@
 // Pruebas de integración del backend sobre PostgreSQL real.
-// Requisitos: bootstrap.sql + migraciones 0001-0011 + seed/demo.sql aplicados.
+// Requisitos: bootstrap.sql + migraciones 0001-0014 + seed/demo.sql aplicados.
 // Conexión: DATABASE_URL (por defecto postgres://postgres:postgres@127.0.0.1:5432/amalfi).
 // Cada prueba abre una transacción, actúa con roles anon/authenticated y hace
 // rollback, de modo que la suite es repetible sobre la misma base.
@@ -1443,6 +1443,195 @@ test('estación autorizada envía y avanza su comanda; el replay es idempotente'
     assert.deepEqual(
       stations.rows.map((row) => row.station).sort(),
       ['BAR', 'KITCHEN'],
+    );
+  });
+});
+
+test('IDs de cliente correlacionan recibos y chocan de forma controlada', async () => {
+  await withTx(async () => {
+    await asUser(ADMIN_A);
+    const terminal = await registerTerminal();
+
+    const cashSessionId = randomUUID();
+    const cashKey = key('cash-client');
+    const cash = await rpc('rpc_open_cash_session', {
+      schema_version: 'cash.v1',
+      cash_register_id: REGISTER_A1,
+      terminal_id: terminal.entity_id,
+      cash_session_id: cashSessionId,
+      opening_minor: { usd_minor: '10000' },
+      idempotency_key: cashKey,
+    });
+    assert.equal(cash.accepted, true);
+    assert.equal(cash.entity_id, cashSessionId);
+    assert.equal(
+      await scalar('select id::text from public.cash_sessions where id = $1', [
+        cashSessionId,
+      ]),
+      cashSessionId,
+    );
+
+    const cashReplay = await rpc('rpc_open_cash_session', {
+      schema_version: 'cash.v1',
+      cash_register_id: REGISTER_A1,
+      terminal_id: terminal.entity_id,
+      cash_session_id: cashSessionId,
+      opening_minor: { usd_minor: '10000' },
+      idempotency_key: cashKey,
+    });
+    assert.equal(cashReplay.duplicate, true);
+    assert.equal(cashReplay.entity_id, cashSessionId);
+
+    const closedCash = await rpc('rpc_close_cash_session', {
+      schema_version: 'cash.v1',
+      cash_session_id: cashSessionId,
+      closing_minor: { usd_minor: '10000' },
+      idempotency_key: key('cash-client-close'),
+    });
+    assert.equal(closedCash.accepted, true);
+
+    const duplicateCash = await rpc('rpc_open_cash_session', {
+      schema_version: 'cash.v1',
+      cash_register_id: REGISTER_A1,
+      terminal_id: terminal.entity_id,
+      cash_session_id: cashSessionId,
+      opening_minor: { usd_minor: '10000' },
+      idempotency_key: key('cash-client-dup'),
+    });
+    assert.equal(duplicateCash.accepted, false);
+    assert.equal(duplicateCash.code, 'CASH_SESSION_ID_CONFLICT');
+
+    const diningSessionId = randomUUID();
+    const dining = await rpc('rpc_open_dining_session', {
+      schema_version: 'dining.v1',
+      dining_table_id: TABLE_2,
+      terminal_id: terminal.entity_id,
+      dining_session_id: diningSessionId,
+      idempotency_key: key('dining-client'),
+    });
+    assert.equal(dining.accepted, true);
+    assert.equal(dining.entity_id, diningSessionId);
+    assert.equal(
+      await scalar(
+        'select dining_table_id::text from public.dining_sessions where id = $1',
+        [diningSessionId],
+      ),
+      TABLE_2,
+    );
+
+    const duplicateDining = await rpc('rpc_open_dining_session', {
+      schema_version: 'dining.v1',
+      dining_table_id: TABLE_1,
+      terminal_id: terminal.entity_id,
+      dining_session_id: diningSessionId,
+      idempotency_key: key('dining-client-dup'),
+    });
+    assert.equal(duplicateDining.accepted, false);
+    assert.equal(duplicateDining.code, 'DINING_SESSION_ID_CONFLICT');
+
+    const itemId = randomUUID();
+    const item = await rpc('rpc_add_dining_item', {
+      schema_version: 'dining.v1',
+      dining_session_id: diningSessionId,
+      variant_id: LATTE_V,
+      quantity: '1',
+      dining_session_item_id: itemId,
+      idempotency_key: key('item-client'),
+    });
+    assert.equal(item.accepted, true);
+    assert.equal(item.entity_id, itemId);
+    assert.equal(
+      await scalar(
+        'select id::text from public.dining_session_items where id = $1',
+        [itemId],
+      ),
+      itemId,
+    );
+
+    const duplicateItem = await rpc('rpc_add_dining_item', {
+      schema_version: 'dining.v1',
+      dining_session_id: diningSessionId,
+      variant_id: LATTE_V,
+      quantity: '1',
+      dining_session_item_id: itemId,
+      idempotency_key: key('item-client-dup'),
+    });
+    assert.equal(duplicateItem.accepted, false);
+    assert.equal(duplicateItem.code, 'DINING_ITEM_ID_CONFLICT');
+
+    const station = await scalar(
+      'select fulfillment_station from public.dining_session_items where id = $1',
+      [itemId],
+    );
+    const productionOrderId = randomUUID();
+    const sendKey = key('send-client');
+    const send = await rpc('rpc_send_production', {
+      schema_version: 'production.v1',
+      dining_session_id: diningSessionId,
+      station,
+      production_order_id: productionOrderId,
+      idempotency_key: sendKey,
+    });
+    assert.equal(send.accepted, true);
+    assert.equal(send.entity_id, productionOrderId);
+    assert.equal(
+      await scalar('select id::text from public.production_orders where id = $1', [
+        productionOrderId,
+      ]),
+      productionOrderId,
+    );
+    assert.equal(
+      await scalar(
+        'select count(*)::int from public.production_order_items where production_order_id = $1',
+        [productionOrderId],
+      ),
+      1,
+    );
+
+    const sendReplay = await rpc('rpc_send_production', {
+      schema_version: 'production.v1',
+      dining_session_id: diningSessionId,
+      station,
+      production_order_id: productionOrderId,
+      idempotency_key: sendKey,
+    });
+    assert.equal(sendReplay.duplicate, true);
+    assert.equal(sendReplay.entity_id, productionOrderId);
+
+    const secondItemId = randomUUID();
+    const secondItem = await rpc('rpc_add_dining_item', {
+      schema_version: 'dining.v1',
+      dining_session_id: diningSessionId,
+      variant_id: LATTE_V,
+      quantity: '1',
+      dining_session_item_id: secondItemId,
+      idempotency_key: key('item-client-2'),
+    });
+    assert.equal(secondItem.accepted, true);
+    const duplicateProduction = await rpc('rpc_send_production', {
+      schema_version: 'production.v1',
+      dining_session_id: diningSessionId,
+      station,
+      production_order_id: productionOrderId,
+      idempotency_key: key('send-client-dup'),
+    });
+    assert.equal(duplicateProduction.accepted, false);
+    assert.equal(duplicateProduction.code, 'PRODUCTION_ORDER_ID_CONFLICT');
+
+    const advanced = await rpc('rpc_update_production_status', {
+      schema_version: 'production.v1',
+      production_order_id: productionOrderId,
+      status: 'PREPARING',
+      idempotency_key: key('prod-client'),
+    });
+    assert.equal(advanced.accepted, true);
+    assert.equal(advanced.entity_id, productionOrderId);
+    assert.equal(advanced.operation_type, 'update_production_status');
+    assert.equal(
+      await scalar('select status from public.production_orders where id = $1', [
+        productionOrderId,
+      ]),
+      'PREPARING',
     );
   });
 });

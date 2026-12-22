@@ -49,9 +49,10 @@ ficticios y está pensado para PostgreSQL local.
 En un proyecto Supabase nuevo y vacío, también puedes abrir
 [`supabase/sql_editor_all_migrations.sql`](../supabase/sql_editor_all_migrations.sql),
 copiar el archivo completo en **Dashboard → SQL Editor** y ejecutarlo una sola
-vez. El archivo reúne las once migraciones en el orden indicado arriba; no
-incluye el bootstrap local ni datos de demostración.
-
+vez. El archivo incluido en este checkout es histórico: reúne solo las
+migraciones 0001–0011 y no incluye el bootstrap local ni datos de demostración.
+Para el esquema actual 0001–0014 aplica en orden los archivos de
+`supabase/migrations/` (o la herramienta de migración autorizada de Staging).
 No lo ejecutes sobre una base que ya tenga alguna migración aplicada: el script
 no es para reintentos parciales. El SQL Editor tampoco actualiza el historial de
 migraciones de Supabase CLI; si luego planeas usar `supabase db push`, aplica

@@ -3,7 +3,9 @@
 Estado: **implementado** en `supabase/migrations/20261126090200_0003_commercial_rpc.sql`,
 `20261126090300_0004_customer_sync.sql` y
 `20261126090500_0005_production_station_reservations.sql`; la migración 0006
-endurece privilegios sin cambiar contratos. Los clientes llaman
+endurece privilegios sin cambiar contratos, 0009–0011 añaden alcance por
+sucursal y helpers internos, y 0013–0014 endurecen default privileges y aceptan
+IDs de cliente opcionales para correlación Outbox ↔ recibo. Los clientes llaman
 `supabase.rpc(nombre, payload)`; no hay endpoints REST propios ni Edge Functions.
 
 ## 1. Reglas comunes
@@ -43,7 +45,12 @@ endurece privilegios sin cambiar contratos. Los clientes llaman
 ```
 
 `duplicate` es `true` cuando la clave ya estaba aplicada; el resto de campos se
-repite igual. El `operation_type` lo fija el servidor.
+repite igual. El `operation_type` lo fija el servidor. Para las operaciones
+adaptadas por IDs de cliente, el recibo remoto puede declarar el nombre de su
+RPC y el transporte Desktop lo normaliza al tipo local: `add_dining_item` ->
+`add_dining_session_item`, `send_production` -> `send_production_order` y
+`update_production_status` -> `update_production_order`. Cualquier otro
+`operation_type` en el recibo es `RECEIPT_INVALID`.
 
 ### Envoltura de conflicto (rechazado controlado)
 
@@ -71,12 +78,12 @@ nueva.
 | `rpc_revoke_terminal` | `settings.manage` | `terminal_id`, `reason?`, `idempotency_key` | Revoca terminal; sus RPC fallan |
 | `rpc_confirm_sale` | `sales.create` | ver §3 | Venta atómica, pagos, inventario, caja y mesa |
 | `rpc_adjust_inventory` | `inventory.manage` | `warehouse_id`, `variant_id`, `quantity_delta_minor`, `reason`, `terminal_id?`, `schema_version: inventory.v1`, `idempotency_key` | Movimiento de ajuste con bloqueo de saldo |
-| `rpc_open_cash_session` | `cash.manage` | `cash_register_id`, `terminal_id`, `opening_minor`, `schema_version: cash.v1`, `idempotency_key` | Abre caja (una por registro) |
+| `rpc_open_cash_session` | `cash.manage` | `cash_register_id`, `terminal_id`, `opening_minor`, `schema_version: cash.v1`, `idempotency_key`, `cash_session_id?` | Abre caja (una por registro); usa el UUID cliente si se envía o genera uno |
 | `rpc_close_cash_session` | `cash.manage` | `cash_session_id`, `closing_minor: { usd_minor }`, `schema_version: cash.v1`, `idempotency_key` | Cierra caja y calcula diferencia |
-| `rpc_open_dining_session` | `tables.manage` | `dining_table_id`, `terminal_id`, `idempotency_key` | Abre sesión de mesa |
-| `rpc_add_dining_item` | `tables.manage` | `dining_session_id`, `variant_id`, `quantity`, `notes?`, `idempotency_key` | Agrega línea con precio de servidor |
-| `rpc_send_production` | `production.send` + estación | `dining_session_id`, `station KITCHEN|BAR`, `idempotency_key` | Encomienda líneas y crea orden |
-| `rpc_update_production_status` | `production.update` + estación | `production_order_id`, `status`, `idempotency_key` | Transición validada de la orden |
+| `rpc_open_dining_session` | `tables.manage` | `dining_table_id`, `terminal_id`, `schema_version: dining.v1`, `idempotency_key`, `dining_session_id?` | Abre sesión de mesa; usa el UUID cliente si se envía o genera uno |
+| `rpc_add_dining_item` | `tables.manage` | `dining_session_id`, `variant_id`, `quantity`, `notes?`, `schema_version: dining.v1`, `idempotency_key`, `dining_session_item_id?` | Agrega línea con precio de servidor; recibo `operation_type = add_dining_item` |
+| `rpc_send_production` | `production.send` + estación | `dining_session_id`, `station KITCHEN\|BAR`, `schema_version: production.v1`, `idempotency_key`, `production_order_id?` | Encomienda líneas y crea orden; entity_id y production_order_id coinciden con el UUID local |
+| `rpc_update_production_status` | `production.update` + estación | `production_order_id`, `status`, `schema_version: production.v1`, `idempotency_key` | Transición validada de la orden; recibo `operation_type = update_production_status` |
 | `rpc_create_pairing_code` | `devices.manage` | `branch_id`, `dining_table_id`, `ttl_minutes? 2-15`, `idempotency_key?` | Código de 8 dígitos, válido una vez |
 | `rpc_revoke_customer_device` | `devices.manage` | `device_id`, `reason?`, `idempotency_key` | Revoca tablet, sesiones y vinculación |
 | `rpc_pull_catalog` | `catalog.read` o `sync.read` | `since?` ISO 8601 | Cambios de catálogo, mesas y tasas con cursor |
@@ -136,10 +143,21 @@ reservas de otras mesas. El número de reservas consumidas queda en la auditorí
 ## 4. Caja y producción
 
 - `rpc_open_cash_session` guarda `opening_minor` como snapshot y falla con
-  `CASH_SESSION_OPEN` si la caja ya tiene una sesión abierta.
+  `CASH_SESSION_OPEN` si la caja ya tiene una sesión abierta. Si se envía
+  `cash_session_id`, la sesión se inserta con ese UUID; si el UUID ya existe en
+  `cash_sessions`, devuelve el conflicto controlado
+  `CASH_SESSION_ID_CONFLICT`. Sin el campo, el servidor sigue generando el UUID.
 - `rpc_close_cash_session` toma `closing_minor.usd_minor`, suma los movimientos
   en USD de la sesión, calcula `expected_usd_minor` y `difference_usd_minor`, y
   no permite cerrar dos veces.
+- `rpc_open_dining_session` acepta `dining_session_id` opcional; un UUID ya
+  registrado devuelve `DINING_SESSION_ID_CONFLICT`. Sin el campo, el servidor
+  genera el UUID. `rpc_add_dining_item` acepta `dining_session_item_id`
+  opcional y devuelve `DINING_ITEM_ID_CONFLICT` si el UUID ya existe.
+- `rpc_send_production` acepta `production_order_id` opcional y devuelve
+  `PRODUCTION_ORDER_ID_CONFLICT` si el UUID ya existe. Sin el campo, el servidor
+  genera el UUID de la orden. Los clientes pueden correlacionar el recibo con
+  su entidad local por `entity_id` en las cuatro RPC anteriores.
 - `rpc_update_production_status` solo acepta `PENDING → PREPARING → READY →
   DELIVERED` y `CANCELLED` desde estados no entregados. La tabla
   `production_orders` dispara la sincronización del estado agregado del pedido

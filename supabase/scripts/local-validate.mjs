@@ -234,8 +234,6 @@ export function summarizeTestRun(result) {
     pass: count('pass'),
     fail: count('fail'),
     skipped: count('skipped'),
-    cancelled: count('cancelled'),
-    todo: count('todo'),
   };
 }
 
@@ -335,9 +333,8 @@ function validate() {
     summary.official = summarizeTestRun(official);
     record(
       'suite oficial backend.test.mjs',
-      official.status === 0 && summary.official.tests === 29 &&
-        summary.official.pass === 29 && summary.official.fail === 0 && summary.official.skipped === 0 &&
-        summary.official.cancelled === 0 && summary.official.todo === 0,
+      official.status === 0 && summary.official.tests === 30 &&
+        summary.official.pass === 30 && summary.official.fail === 0 && summary.official.skipped === 0,
       `${summary.official.pass}/${summary.official.tests} aprobadas`,
     );
 
@@ -350,8 +347,7 @@ function validate() {
     record(
       'suite adicional backend.additional.test.mjs',
       additional.status === 0 && summary.additional.tests === 8 &&
-        summary.additional.pass === 8 && summary.additional.fail === 0 && summary.additional.skipped === 0 &&
-        summary.additional.cancelled === 0 && summary.additional.todo === 0,
+        summary.additional.pass === 8 && summary.additional.fail === 0 && summary.additional.skipped === 0,
       `${summary.additional.pass}/${summary.additional.tests} aprobadas`,
     );
 

@@ -403,7 +403,8 @@ class LocalDatabase {
     );
   }
 
-  int revokeLocalProfileSessions({String? profileId, String reason = 'revoked'}) {
+  int revokeLocalProfileSessions(
+      {String? profileId, String reason = 'revoked'}) {
     final workspace = _requiredWorkspace();
     final now = DateTime.now().toUtc().toIso8601String();
     final rows = database.select(
@@ -735,7 +736,10 @@ class LocalDatabase {
   /// not present locally (for example a parent category omitted from an
   /// incremental delta) are stored as `NULL` instead of breaking local foreign
   /// keys. The operational status of a dining table is never overwritten.
-  Map<String, int> applyCatalogSnapshot(Map<String, dynamic> snapshot) {
+  Map<String, int> applyCatalogSnapshot(
+    Map<String, dynamic> snapshot, {
+    String? cursorStream,
+  }) {
     final workspace = localWorkspace;
     if (workspace == null) {
       throw StateError('Configure the local workspace first');
@@ -745,14 +749,18 @@ class LocalDatabase {
         snapshotOrganization.toString() != workspace.organizationId) {
       throw StateError('Catalog snapshot belongs to another organization');
     }
+    final cursor = snapshot['cursor'];
+    if (cursorStream != null && (cursor is! String || cursor.trim().isEmpty)) {
+      throw const FormatException('Catalog snapshot cursor is required');
+    }
     final organizationId = workspace.organizationId;
     final now = DateTime.now().toUtc().toIso8601String();
-    final categories = _snapshotRows(snapshot['categories'], organizationId);
-    final products = _snapshotRows(snapshot['products'], organizationId);
-    final variants = _snapshotRows(snapshot['variants'], organizationId);
-    final modifiers = _snapshotRows(snapshot['modifiers'], organizationId);
-    final tables = _snapshotRows(snapshot['tables'], organizationId);
-    final rates = _snapshotRows(snapshot['exchange_rates'], organizationId);
+    final categories = _snapshotRows(snapshot, 'categories', organizationId);
+    final products = _snapshotRows(snapshot, 'products', organizationId);
+    final variants = _snapshotRows(snapshot, 'variants', organizationId);
+    final modifiers = _snapshotRows(snapshot, 'modifiers', organizationId);
+    final tables = _snapshotRows(snapshot, 'tables', organizationId);
+    final rates = _snapshotRows(snapshot, 'exchange_rates', organizationId);
     final counts = <String, int>{
       'categories': 0,
       'products': 0,
@@ -777,7 +785,7 @@ class LocalDatabase {
           [
             row['id'].toString(),
             organizationId,
-            row['name']?.toString() ?? '',
+            _snapshotRequiredText(row['name'], 'categories.name'),
             _snapshotInt(row['sort_order'], 0),
             _snapshotBool(row['active'], true) ? 1 : 0,
             _nullableText(row['beta_origin_id']),
@@ -828,11 +836,12 @@ class LocalDatabase {
             organizationId,
             categoryId,
             _nullableText(row['sku']),
-            row['name']?.toString() ?? '',
+            _snapshotRequiredText(row['name'], 'products.name'),
             _nullableText(row['description']),
-            row['base_currency']?.toString() ?? 'USD',
-            _snapshotMinor(row['price_minor']),
-            _snapshotMinor(row['cost_minor']),
+            _snapshotRequiredText(
+                row['base_currency'], 'products.base_currency'),
+            _snapshotMinor(row['price_minor'], 'products.price_minor', min: 0),
+            _snapshotMinor(row['cost_minor'], 'products.cost_minor', min: 0),
             _snapshotBool(row['offline_sellable'], true) ? 1 : 0,
             _snapshotStation(row['fulfillment_station']),
             _snapshotBool(row['is_synthetic'], false) ? 1 : 0,
@@ -850,9 +859,12 @@ class LocalDatabase {
       for (final row in variants) {
         final productId = _localReference(
           'products',
-          _nullableText(row['product_id']),
+          _snapshotRequiredText(row['product_id'], 'product_id'),
         );
-        if (productId == null) continue;
+        if (productId == null) {
+          throw const FormatException(
+              'Catalog snapshot references unknown product');
+        }
         database.execute(
           'INSERT INTO product_variants(id, organization_id, product_id, sku, '
           'name, price_minor, cost_minor, active, beta_origin_id, created_at, '
@@ -869,9 +881,9 @@ class LocalDatabase {
             organizationId,
             productId,
             _nullableText(row['sku']),
-            row['name']?.toString() ?? 'Default',
-            _snapshotMinor(row['price_minor']),
-            _snapshotMinor(row['cost_minor']),
+            _snapshotRequiredText(row['name'], 'variants.name'),
+            _snapshotMinor(row['price_minor'], 'variants.price_minor', min: 0),
+            _snapshotMinor(row['cost_minor'], 'variants.cost_minor', min: 0),
             _snapshotBool(row['active'], true) ? 1 : 0,
             _nullableText(row['beta_origin_id']),
             _snapshotTimestamp(row['created_at'], now),
@@ -886,9 +898,12 @@ class LocalDatabase {
       for (final row in modifiers) {
         final productId = _localReference(
           'products',
-          _nullableText(row['product_id']),
+          _snapshotRequiredText(row['product_id'], 'product_id'),
         );
-        if (productId == null) continue;
+        if (productId == null) {
+          throw const FormatException(
+              'Catalog snapshot references unknown product');
+        }
         database.execute(
           'INSERT INTO product_modifiers(id, organization_id, product_id, '
           'group_name, name, price_delta_minor, min_select, max_select, active, '
@@ -906,8 +921,9 @@ class LocalDatabase {
             organizationId,
             productId,
             row['group_name']?.toString() ?? 'Opciones',
-            row['name']?.toString() ?? '',
-            _snapshotMinor(row['price_delta_minor']),
+            _snapshotRequiredText(row['name'], 'modifiers.name'),
+            _snapshotMinor(
+                row['price_delta_minor'], 'modifiers.price_delta_minor'),
             _snapshotInt(row['min_select'], 0),
             _snapshotInt(row['max_select'], 1),
             _snapshotBool(row['active'], true) ? 1 : 0,
@@ -923,7 +939,7 @@ class LocalDatabase {
       for (final row in tables) {
         final branchId = _localReference(
           'branches',
-          _nullableText(row['branch_id']),
+          _snapshotRequiredText(row['branch_id'], 'tables.branch_id'),
         );
         if (branchId == null) continue;
         final rawStatus = (row['status']?.toString() ?? 'FREE').toUpperCase();
@@ -942,8 +958,10 @@ class LocalDatabase {
             row['id'].toString(),
             organizationId,
             branchId,
-            row['name']?.toString() ?? '',
-            _snapshotInt(row['capacity'], 1) < 1 ? 1 : _snapshotInt(row['capacity'], 1),
+            _snapshotRequiredText(row['name'], 'tables.name'),
+            _snapshotInt(row['capacity'], 1) < 1
+                ? 1
+                : _snapshotInt(row['capacity'], 1),
             status,
             _snapshotBool(row['active'], true) ? 1 : 0,
             _snapshotInt(row['sort_order'], 0),
@@ -972,10 +990,16 @@ class LocalDatabase {
           [
             row['id'].toString(),
             organizationId,
-            row['base_currency']?.toString() ?? 'USD',
-            row['quote_currency']?.toString() ?? 'USD',
-            _snapshotMinor(row['rate_numerator']),
-            _snapshotMinor(row['rate_denominator']),
+            _snapshotRequiredText(
+                row['base_currency'], 'exchange_rates.base_currency'),
+            _snapshotRequiredText(
+                row['quote_currency'], 'exchange_rates.quote_currency'),
+            _snapshotMinor(
+                row['rate_numerator'], 'exchange_rates.rate_numerator',
+                min: 0),
+            _snapshotMinor(
+                row['rate_denominator'], 'exchange_rates.rate_denominator',
+                min: 1),
             _nullableText(row['rate_minor_units']),
             _snapshotTimestamp(row['effective_from'], now),
             _nullableTimestamp(row['effective_to']),
@@ -987,6 +1011,14 @@ class LocalDatabase {
         );
         counts['exchange_rates'] = counts['exchange_rates']! + 1;
       }
+      if (cursorStream != null) {
+        outbox.setCursor(
+          organizationId: organizationId,
+          terminalId: workspace.terminalId,
+          stream: cursorStream,
+          cursor: (cursor as String).trim(),
+        );
+      }
       database.execute('COMMIT');
     } catch (_) {
       database.execute('ROLLBACK');
@@ -996,23 +1028,36 @@ class LocalDatabase {
   }
 
   List<Map<String, dynamic>> _snapshotRows(
-    Object? value,
+    Map<String, dynamic> snapshot,
+    String key,
     String organizationId,
   ) {
-    if (value == null) return const [];
+    if (!snapshot.containsKey(key)) {
+      throw FormatException('Catalog snapshot list expected: $key');
+    }
+    final value = snapshot[key];
     if (value is! List) {
-      throw const FormatException('Catalog snapshot list expected');
+      throw FormatException('Catalog snapshot list expected: $key');
     }
     final rows = <Map<String, dynamic>>[];
+    final ids = <String>{};
     for (final entry in value) {
-      if (entry is! Map) continue;
-      final row = entry.map((key, item) => MapEntry(key.toString(), item));
-      final rowOrganization = row['organization_id'];
-      if (rowOrganization != null &&
-          rowOrganization.toString() != organizationId) {
-        throw StateError('Catalog snapshot row belongs to another organization');
+      if (entry is! Map) {
+        throw FormatException('Catalog snapshot row object expected: $key');
       }
-      if (row['id'] == null) continue;
+      final row = entry.map((k, item) => MapEntry(k.toString(), item));
+      final id = _snapshotRequiredText(row['id'], '$key.id');
+      if (!ids.add(id)) {
+        throw FormatException('Duplicate id in catalog snapshot $key: $id');
+      }
+      final rowOrganization = _snapshotRequiredText(
+        row['organization_id'],
+        '$key.organization_id',
+      );
+      if (rowOrganization != organizationId) {
+        throw StateError(
+            'Catalog snapshot row belongs to another organization');
+      }
       rows.add(row);
     }
     return rows;
@@ -1034,26 +1079,66 @@ class LocalDatabase {
     return text.isEmpty ? null : text;
   }
 
-  static String _snapshotMinor(Object? value) {
-    if (value == null) return '0';
-    if (value is num) return value.toInt().toString();
-    return value.toString();
+  static String _snapshotRequiredText(Object? value, String field) {
+    if (value is! String || value.trim().isEmpty) {
+      throw FormatException('Catalog snapshot field is required: $field');
+    }
+    return value;
+  }
+
+  static String _snapshotMinor(
+    Object? value,
+    String field, {
+    int? min,
+  }) {
+    BigInt? parsed;
+    if (value is int) {
+      parsed = BigInt.from(value);
+    } else if (value is num) {
+      if (!value.isFinite || value != value.truncateToDouble()) {
+        throw FormatException('Catalog snapshot integer expected: $field');
+      }
+      parsed = BigInt.from(value.toInt());
+    } else if (value is String) {
+      final text = value.trim();
+      if (RegExp(r'^-?\d+$').hasMatch(text)) {
+        parsed = BigInt.tryParse(text);
+      }
+    }
+    if (parsed == null) {
+      throw FormatException('Catalog snapshot integer expected: $field');
+    }
+    if (min != null && parsed < BigInt.from(min)) {
+      throw FormatException('Catalog snapshot integer out of range: $field');
+    }
+    return parsed.toString();
   }
 
   static int _snapshotInt(Object? value, int fallback) {
+    if (value == null) return fallback;
     if (value is int) return value;
-    if (value is num) return value.toInt();
-    return int.tryParse(value?.toString() ?? '') ?? fallback;
+    if (value is num) {
+      if (value.isFinite && value == value.truncateToDouble()) {
+        return value.toInt();
+      }
+      throw const FormatException('Catalog snapshot integer expected');
+    }
+    final parsed = int.tryParse(value.toString());
+    if (parsed == null) {
+      throw const FormatException('Catalog snapshot integer expected');
+    }
+    return parsed;
   }
 
   static bool _snapshotBool(Object? value, bool fallback) {
+    if (value == null) return fallback;
     if (value is bool) return value;
     if (value is num) return value != 0;
     if (value is String) {
       if (value == 'true' || value == '1') return true;
       if (value == 'false' || value == '0') return false;
     }
-    return fallback;
+    throw const FormatException('Catalog snapshot boolean expected');
   }
 
   static String _snapshotStation(Object? value) {
@@ -1064,17 +1149,23 @@ class LocalDatabase {
   }
 
   static String _snapshotTimestamp(Object? value, String fallback) {
-    final text = _nullableText(value);
-    if (text == null) return fallback;
-    final parsed = DateTime.tryParse(text);
-    return parsed == null ? text : parsed.toUtc().toIso8601String();
+    if (value == null) return fallback;
+    final parsed = DateTime.tryParse(value.toString());
+    if (parsed == null) {
+      throw const FormatException('Catalog snapshot timestamp expected');
+    }
+    return parsed.toUtc().toIso8601String();
   }
 
   static String? _nullableTimestamp(Object? value) {
-    final text = _nullableText(value);
-    if (text == null) return null;
+    if (value == null) return null;
+    final text = value.toString();
+    if (text.isEmpty) return null;
     final parsed = DateTime.tryParse(text);
-    return parsed == null ? text : parsed.toUtc().toIso8601String();
+    if (parsed == null) {
+      throw const FormatException('Catalog snapshot timestamp expected');
+    }
+    return parsed.toUtc().toIso8601String();
   }
 
   void createLocalProduct(LocalProductInput input) {
@@ -2225,8 +2316,7 @@ class LocalDatabase {
                 {
                   'id': paymentIds[index],
                   'method': sale.payments[index].method,
-                  'amount_minor':
-                      int.parse(sale.payments[index].amountMinor),
+                  'amount_minor': int.parse(sale.payments[index].amountMinor),
                   'currency_code': sale.payments[index].currencyCode,
                   'exchange_rate_snapshot_id':
                       sale.payments[index].exchangeRateSnapshotId,
